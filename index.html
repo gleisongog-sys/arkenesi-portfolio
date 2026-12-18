@@ -76,9 +76,9 @@ h2.title{font-size:30px;text-align:center;margin:14px 0 8px}
 .marquee i{color:var(--gold);font-style:normal}
 
 /* ---------- cards de exemplos ---------- */
-.cards{display:grid;gap:18px;grid-template-columns:1fr}
+.cards{display:grid;gap:36px 16px;grid-template-columns:1fr}
 @media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
-.card{min-width:0;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:22px 20px;position:relative;overflow:hidden}
+.card{min-width:0;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:22px 20px;position:relative;overflow:visible}
 .card .tag{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
 .card .tag{position:absolute;top:-24px;right:26px;height:25px;line-height:25px;padding:0 15px;background:#12162a;border:1px solid rgba(227,185,89,.38);border-bottom:0;border-radius:11px 12px 0 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.07);white-space:nowrap;z-index:3}
 .card .tag::before,.card .tag::after{content:"";position:absolute;bottom:0;width:15px;height:15px;background:transparent}
