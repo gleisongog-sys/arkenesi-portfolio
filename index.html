@@ -13,7 +13,7 @@
   --bg:#0a0c14; --bg2:#0e1120; --panel:#121627; --panel2:#171c33;
   --gold:#e3b959; --gold2:#f3d27a; --txt:#f2f0e9; --mut:#a7abc2; --line:#232842;
 }
-*{margin:0;padding:0;box-sizing:border-box}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--txt);font-family:'Manrope',system-ui,sans-serif;font-size:15.5px;line-height:1.55;overflow-x:hidden}
 img{max-width:100%;display:block}
@@ -115,8 +115,11 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
 
 /* ===== coreografia: logo viajante + botao home (CSS scroll-driven) ===== */
 #traveler{display:none}
-#homeBtn{position:fixed;right:20px;bottom:20px;z-index:80;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#c99b3f);color:#191203;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 32px rgba(0,0,0,.5);text-decoration:none}
+#homeBtn{position:fixed;right:20px;bottom:20px;z-index:80;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#c99b3f);color:#191203;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 32px rgba(0,0,0,.5);text-decoration:none;transition:transform .15s ease,filter .15s ease,box-shadow .15s ease}
 #homeBtn svg{width:24px;height:24px}
+#homeBtn:active{transform:scale(.88);filter:brightness(1.12);box-shadow:0 8px 20px rgba(0,0,0,.45)}
+#homeBtn:focus{outline:none}
+#homeBtn:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 @supports (animation-timeline: scroll()){
   .logo-big{visibility:hidden}
   .bar-logo{opacity:0}
