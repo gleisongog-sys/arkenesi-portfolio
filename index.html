@@ -475,6 +475,17 @@ section,footer{position:relative;z-index:1}
       pushExitGuard();
     }, {passive:true});
   });
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      if (id.length < 2) { e.preventDefault(); return; }
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      history.replaceState(state(), '', id);
+      target.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
   window.addEventListener('popstate', function(){
     if (allowExit) return;
     if (demoOpen) { closeDemo(); return; }
