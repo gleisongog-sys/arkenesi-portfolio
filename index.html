@@ -50,7 +50,7 @@ h2.title{font-size:30px;text-align:center;margin:14px 0 8px}
 .topbar{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(10,12,20,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
 .topbar img{height:30px;width:auto}
-.topbar a.cta-mini{background:linear-gradient(135deg,var(--gold),#c99b3f);color:#191203;font-weight:800;font-size:13px;padding:8px 14px;border-radius:10px;text-decoration:none}
+.topbar a.cta-mini{background:#9C6C12;color:#f7f2df;font-weight:800;font-size:13px;padding:8px 14px;border-radius:10px;text-decoration:none}
 
 /* ---------- hero ---------- */
 .hero{padding:84px 0 30px;text-align:center;position:relative;overflow:hidden}
@@ -61,7 +61,7 @@ h2.title{font-size:30px;text-align:center;margin:14px 0 8px}
 .hero h1{font-size:clamp(30px,6.4vw,46px);max-width:720px;margin:0 auto}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--gold2),#7dd3fc,var(--gold));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradepan 7s ease infinite}
 .hero p{color:var(--mut);max-width:520px;margin:16px auto 26px;font-size:16.5px}
-.btn{position:relative;overflow:hidden;display:inline-block;background:linear-gradient(135deg,var(--gold),#c99b3f);color:#191203;font-weight:800;padding:14px 28px;border-radius:12px;text-decoration:none;font-size:15.5px;box-shadow:0 10px 30px rgba(227,185,89,.28)}
+.btn{position:relative;overflow:hidden;display:inline-block;background:#9C6C12;color:#f7f2df;font-weight:800;padding:14px 28px;border-radius:12px;text-decoration:none;font-size:15.5px;box-shadow:0 10px 30px rgba(156,108,18,.35)}
 .btn::after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
 .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line);box-shadow:none;margin-left:10px}
 .stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px}
@@ -118,7 +118,7 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
 
 /* ===== coreografia: logo viajante + botao home (CSS scroll-driven) ===== */
 #traveler{display:none}
-#homeBtn{position:fixed;right:20px;bottom:20px;z-index:80;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#c99b3f);color:#191203;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 32px rgba(0,0,0,.5);text-decoration:none;transition:transform .15s ease,filter .15s ease,box-shadow .15s ease}
+#homeBtn{position:fixed;right:20px;bottom:20px;z-index:80;width:52px;height:52px;border-radius:50%;background:#9C6C12;color:#f7f2df;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 32px rgba(0,0,0,.5);text-decoration:none;transition:transform .15s ease,filter .15s ease,box-shadow .15s ease}
 #homeBtn svg{width:24px;height:24px}
 #homeBtn:focus{outline:none}
 #homeBtn:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
@@ -157,7 +157,7 @@ section,footer{position:relative;z-index:1}
 /* ---------- feedback de toque: profundidade (inspirado no ArcDex) ---------- */
 .btn{position:relative;transition:box-shadow .1s ease,filter .1s ease}
 .btn.ghost:active{box-shadow:none}
-.btn:active{box-shadow:0 4px 14px rgba(227,185,89,.20);filter:brightness(.96)}
+.btn:active{box-shadow:0 4px 14px rgba(156,108,18,.30);filter:brightness(.96)}
 .btn::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset -5px -5px 7px -5px rgba(0,0,0,.42);transition:box-shadow .1s ease;pointer-events:none}
 .btn:active::before{box-shadow:inset 5px 5px 7px -5px rgba(0,0,0,.42)}
 .btn.ghost::before{box-shadow:inset -4px -4px 6px -4px rgba(0,0,0,.5)}
@@ -374,7 +374,7 @@ section,footer{position:relative;z-index:1}
 </style>
 <div id="demoView" style="display:none;position:fixed;inset:0;z-index:200;background:#0a0c14">
   <iframe id="demoFrame" title="Demonstração" style="width:100%;height:100%;border:0;display:block"></iframe>
-  <button id="demoBack" style="position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:210;background:linear-gradient(135deg,#e3b959,#c99b3f);color:#191203;font-family:'Manrope',sans-serif;font-weight:800;font-size:14px;border:0;border-radius:999px;padding:12px 20px;box-shadow:0 14px 32px rgba(0,0,0,.5);cursor:pointer">← Voltar ao portfólio</button>
+  <button id="demoBack" style="position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:210;background:#9C6C12;color:#f7f2df;font-family:'Manrope',sans-serif;font-weight:800;font-size:14px;border:0;border-radius:999px;padding:12px 20px;box-shadow:0 14px 32px rgba(0,0,0,.5);cursor:pointer">← Voltar ao portfólio</button>
 </div>
 <script>
 (function(){
