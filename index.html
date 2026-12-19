@@ -393,20 +393,37 @@ section,footer{position:relative;z-index:1}
     'demo-pizzaria.html': ALTO,
     'demo-academia.html': CANTO
   };
-  document.querySelectorAll('[data-demo]').forEach(function(a){
-    a.addEventListener('click', function(e){
-      e.preventDefault();
-      var k = a.getAttribute('data-demo');
-      frame.srcdoc = decodeURIComponent(escape(atob(DOCS[k])));
-      back.style.bottom = BOTTOMS[k] || CANTO;
-      view.style.display = 'block';
-      document.body.style.overflow = 'hidden';
-    });
-  });
-  back.addEventListener('click', function(){
+  var demoOpen = false;
+  function openDemo(k){
+    frame.srcdoc = decodeURIComponent(escape(atob(DOCS[k])));
+    back.style.bottom = BOTTOMS[k] || CANTO;
+    view.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+    demoOpen = true;
+    history.pushState({sol:'demo'}, '');
+  }
+  function closeDemo(){
     view.style.display = 'none';
     frame.srcdoc = '';
     document.body.style.overflow = '';
+    demoOpen = false;
+  }
+  document.querySelectorAll('[data-demo]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      openDemo(a.getAttribute('data-demo'));
+    });
+  });
+  back.addEventListener('click', function(){ history.back(); });
+  history.pushState({sol:'guard'}, '');
+  window.addEventListener('popstate', function(){
+    if (demoOpen) {
+      closeDemo();
+    } else if (confirm('Quer sair do portfólio?')) {
+      history.back();
+    } else {
+      history.pushState({sol:'guard'}, '');
+    }
   });
 })();
 </script>
