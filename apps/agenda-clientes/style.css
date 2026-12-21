@@ -13,7 +13,7 @@ main{max-width:640px;margin:0 auto;padding:14px}
 .linha-controles input[type=date],.linha-controles input[type=search]{flex:1;min-width:140px}
 input,select,textarea{width:100%;padding:13px 12px;min-height:48px;border:1px solid var(--borda);border-radius:11px;font-size:16px;background:#fff;color:var(--texto)}
 input[type=color]{height:46px;padding:4px}
-.btn{background:var(--cor);color:#fff;border:0;border-radius:11px;padding:13px 16px;min-height:48px;font-size:16px;font-weight:600;cursor:pointer}
+.btn{background:var(--cor);color:#fff;border:0;border-radius:11px;padding:13px 16px;min-height:48px;font-size:16px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .btn.ghost{background:transparent;color:var(--cor);border:1.5px solid var(--cor)}
 .topo .btn.ghost{color:#fff;border-color:rgba(255,255,255,.7)}
 .btn.perigo{background:transparent;color:var(--perigo);border:1.5px solid var(--perigo)}
@@ -43,7 +43,7 @@ dialog{border:0;border-radius:18px;padding:20px;width:min(94vw,430px);margin:aut
 dialog::backdrop{background:rgba(20,12,40,.5)}
 dialog h3{font-size:18px}
 .muted{color:var(--muted);font-size:14px}
-.filelabel{text-align:center;cursor:pointer}
+.filelabel{display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
 .swatches{display:flex;gap:8px}
 .swatches button{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #ccc;cursor:pointer}
 .tabbar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--borda);display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
@@ -57,3 +57,10 @@ dialog h3{font-size:18px}
 .cliente-card .sub{font-size:13px;color:var(--muted);margin-top:2px}
 .preco{font-weight:800;color:var(--cor)}
 .linha-flex{display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+/* ===== Ajustes: pilha limpa, sem sobreposicao (padrao 16px/12px) ===== */
+#view-ajustes .card{padding:16px}
+#view-ajustes .form{gap:12px}
+#view-ajustes .form .btn.bloco{margin-top:0}
+.stack{display:flex;flex-direction:column;gap:12px}
+.stack>.btn.bloco{margin-top:0}
