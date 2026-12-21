@@ -130,6 +130,20 @@ var LojaDB = (function () {
   }
   function saveAdminDb(db) { localStorage.setItem(ADMIN_KEY, JSON.stringify(db)); }
 
+  /* ---------------- restaurar demonstração ----------------
+     O reset do painel usa ESTE caminho — e só ele: grava a
+     semente canônica COMPLETA (a mesma da primeira instalação:
+     produtos, vendas, caixa, fornecedores, clientes, compras,
+     contas a pagar e a receber) por cima de qualquer estado
+     atual. Não depende de apagar a chave nem da normalização
+     de um estado antigo/parcial — a restauração é uma escrita
+     explícita da demonstração inteira. */
+  function restaurarDemonstracao() {
+    var db = seed();
+    saveAdminDb(db);
+    return db;
+  }
+
   var produtoDe = function (db, id) { return db.products.find(function (p) { return p.id === id; }) || null; };
   var fornecedorDe = function (db, id) { return db.suppliers.find(function (f) { return f.id === id; }) || null; };
   var clienteDe = function (db, id) { return db.clients.find(function (c) { return c.id === id; }) || null; };
@@ -363,6 +377,7 @@ var LojaDB = (function () {
   return {
     ADMIN_KEY: ADMIN_KEY,
     getAdminDb: getAdminDb, saveAdminDb: saveAdminDb, normalizar: normalizar,
+    restaurarDemonstracao: restaurarDemonstracao,
     salvarFornecedor: salvarFornecedor, excluirFornecedor: excluirFornecedor,
     upsertCliente: upsertCliente,
     registrarCompra: registrarCompra, registrarVendaPrazo: registrarVendaPrazo,
