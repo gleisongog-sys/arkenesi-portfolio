@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7c3aed">
+<title>Agenda & Clientes — Arkenesi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca">
+    <div class="logo" id="logoBox">SB</div>
+    <div>
+      <h1 id="bizName">Studio Bella</h1>
+      <p>Agenda &amp; Clientes</p>
+    </div>
+  </div>
+  <button class="btn ghost" id="btnNovoTopo">+ Agendar</button>
+</header>
+
+<main>
+  <!-- AGENDA -->
+  <section class="view ativa" id="view-agenda">
+    <div class="linha-controles">
+      <input type="date" id="dataAgenda">
+      <div class="seg">
+        <button id="btnDia" class="seg-btn ativa">Dia</button>
+        <button id="btnSemana" class="seg-btn">Semana</button>
+      </div>
+    </div>
+    <div id="retornosBox"></div>
+    <div id="listaAgenda" class="lista"></div>
+  </section>
+
+  <!-- CLIENTES -->
+  <section class="view" id="view-clientes">
+    <div class="linha-controles">
+      <input type="search" id="buscaCliente" placeholder="Buscar cliente...">
+      <button class="btn" id="btnNovoCliente">+ Cliente</button>
+    </div>
+    <div id="listaClientes" class="lista"></div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="view" id="view-servicos">
+    <h2 class="titulo-view">Serviços</h2>
+    <div id="listaServicos" class="lista"></div>
+    <button class="btn bloco" id="btnNovoServico">+ Novo serviço</button>
+    <h2 class="titulo-view">Profissionais</h2>
+    <div id="listaPros" class="lista"></div>
+    <button class="btn bloco" id="btnNovoPro">+ Novo profissional</button>
+  </section>
+
+  <!-- AJUSTES -->
+  <section class="view" id="view-ajustes">
+    <h2 class="titulo-view">Personalizar o app</h2>
+    <form id="formBiz" class="card form">
+      <label>Nome do negócio <input id="bizNomeInput" required></label>
+      <label>Iniciais da logo (1-2 letras) <input id="bizLogoInput" maxlength="2"></label>
+      <label>Cor principal <input type="color" id="bizCorInput"></label>
+      <div class="swatches" id="swatches"></div>
+      <button class="btn bloco" type="submit">Salvar personalização</button>
+    </form>
+    <h2 class="titulo-view">Dados</h2>
+    <div class="card">
+      <p class="muted">Os dados ficam salvos neste aparelho. Faça backup para trocar de celular sem perder nada.</p>
+      <button class="btn bloco" id="btnBackup">Baixar backup (JSON)</button>
+      <label class="btn bloco ghost filelabel">Restaurar backup <input type="file" id="fileRestore" accept=".json" hidden></label>
+      <button class="btn bloco perigo" id="btnReset">Apagar tudo e voltar à demonstração</button>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <button data-view="agenda" class="ativa">📅<span>Agenda</span></button>
+  <button data-view="clientes">👥<span>Clientes</span></button>
+  <button data-view="servicos">✂️<span>Serviços</span></button>
+  <button data-view="ajustes">⚙️<span>Ajustes</span></button>
+</nav>
+
+<!-- MODAL AGENDAMENTO -->
+<dialog id="dlgAgendamento">
+  <form method="dialog" class="form" id="formAgendamento">
+    <h3 id="dlgAgTitulo">Novo agendamento</h3>
+    <input type="hidden" id="agId">
+    <label>Cliente
+      <select id="agCliente" required></select>
+    </label>
+    <label>Serviço
+      <select id="agServico" required></select>
+    </label>
+    <label>Profissional
+      <select id="agPro" required></select>
+    </label>
+    <div class="grid2">
+      <label>Data <input type="date" id="agData" required></label>
+      <label>Hora <input type="time" id="agHora" required></label>
+    </div>
+    <label>Status
+      <select id="agStatus">
+        <option value="confirmado">Confirmado</option>
+        <option value="pendente">Pendente</option>
+        <option value="concluido">Concluído</option>
+        <option value="cancelado">Cancelado</option>
+      </select>
+    </label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirAg" hidden>Excluir agendamento</button>
+  </form>
+</dialog>
+
+<!-- MODAL CLIENTE -->
+<dialog id="dlgCliente">
+  <form method="dialog" class="form" id="formCliente">
+    <h3>Cliente</h3>
+    <input type="hidden" id="clId">
+    <label>Nome <input id="clNome" required></label>
+    <label>Telefone / WhatsApp <input id="clFone" inputmode="tel" placeholder="5599999999999"></label>
+    <label>Aniversário <input type="date" id="clNiver"></label>
+    <label>Observações <textarea id="clObs" rows="2"></textarea></label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirCl" hidden>Excluir cliente</button>
+  </form>
+</dialog>
+
+<!-- MODAL SERVIÇO / PRO (genérico) -->
+<dialog id="dlgSimples">
+  <form method="dialog" class="form" id="formSimples">
+    <h3 id="simplesTitulo">Item</h3>
+    <input type="hidden" id="smId"><input type="hidden" id="smTipo">
+    <label>Nome <input id="smNome" required></label>
+    <div class="grid2" id="smExtras">
+      <label>Duração (min) <input type="number" id="smDur" min="5" step="5" value="30"></label>
+      <label>Preço (R$) <input type="number" id="smPreco" min="0" step="0.5" value="0"></label>
+    </div>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirSm" hidden>Excluir</button>
+  </form>
+</dialog>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

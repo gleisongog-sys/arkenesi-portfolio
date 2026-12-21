@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ea580c">
+<title>Acompanhamento — Arkenesi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca">
+    <div class="logo" id="logoBox">SM</div>
+    <div>
+      <h1 id="bizName">Studio Movimento</h1>
+      <p>Acompanhamento &amp; Evolução</p>
+    </div>
+  </div>
+  <button class="btn ghost" id="btnNovoTopo">+ Registro</button>
+</header>
+
+<main>
+  <!-- PESSOAS -->
+  <section class="view ativa" id="view-pessoas">
+    <div class="linha-controles">
+      <input type="search" id="buscaPessoa" placeholder="Buscar pessoa...">
+      <button class="btn" id="btnNovaPessoa">+ Pessoa</button>
+    </div>
+    <div id="listaPessoas" class="lista"></div>
+  </section>
+
+  <!-- REGISTROS -->
+  <section class="view" id="view-registros">
+    <div class="linha-controles">
+      <select id="filtroPessoa" aria-label="Filtrar por pessoa"></select>
+      <select id="filtroMetrica" aria-label="Filtrar por métrica"></select>
+    </div>
+    <div id="listaRegistros" class="lista"></div>
+    <button class="btn bloco" id="btnNovoRegistro">+ Novo registro</button>
+  </section>
+
+  <!-- EVOLUÇÃO -->
+  <section class="view" id="view-evolucao">
+    <h2 class="titulo-view">Evolução</h2>
+    <div class="linha-controles">
+      <select id="evoPessoa" aria-label="Pessoa"></select>
+      <select id="evoMetrica" aria-label="Métrica"></select>
+    </div>
+    <div class="card" id="evoResumo"></div>
+    <div class="card grafico-card" id="graficoBox"></div>
+    <h2 class="titulo-view">Pontos registrados</h2>
+    <div id="evoLista" class="lista"></div>
+  </section>
+
+  <!-- AJUSTES -->
+  <section class="view" id="view-ajustes">
+    <h2 class="titulo-view">Personalizar o app</h2>
+    <form id="formBiz" class="card form">
+      <label>Nome do negócio <input id="bizNomeInput" required></label>
+      <label>Iniciais da logo (1-2 letras) <input id="bizLogoInput" maxlength="2"></label>
+      <label>Cor principal <input type="color" id="bizCorInput"></label>
+      <div class="swatches" id="swatches"></div>
+      <button class="btn bloco" type="submit">Salvar personalização</button>
+    </form>
+
+    <h2 class="titulo-view">Métricas acompanhadas</h2>
+    <div id="listaMetricas" class="lista"></div>
+    <form id="formMetrica" class="card form">
+      <label>Nome da métrica <input id="metNome" placeholder="Ex.: Pressão arterial" required></label>
+      <label>Unidade <input id="metUnidade" placeholder="Ex.: kg, cm, mmHg"></label>
+      <button class="btn bloco" type="submit">+ Adicionar métrica</button>
+    </form>
+
+    <h2 class="titulo-view">Dados</h2>
+    <div class="card">
+      <p class="muted">Os dados ficam salvos neste aparelho. Faça backup para trocar de celular sem perder nada.</p>
+      <button class="btn bloco" id="btnBackup">Baixar backup (JSON)</button>
+      <label class="btn bloco ghost filelabel">Restaurar backup <input type="file" id="fileRestore" accept=".json" hidden></label>
+      <button class="btn bloco perigo" id="btnReset">Apagar tudo e voltar à demonstração</button>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <button data-view="pessoas" class="ativa">👥<span>Pessoas</span></button>
+  <button data-view="registros">📝<span>Registros</span></button>
+  <button data-view="evolucao">📈<span>Evolução</span></button>
+  <button data-view="ajustes">⚙️<span>Ajustes</span></button>
+</nav>
+
+<!-- MODAL PESSOA -->
+<dialog id="dlgPessoa">
+  <form method="dialog" class="form" id="formPessoa">
+    <h3 id="dlgPessoaTitulo">Nova pessoa</h3>
+    <input type="hidden" id="peId">
+    <label>Nome <input id="peNome" required></label>
+    <label>Objetivo <input id="peObjetivo" placeholder="Ex.: Perder peso"></label>
+    <label>Data de início <input type="date" id="peInicio"></label>
+    <label>Observações <textarea id="peObs" rows="2"></textarea></label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirPessoa" hidden>Excluir pessoa</button>
+  </form>
+</dialog>
+
+<!-- MODAL REGISTRO -->
+<dialog id="dlgRegistro">
+  <form method="dialog" class="form" id="formRegistro">
+    <h3 id="dlgRegistroTitulo">Novo registro</h3>
+    <input type="hidden" id="rgId">
+    <label>Pessoa
+      <select id="rgPessoa" required></select>
+    </label>
+    <label>Métrica
+      <select id="rgMetrica" required></select>
+    </label>
+    <div class="grid2">
+      <label>Valor <input type="number" id="rgValor" step="0.1" required></label>
+      <label>Data <input type="date" id="rgData" required></label>
+    </div>
+    <label>Observação <textarea id="rgObs" rows="2"></textarea></label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirRegistro" hidden>Excluir registro</button>
+  </form>
+</dialog>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

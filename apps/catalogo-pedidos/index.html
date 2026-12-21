@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b45309">
+<title>Catálogo &amp; Pedidos — Arkenesi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca">
+    <div class="logo" id="logoBox">FL</div>
+    <div>
+      <h1 id="bizName">Forno &amp; Lenha</h1>
+      <p>Catálogo &amp; Pedidos</p>
+    </div>
+  </div>
+  <button class="btn ghost" id="btnVerPedidoTopo">Ver pedido</button>
+</header>
+
+<main>
+  <!-- CARDÁPIO -->
+  <section class="view ativa" id="view-cardapio">
+    <div class="linha-controles">
+      <input type="search" id="buscaItem" placeholder="Buscar no cardápio...">
+    </div>
+    <div id="listaCardapio"></div>
+  </section>
+
+  <!-- PEDIDO / CARRINHO -->
+  <section class="view" id="view-pedido">
+    <h2 class="titulo-view">Seu pedido</h2>
+    <div id="listaCarrinho" class="lista"></div>
+    <div class="card resumo" id="resumoPedido">
+      <div class="linha-flex"><span>Subtotal</span><strong id="subtotalTxt">R$ 0,00</strong></div>
+      <div class="linha-flex"><span>Taxa de entrega</span><strong id="taxaTxt">R$ 0,00</strong></div>
+      <div class="linha-flex total"><span>Total</span><strong id="totalTxt">R$ 0,00</strong></div>
+    </div>
+    <form id="formPedido" class="card form">
+      <label>Seu nome <input id="pedNome" required placeholder="Nome do cliente"></label>
+      <label>Endereço de entrega <input id="pedEndereco" required placeholder="Rua, número, bairro"></label>
+      <label>Observação <textarea id="pedObs" rows="2" placeholder="Ex.: sem cebola, troco para R$ 100..."></textarea></label>
+      <label>Forma de pagamento
+        <select id="pedPagamento">
+          <option value="Pix">Pix</option>
+          <option value="Cartão">Cartão</option>
+          <option value="Dinheiro">Dinheiro</option>
+        </select>
+      </label>
+      <label>Taxa de entrega (R$) <input type="number" id="pedTaxa" min="0" step="0.5" value="0"></label>
+      <button class="btn bloco whatsapp" type="submit" id="btnEnviarWhats">📲 Enviar pedido no WhatsApp</button>
+    </form>
+  </section>
+
+  <!-- PEDIDOS (HISTÓRICO) -->
+  <section class="view" id="view-pedidos">
+    <h2 class="titulo-view">Pedidos recebidos</h2>
+    <div id="listaPedidos" class="lista"></div>
+  </section>
+
+  <!-- ITENS (GESTÃO) -->
+  <section class="view" id="view-itens">
+    <h2 class="titulo-view">Itens do catálogo</h2>
+    <div id="listaItens" class="lista"></div>
+    <button class="btn bloco" id="btnNovoItem">+ Novo item</button>
+  </section>
+
+  <!-- AJUSTES -->
+  <section class="view" id="view-ajustes">
+    <h2 class="titulo-view">Personalizar o app</h2>
+    <form id="formBiz" class="card form">
+      <label>Nome da loja <input id="bizNomeInput" required></label>
+      <label>WhatsApp da loja (com DDI+DDD) <input id="bizWhatsInput" inputmode="tel" placeholder="5588999999999"></label>
+      <label>Taxa de entrega padrão (R$) <input type="number" id="bizTaxaInput" min="0" step="0.5"></label>
+      <label>Iniciais da logo (1-2 letras) <input id="bizLogoInput" maxlength="2"></label>
+      <label>Cor principal <input type="color" id="bizCorInput"></label>
+      <div class="swatches" id="swatches"></div>
+      <button class="btn bloco" type="submit">Salvar personalização</button>
+    </form>
+    <h2 class="titulo-view">Dados</h2>
+    <div class="card">
+      <p class="muted">Os dados ficam salvos neste aparelho. Faça backup para trocar de celular sem perder nada.</p>
+      <button class="btn bloco" id="btnBackup">Baixar backup (JSON)</button>
+      <label class="btn bloco ghost filelabel">Restaurar backup <input type="file" id="fileRestore" accept=".json" hidden></label>
+      <button class="btn bloco perigo" id="btnReset">Apagar tudo e voltar à demonstração</button>
+    </div>
+  </section>
+</main>
+
+<div class="cartbar" id="cartBar" hidden>
+  <div class="cartbar-info"><strong id="cartQtdTxt">0 itens</strong><span id="cartTotalTxt">R$ 0,00</span></div>
+  <button class="btn" id="btnIrPedido">Ver pedido</button>
+</div>
+
+<nav class="tabbar">
+  <button data-view="cardapio" class="ativa">🍕<span>Cardápio</span></button>
+  <button data-view="pedido">🛒<span>Pedido</span></button>
+  <button data-view="pedidos">📋<span>Pedidos</span></button>
+  <button data-view="itens">🍽️<span>Itens</span></button>
+  <button data-view="ajustes">⚙️<span>Ajustes</span></button>
+</nav>
+
+<!-- MODAL ITEM -->
+<dialog id="dlgItem">
+  <form method="dialog" class="form" id="formItem">
+    <h3 id="dlgItemTitulo">Item</h3>
+    <input type="hidden" id="itId">
+    <label>Nome <input id="itNome" required></label>
+    <label>Categoria <input id="itCategoria" required placeholder="Ex.: Pizzas" list="listaCategorias"></label>
+    <datalist id="listaCategorias"></datalist>
+    <label>Descrição <textarea id="itDesc" rows="2"></textarea></label>
+    <label>Preço (R$) <input type="number" id="itPreco" min="0" step="0.5" value="0" required></label>
+    <label class="check"><input type="checkbox" id="itDisp" checked> Disponível no cardápio</label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirItem" hidden>Excluir item</button>
+  </form>
+</dialog>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
