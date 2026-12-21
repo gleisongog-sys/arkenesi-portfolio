@@ -11,7 +11,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function seed(){
   const h=hoje();
   return {
-    biz:{nome:'Studio Bella',logo:'SB',cor:'#7c3aed'},
+    biz:{nome:'Studio Bella',logo:'SB',cor:'#7c3aed',tema:'auto'},
     services:[
       {id:uid(),nome:'Corte feminino',dur:45,preco:60},
       {id:uid(),nome:'Coloração',dur:90,preco:180},
@@ -99,6 +99,7 @@ function renderServicos(){
 }
 function aplicarBiz(){
   document.documentElement.style.setProperty('--cor',db.biz.cor);
+  aplicarTema();
   document.querySelector('meta[name=theme-color]').setAttribute('content',db.biz.cor);
   $('#bizName').textContent=db.biz.nome; $('#logoBox').textContent=db.biz.logo||db.biz.nome.slice(0,2).toUpperCase();
   $('#bizNomeInput').value=db.biz.nome; $('#bizLogoInput').value=db.biz.logo||''; $('#bizCorInput').value=db.biz.cor;
@@ -210,3 +211,16 @@ load();
 $('#dataAgenda').value=hoje();
 renderTudo();
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+
+/* ------- Tema claro/escuro (salvo nas configurações) ------- */
+function normalizarTema(){ if(db&&db.biz&&!['auto','claro','escuro'].includes(db.biz.tema)) db.biz.tema='auto'; }
+function aplicarTema(){
+  normalizarTema(); if(!db||!db.biz) return;
+  const mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+  const t=db.biz.tema==='escuro'?'escuro':db.biz.tema==='claro'?'claro':(mq&&mq.matches?'escuro':'claro');
+  document.documentElement.setAttribute('data-tema',t);
+  document.querySelectorAll('#segTema button').forEach(b=>b.classList.toggle('ativa',b.dataset.tema===db.biz.tema));
+}
+if(window.matchMedia){ const mqT=window.matchMedia('(prefers-color-scheme: dark)'); if(mqT.addEventListener) mqT.addEventListener('change',()=>{ if(db&&db.biz&&(db.biz.tema||'auto')==='auto') aplicarTema(); }); }
+document.querySelectorAll('#segTema button').forEach(b=>b.addEventListener('click',()=>{ db.biz.tema=b.dataset.tema; save(); aplicarTema(); toast('Aparência atualizada.'); }));
+aplicarTema();
