@@ -359,3 +359,7 @@ input,select,textarea{padding-top:12px;padding-bottom:12px}
 .cartbar-info{min-width:0}
 .cartbar-info span{font-weight:700}
 .cartbar .btn{flex:none}
+
+/* Divisória do menu lateral (21/12/2026): linha de 1px entre os itens, com recuo de 18px das laterais do modal */
+.menu-item{position:relative}
+.menu-item + .menu-item::before{content:"";position:absolute;top:0;left:2px;right:2px;height:1px;background:var(--borda);pointer-events:none}
