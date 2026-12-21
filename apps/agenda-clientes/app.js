@@ -105,7 +105,74 @@ function aplicarBiz(){
   $('#bizNomeInput').value=db.biz.nome; $('#bizLogoInput').value=db.biz.logo||''; $('#bizCorInput').value=db.biz.cor;
   document.title=db.biz.nome+' — Agenda & Clientes';
 }
-function renderTudo(){ aplicarBiz(); renderAgenda(); renderClientes(); renderServicos(); }
+function renderTudo(){ aplicarBiz(); renderAgenda(); renderClientes(); renderServicos(); renderPedidos(); renderDisponibilidade(); }
+
+/* ------- Solicitações da agenda pública (LojaDB) ------- */
+const ROTULO_SOL={pendente:'em solicitação',confirmada:'confirmada',recusada:'recusada'};
+function atualizarBadgePedidos(){
+  const n=LojaDB.pendentes().length;
+  const badge=$('#badgePedidos');
+  badge.hidden=n===0; badge.textContent=n;
+}
+function irParaPedidos(){ document.querySelector('.tabbar button[data-view="pedidos"]').click(); }
+function renderPedidos(){
+  atualizarBadgePedidos();
+  /* banner na agenda */
+  const n=LojaDB.pendentes().length;
+  $('#pedidosBox').innerHTML= n? `<button type="button" class="alerta-pedidos" id="bannerPedidos">🔔 Você tem ${n} ${n===1?'nova solicitação':'novas solicitações'} da agenda pública — toque para decidir</button>` : '';
+  const banner=$('#bannerPedidos'); if(banner) banner.addEventListener('click',irParaPedidos);
+  /* lista */
+  const loja=LojaDB.getLoja();
+  const ordem={pendente:0,confirmada:1,recusada:2};
+  const lista=[...loja.solicitacoes].sort((a,b)=> (ordem[a.status]-ordem[b.status]) || (a.data+a.hora).localeCompare(b.data+b.hora));
+  const box=$('#listaPedidos');
+  if(!lista.length){ box.innerHTML=`<div class="card vazio">Nenhuma solicitação ainda. Compartilhe sua agenda pública para começar a receber pedidos.</div>`; return; }
+  box.innerHTML=lista.map(r=>{
+    const svc=servico(r.serviceId), pr=pro(r.proId);
+    const acoes = r.status==='pendente'
+      ? `<div class="acoes-pedido"><button class="btn" data-acao="confirmar" data-id="${r.id}">Confirmar</button><button class="btn perigo" data-acao="recusar" data-id="${r.id}">Recusar</button></div>`
+      : `<a class="btn bloco ghost" href="${LojaDB.linkWhatsApp(r, r.status==='confirmada'?'confirmacao':'recusa')}" target="_blank" rel="noopener">${r.status==='confirmada'?'Enviar confirmação no WhatsApp':'Enviar aviso no WhatsApp'}</a>`;
+    return `<div class="card pedido-card ${r.status==='pendente'?'pendente':''}">
+      <div class="linha-flex"><span class="quem">${esc(r.nome)}</span><span class="badge b-${r.status==='pendente'?'pendente':r.status==='confirmada'?'confirmado':'cancelado'}">${ROTULO_SOL[r.status]}</span></div>
+      <div class="det">${esc(svc.nome)} · ${esc(pr.nome)} · ${fmtBRL(svc.preco)}</div>
+      <div class="det">📅 ${fmtData(r.data)} às <strong>${r.hora}</strong> · 📱 ${esc(r.fone)}</div>
+      ${acoes}</div>`;
+  }).join('');
+  box.querySelectorAll('[data-acao]').forEach(b=>b.addEventListener('click',()=>{
+    const id=b.dataset.id;
+    if(b.dataset.acao==='confirmar'){
+      const r=LojaDB.confirmar(id);
+      if(!r.ok){ toast('⚠️ '+r.erro); return; }
+      load(); renderTudo();
+      toast('Confirmado! Toque em "Enviar confirmação no WhatsApp" no cartão para avisar o cliente.');
+    } else {
+      const r=LojaDB.recusar(id);
+      if(!r.ok){ toast('⚠️ '+r.erro); return; }
+      renderPedidos();
+      toast('Recusado — horário liberado. Avise o cliente pelo botão do WhatsApp no cartão.');
+    }
+  }));
+}
+
+/* ------- Disponibilidade da agenda pública ------- */
+function renderDisponibilidade(){
+  const disp=LojaDB.getDisponibilidade();
+  document.querySelectorAll('#dispDias button').forEach(b=>b.classList.toggle('ativa',disp.dias.includes(Number(b.dataset.dow))));
+  $('#dispInicio').value=disp.inicio; $('#dispFim').value=disp.fim; $('#dispIntervalo').value=String(disp.intervalo);
+}
+document.querySelectorAll('#dispDias button').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('ativa')));
+$('#btnSalvarDisp').addEventListener('click',()=>{
+  const dias=[...document.querySelectorAll('#dispDias button.ativa')].map(b=>Number(b.dataset.dow));
+  if(!dias.length){ toast('Escolha pelo menos um dia de atendimento.'); return; }
+  LojaDB.setDisponibilidade({dias,inicio:$('#dispInicio').value||'08:00',fim:$('#dispFim').value||'18:00',intervalo:Number($('#dispIntervalo').value)||30});
+  toast('Disponibilidade salva — a agenda pública já usa a nova grade.');
+});
+
+/* Atualiza sozinho quando a página pública grava uma solicitação em outra aba */
+window.addEventListener('storage',e=>{
+  if(e.key===LojaDB.LOJA_KEY){ renderPedidos(); toast('🔔 Nova solicitação na agenda pública.'); }
+  if(e.key===LojaDB.ADMIN_KEY){ load(); renderTudo(); }
+});
 
 /* ------- Agendamento ------- */
 function preencherSelects(){
@@ -128,6 +195,10 @@ $('#formAgendamento').addEventListener('submit',e=>{
   const dados={clientId:$('#agCliente').value,serviceId:$('#agServico').value,proId:$('#agPro').value,data:$('#agData').value,hora:$('#agHora').value,status:$('#agStatus').value};
   const conflito=db.appointments.find(a=>a.id!==id&&a.proId===dados.proId&&a.data===dados.data&&a.hora===dados.hora&&a.status!=='cancelado');
   if(conflito){ toast('⚠️ '+pro(dados.proId).nome+' já tem agendamento neste horário.'); return; }
+  const iniSol=(()=>{const[H,M]=dados.hora.split(':').map(Number);return H*60+M})();
+  const durSol=servico(dados.serviceId).dur||30;
+  const solPendente=LojaDB.pendentes().find(r=>r.proId===dados.proId&&r.data===dados.data&&(()=>{const[H,M]=r.hora.split(':').map(Number);const ri=H*60+M;const rd=servico(r.serviceId).dur||30;return iniSol<ri+rd&&ri<iniSol+durSol})());
+  if(solPendente){ toast('⚠️ Há uma solicitação da agenda pública neste horário — resolva em Pedidos antes de agendar por cima.'); return; }
   if(id){ Object.assign(db.appointments.find(a=>a.id===id),dados); } else { db.appointments.push({id:uid(),...dados}); }
   save(); $('#dlgAgendamento').close(); $('#dataAgenda').value=dados.data; renderAgenda(); toast('Agendamento salvo.');
 });
@@ -197,14 +268,14 @@ $('#formBiz').addEventListener('submit',e=>{
   db.biz.cor=$('#bizCorInput').value; save(); aplicarBiz(); toast('Personalização salva.');
 });
 $('#btnBackup').addEventListener('click',()=>{
-  const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+  const blob=new Blob([JSON.stringify({agenda:db,loja:LojaDB.getLoja()},null,2)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='agenda-clientes-backup.json'; a.click(); URL.revokeObjectURL(a.href);
 });
 $('#fileRestore').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
-  f.text().then(t=>{ try{ const novo=JSON.parse(t); if(!novo.biz||!Array.isArray(novo.clients)) throw 0; db=novo; save(); renderTudo(); toast('Backup restaurado.'); }catch(_){ toast('Arquivo de backup inválido.'); } });
+  f.text().then(t=>{ try{ const bruto=JSON.parse(t); const novo=bruto.agenda||bruto; if(!novo.biz||!Array.isArray(novo.clients)) throw 0; db=novo; save(); if(bruto.loja&&bruto.loja.disponibilidade) LojaDB.saveLoja(bruto.loja); renderTudo(); toast('Backup restaurado.'); }catch(_){ toast('Arquivo de backup inválido.'); } });
 });
-$('#btnReset').addEventListener('click',()=>{ if(confirm('Apagar todos os dados e voltar à demonstração?')){ localStorage.removeItem(KEY); load(); $('#dataAgenda').value=hoje(); renderTudo(); toast('Demonstração restaurada.'); } });
+$('#btnReset').addEventListener('click',()=>{ if(confirm('Apagar todos os dados e voltar à demonstração?')){ localStorage.removeItem(KEY); LojaDB.resetLoja(); load(); $('#dataAgenda').value=hoje(); renderTudo(); toast('Demonstração restaurada.'); } });
 
 /* ------- Início ------- */
 load();

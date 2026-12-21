@@ -32,8 +32,16 @@
         <button id="btnSemana" class="seg-btn">Semana</button>
       </div>
     </div>
+    <div id="pedidosBox"></div>
     <div id="retornosBox"></div>
     <div id="listaAgenda" class="lista"></div>
+  </section>
+
+  <!-- PEDIDOS (agenda pública) -->
+  <section class="view" id="view-pedidos">
+    <h2 class="titulo-view">Solicitações da agenda pública</h2>
+    <p class="muted" style="margin:0 2px 12px">Quem pede horário pela sua página pública aparece aqui. Ao confirmar, o horário entra na agenda; ao recusar, ele volta a ficar livre na página.</p>
+    <div id="listaPedidos" class="lista"></div>
   </section>
 
   <!-- CLIENTES -->
@@ -65,6 +73,37 @@
       <div class="swatches" id="swatches"></div>
       <button class="btn bloco" type="submit">Salvar personalização</button>
     </form>
+    <h2 class="titulo-view">Agenda pública</h2>
+    <div class="card stack">
+      <p class="muted">É pela página pública que seus clientes pedem horários sozinhos. Defina aqui os dias e horários em que você atende — é essa grade que a página mostra como disponível.</p>
+      <div>
+        <span class="rotulo-campo">Dias de atendimento</span>
+        <div class="dias-semana" id="dispDias">
+          <button type="button" data-dow="1">Seg</button>
+          <button type="button" data-dow="2">Ter</button>
+          <button type="button" data-dow="3">Qua</button>
+          <button type="button" data-dow="4">Qui</button>
+          <button type="button" data-dow="5">Sex</button>
+          <button type="button" data-dow="6">Sáb</button>
+          <button type="button" data-dow="0">Dom</button>
+        </div>
+      </div>
+      <div class="grid2">
+        <label class="campo">Abre às <input type="time" id="dispInicio"></label>
+        <label class="campo">Fecha às <input type="time" id="dispFim"></label>
+      </div>
+      <label class="campo">Intervalo entre horários
+        <select id="dispIntervalo">
+          <option value="15">a cada 15 min</option>
+          <option value="20">a cada 20 min</option>
+          <option value="30">a cada 30 min</option>
+          <option value="45">a cada 45 min</option>
+          <option value="60">a cada 1 hora</option>
+        </select>
+      </label>
+      <button class="btn bloco" id="btnSalvarDisp" type="button">Salvar disponibilidade</button>
+      <a class="btn bloco ghost" href="agenda-publica.html" target="_blank" rel="noopener">Abrir minha agenda pública</a>
+    </div>
     <h2 class="titulo-view">Aparência</h2>
     <div class="card">
       <div class="seg seg-tema" id="segTema">
@@ -86,6 +125,7 @@
 
 <nav class="tabbar">
   <button data-view="agenda" class="ativa"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17"/><path d="M8 3v3.5M16 3v3.5"/><path d="M7.5 14h3M7.5 17h6"/></svg><span>Agenda</span></button>
+  <button data-view="pedidos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9L19.5 8v12a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V5A1.5 1.5 0 0 1 6 3.5Z"/><path d="M14.5 3.5V8.5H19.5"/><path d="M8 13h8M8 16.5h5"/></svg><span>Pedidos</span><span class="badge-tab" id="badgePedidos" hidden>0</span></button>
   <button data-view="clientes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3.6 19.6c.7-3.1 2.8-4.7 5.4-4.7s4.7 1.6 5.4 4.7"/><path d="M15.8 5.2a3.4 3.4 0 0 1 0 5.9"/><path d="M17.9 15.4c1.3.8 2.2 2.2 2.5 4.2"/></svg><span>Clientes</span></button>
   <button data-view="servicos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.2" cy="6.2" r="2.7"/><circle cx="6.2" cy="17.8" r="2.7"/><path d="M8.4 8.4 20 20M8.4 15.6 20 4"/></svg><span>Serviços</span></button>
   <button data-view="ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v6.7M7 15.3V20M12 4v2.7M12 11.3V20M17 4v9.7M17 18.3V20"/><circle cx="7" cy="13" r="2.3"/><circle cx="12" cy="9" r="2.3"/><circle cx="17" cy="16" r="2.3"/></svg><span>Ajustes</span></button>
@@ -161,6 +201,7 @@
 </dialog>
 
 <div id="toast"></div>
+<script src="loja.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

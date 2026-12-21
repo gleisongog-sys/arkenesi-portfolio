@@ -138,3 +138,53 @@ option{background:var(--card);color:var(--texto)}
 :root[data-tema="escuro"] .b-cancelado{background:rgba(255,110,90,.15);color:#ff9d8f}
 :root[data-tema="escuro"] .retorno{background:color-mix(in srgb,#f5c542 10%,var(--card));border-color:rgba(245,197,66,.35)}
 :root[data-tema="escuro"] .retorno a{color:#6fe08c}
+
+/* ============================================================
+   PRO — Solicitações, disponibilidade e agenda pública
+   ============================================================ */
+/* selo de pendentes na barra inferior */
+.badge-tab{position:absolute;top:4px;right:calc(50% - 24px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#d92d20;color:#fff;font-size:11px;font-weight:800;line-height:19px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+/* banner de pendentes na agenda */
+.alerta-pedidos{display:block;width:100%;text-align:left;font:inherit;font-size:14px;font-weight:700;color:var(--texto);background:color-mix(in srgb,#f5c542 16%,var(--card));border:1.5px solid rgba(214,164,32,.55);border-radius:var(--raio);padding:13px 14px;margin-bottom:12px;cursor:pointer;box-shadow:var(--sombra)}
+.alerta-pedidos:active{transform:scale(.99)}
+/* cartões de solicitação */
+.pedido-card .quem{font-weight:700}
+.pedido-card .det{font-size:13px;color:var(--muted);margin-top:3px}
+.pedido-card.pendente{border-color:rgba(214,164,32,.65);box-shadow:var(--sombra),0 0 0 1px rgba(214,164,32,.35)}
+.acoes-pedido{display:flex;gap:9px;margin-top:11px}
+.acoes-pedido .btn{flex:1}
+.pedido-card .btn.bloco{margin-top:11px}
+/* formulário de disponibilidade */
+.rotulo-campo{display:block;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.campo{font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+.campo input,.campo select{text-transform:none;letter-spacing:0}
+.dias-semana{display:flex;gap:6px;flex-wrap:wrap}
+.dias-semana button{flex:1;min-width:42px;min-height:48px;font:inherit;font-size:14px;font-weight:700;border-radius:12px;border:1.5px solid var(--borda);background:var(--card);color:var(--muted);cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.dias-semana button.ativa{background:var(--cor);border-color:var(--cor);color:#fff}
+/* --- agenda pública --- */
+.pub-intro{font-size:15px;color:var(--muted);margin:2px 2px 4px;line-height:1.45}
+.pub-servico{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:var(--texto);cursor:pointer}
+.pub-servico-nome{font-weight:700;flex:1}
+.pub-servico.sel{border-color:var(--cor);box-shadow:var(--sombra),0 0 0 1.5px var(--cor)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:inherit;font-size:15px;font-weight:600;min-height:48px;padding:10px 18px;border-radius:30px;border:1.5px solid var(--borda);background:var(--card);color:var(--texto);cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.chip.ativa{background:var(--cor);border-color:var(--cor);color:#fff}
+.dias-scroll{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.dia-chip{flex:0 0 auto;scroll-snap-align:start;width:64px;min-height:74px;font:inherit;border-radius:14px;border:1.5px solid var(--borda);background:var(--card);color:var(--texto);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 2px}
+.dia-chip .dia-sem{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.dia-chip .dia-num{font-size:16px;font-weight:800}
+.dia-chip .dia-off{font-size:10px;font-weight:700;color:var(--perigo)}
+.dia-chip.ativa{border-color:var(--cor);box-shadow:0 0 0 1.5px var(--cor)}
+.dia-chip.ativa .dia-sem{color:var(--cor-ui)}
+.dia-chip:disabled{opacity:.45;cursor:not-allowed}
+.grade-horas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hora-chip{font:inherit;font-size:15px;font-weight:700;min-height:48px;border-radius:12px;border:1.5px solid var(--borda);background:var(--card);color:var(--texto);cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.hora-chip.ativa{background:var(--cor);border-color:var(--cor);color:#fff}
+.erro{color:var(--perigo);font-size:14px;font-weight:600}
+.resumo{background:var(--trilho);border-radius:var(--raio-sm);padding:11px 13px;font-size:14px;line-height:1.5;color:var(--texto)}
+.sucesso-card{text-align:center;padding:28px 18px}
+.sucesso-icone{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#1d7a38;color:#fff;font-size:32px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px -8px rgba(29,122,56,.55)}
+.sucesso-card h2{font-size:20px;margin-bottom:8px}
+.sucesso-card .muted{margin-top:8px;line-height:1.5}
+:root[data-tema="escuro"] .sucesso-icone{background:#2f9e4f}
+:root[data-tema="escuro"] .alerta-pedidos{border-color:rgba(245,197,66,.4)}
