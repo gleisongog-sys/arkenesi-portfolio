@@ -8,7 +8,7 @@ const STATUS=['novo','preparando','saiu','entregue'];
 
 function seed(){
   return {
-    biz:{nome:'Forno & Lenha',logo:'FL',cor:'#b45309',whatsapp:'5588999991000',taxa:5},
+    biz:{nome:'Forno & Lenha',logo:'FL',cor:'#b45309',whatsapp:'5588999991000',taxa:5,tema:'auto'},
     items:[
       {id:uid(),nome:'Pizza Margherita',categoria:'Pizzas',desc:'Molho de tomate, mussarela, manjericão fresco e azeite.',preco:38,disponivel:true},
       {id:uid(),nome:'Pizza Calabresa',categoria:'Pizzas',desc:'Calabresa fatiada, cebola roxa, mussarela e orégano.',preco:42,disponivel:true},
@@ -160,6 +160,7 @@ function abrirItem(id){
 /* ------- Negócio / ajustes ------- */
 function aplicarBiz(){
   document.documentElement.style.setProperty('--cor',db.biz.cor);
+  aplicarTema();
   document.querySelector('meta[name=theme-color]').setAttribute('content',db.biz.cor);
   $('#bizName').textContent=db.biz.nome; $('#logoBox').textContent=db.biz.logo||db.biz.nome.slice(0,2).toUpperCase();
   $('#bizNomeInput').value=db.biz.nome; $('#bizWhatsInput').value=db.biz.whatsapp||''; $('#bizTaxaInput').value=db.biz.taxa??0;
@@ -226,3 +227,16 @@ load();
 $('#pedTaxa').value=db.biz.taxa||0;
 renderTudo();
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+
+/* ------- Tema claro/escuro (salvo nas configurações) ------- */
+function normalizarTema(){ if(db&&db.biz&&!['auto','claro','escuro'].includes(db.biz.tema)) db.biz.tema='auto'; }
+function aplicarTema(){
+  normalizarTema(); if(!db||!db.biz) return;
+  const mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+  const t=db.biz.tema==='escuro'?'escuro':db.biz.tema==='claro'?'claro':(mq&&mq.matches?'escuro':'claro');
+  document.documentElement.setAttribute('data-tema',t);
+  document.querySelectorAll('#segTema button').forEach(b=>b.classList.toggle('ativa',b.dataset.tema===db.biz.tema));
+}
+if(window.matchMedia){ const mqT=window.matchMedia('(prefers-color-scheme: dark)'); if(mqT.addEventListener) mqT.addEventListener('change',()=>{ if(db&&db.biz&&(db.biz.tema||'auto')==='auto') aplicarTema(); }); }
+document.querySelectorAll('#segTema button').forEach(b=>b.addEventListener('click',()=>{ db.biz.tema=b.dataset.tema; save(); aplicarTema(); toast('Aparência atualizada.'); }));
+aplicarTema();
