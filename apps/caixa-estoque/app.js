@@ -502,14 +502,28 @@ document.querySelectorAll('.tabbar button').forEach(b=>b.addEventListener('click
   window.scrollTo({top:0});
 }));
 /* ------- Como usar (guia de introdução) ------- */
+let viewAnterior='vender';
+function ativarView(nome){
+  document.querySelectorAll('.tabbar button').forEach(x=>x.classList.toggle('ativa',x.dataset.view===nome));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('ativa',v.id==='view-'+nome));
+  window.scrollTo({top:0});
+}
 function irParaAjuda(){
+  const atual=document.querySelector('.view.ativa');
+  if(atual&&atual.id!=='view-ajuda') viewAnterior=atual.id.replace('view-','');
   document.querySelectorAll('.tabbar button').forEach(x=>x.classList.remove('ativa'));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('ativa',v.id==='view-ajuda'));
   window.scrollTo({top:0});
 }
-$('#btnAjudaTopo').addEventListener('click',irParaAjuda);
 $('#btnAjudaAjustes').addEventListener('click',irParaAjuda);
-$('#btnVoltarAjuda').addEventListener('click',()=>document.querySelector('.tabbar button[data-view="ajustes"]').click());
+$('#btnVoltarAjuda').addEventListener('click',()=>ativarView(viewAnterior));
+/* ------- Menu superior (☰): Guia de como usar e Ajustes ------- */
+const menuTopoEl=$('#menuTopo'),btnMenuEl=$('#btnMenuTopo');
+function fecharMenu(){ menuTopoEl.hidden=true; btnMenuEl.setAttribute('aria-expanded','false'); }
+btnMenuEl.addEventListener('click',e=>{ e.stopPropagation(); const abrir=menuTopoEl.hidden; menuTopoEl.hidden=!abrir; btnMenuEl.setAttribute('aria-expanded',String(abrir)); });
+document.addEventListener('click',e=>{ if(!menuTopoEl.hidden&&!e.target.closest('.menu-wrap')) fecharMenu(); });
+$('#menuGuia').addEventListener('click',()=>{ fecharMenu(); irParaAjuda(); });
+$('#menuAjustes').addEventListener('click',()=>{ fecharMenu(); ativarView('ajustes'); });
 $('#btnNovoProdutoTopo').addEventListener('click',()=>abrirProduto(null));
 $('#btnNovoProduto').addEventListener('click',()=>abrirProduto(null));
 document.querySelectorAll('[data-fechar]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
