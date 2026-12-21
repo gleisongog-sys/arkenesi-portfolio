@@ -19,7 +19,7 @@ input[type=color]{height:46px;padding:4px}
 .btn.perigo{background:transparent;color:var(--perigo);border:1.5px solid var(--perigo)}
 .btn.bloco{width:100%;margin-top:10px}
 .btn.mini{min-height:40px;padding:8px 12px;font-size:14px}
-.lista{display:flex;flex-direction:column;gap:9px}
+.lista{display:flex;flex-direction:column;gap:12px}
 .card{background:var(--card);border:1px solid var(--borda);border-radius:15px;padding:13px 14px}
 .card.clicavel{cursor:pointer}
 .linha-flex{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -179,3 +179,61 @@ option{background:var(--card);color:var(--texto)}
 .ajuda-area:last-child{margin-bottom:0}
 .ajuda-area strong{display:block;margin-bottom:2px}
 #view-ajuda .card p{font-size:15px;line-height:1.5}
+
+/* ============================================================
+   LAPIDACAO 21/12/2026 — tres padroes novos da linha:
+   1) FADE DE TEXTO: linha de lista/tabela nao quebra — o texto
+      flexivel desvanesce no final (como os nomes das cartas na
+      Colecao do ArcDex); o valor se adapta ao conteudo, nunca
+      quebra e NUNCA leva fade.
+   2) COR ORGANIZACIONAL: degraus perceptiveis entre fundo,
+      cartao e borda; semantica fixa (verde=positivo, vermelho=
+      negativo/perigo, ambar=pendente/alerta, neutro=cinza).
+   3) SETAS DE SELECT a 18px da borda direita do campo.
+   ============================================================ */
+/* --- 1) Fade: textos flexiveis de uma linha --- */
+.fluxo-item>span,
+.alerta-vencidas .item>span,
+.barra-top>*:first-child,
+.linha-flex>div:first-child>strong,
+.linha-flex>div:first-child>.muted,
+.linha-flex>strong:first-child{white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent 98%);mask-image:linear-gradient(to right,#000 82%,transparent 98%)}
+.linha-flex>div:first-child>strong{display:block}
+.linha-flex>div:first-child,.linha-flex>strong:first-child,.barra-top>*:first-child{min-width:0}
+/* --- 1) Valores: espaco pelo conteudo, sem quebra, sem fade --- */
+.fluxo-item>strong,
+.alerta-vencidas .item>strong,
+.barra-top>*:last-child,
+.lanc-valor,.valor-pos,.valor-neg,
+.linha-flex>span:last-child,
+.comp-mes .linha-flex>span{flex:0 0 auto;white-space:nowrap}
+/* --- 2) Cor organizacional: degraus de superficie --- */
+:root{--borda:#cbdfd0}
+:root[data-tema="escuro"]{--card:#1d2a21;--borda:#37493d}
+/* --- Setas dos selects: 18px de respiro da borda direita (padrao da linha) ---
+   A seta nativa nao permite posicionamento; entra chevron proprio a 18px da
+   borda, com padding-right que mantem o texto longe da seta. */
+select{appearance:none;-webkit-appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%235f7166' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center;background-size:12px 8px}
+:root[data-tema="escuro"] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23a7bcae' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+input[type="date"]{padding-right:18px}
+
+/* ============================================================
+   MENU SUPERIOR (☰) — 21/12/2026: "Guia de como usar" e
+   "Ajustes" moram no menu da barra superior; a aba Ajustes
+   saiu da barra inferior. Alvo do ☰ ≥ 48px; o menu fecha ao
+   tocar fora ou no proprio botao.
+   ============================================================ */
+.menu-wrap{position:relative;flex:none}
+.btn-menu{width:48px;height:48px;min-width:48px;border-radius:13px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:#fff;font-size:21px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.btn-menu:active{transform:scale(.97)}
+.menu-topo{position:absolute;top:calc(100% + 8px);right:0;min-width:224px;background:var(--card);color:var(--texto);border:1px solid var(--borda);border-radius:15px;box-shadow:0 18px 42px -12px rgba(0,0,0,.38);padding:6px;z-index:45;display:flex;flex-direction:column;gap:2px}
+.menu-topo[hidden]{display:none}
+.menu-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:12px;min-height:48px;font:inherit;font-size:15px;font-weight:600;color:var(--texto);cursor:pointer}
+.menu-item:active{background:var(--trilho)}
+
+/* --- Espacamento entre cards: 12px (padrao da linha) ---
+   Listas e grades usam gap de 12px; cards irmaos fora de lista
+   ganham o mesmo respiro. O respiro das bordas (16px) nao muda. */
+.card+.card{margin-top:12px}
+.lista>.card+.card,.stack>.card+.card{margin-top:0}
+.card+.lista,.lista+.card{margin-top:12px}

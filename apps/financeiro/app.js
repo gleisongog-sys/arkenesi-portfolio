@@ -465,6 +465,14 @@ document.querySelectorAll('.tabbar button').forEach(b=>b.addEventListener('click
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('ativa',v.id==='view-'+b.dataset.view));
   window.scrollTo({top:0});
 }));
+/* ------- Menu superior (☰): Guia de como usar e Ajustes ------- */
+const menuTopoEl=$('#menuTopo'),btnMenuEl=$('#btnMenuTopo');
+function fecharMenu(){ menuTopoEl.hidden=true; btnMenuEl.setAttribute('aria-expanded','false'); }
+function ativarView(nome){ document.querySelectorAll('.tabbar button').forEach(x=>x.classList.toggle('ativa',x.dataset.view===nome)); document.querySelectorAll('.view').forEach(v=>v.classList.toggle('ativa',v.id==='view-'+nome)); window.scrollTo({top:0}); }
+btnMenuEl.addEventListener('click',e=>{ e.stopPropagation(); const abrir=menuTopoEl.hidden; menuTopoEl.hidden=!abrir; btnMenuEl.setAttribute('aria-expanded',String(abrir)); });
+document.addEventListener('click',e=>{ if(!menuTopoEl.hidden&&!e.target.closest('.menu-wrap')) fecharMenu(); });
+$('#menuGuia').addEventListener('click',()=>{ fecharMenu(); abrirAjuda(); });
+$('#menuAjustes').addEventListener('click',()=>{ fecharMenu(); ativarView('ajustes'); });
 /* ------- Como usar (guia de introdução) ------- */
 let viewAnterior='resumo';
 function abrirAjuda(){
