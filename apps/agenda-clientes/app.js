@@ -498,7 +498,7 @@ load();
 $('#dataAgenda').value=hoje();
 $('#dataCaixa').value=caixaData;
 renderTudo();
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}); }
 
 /* ------- Tema claro/escuro (salvo nas configurações) ------- */
 function normalizarTema(){ if(db&&db.biz&&!['auto','claro','escuro'].includes(db.biz.tema)) db.biz.tema='auto'; }
