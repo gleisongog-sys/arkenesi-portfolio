@@ -71,3 +71,79 @@ dialog h3{font-size:18px}
 #view-ajustes .form .btn.bloco{margin-top:0}
 .stack{display:flex;flex-direction:column;gap:12px}
 .stack>.btn.bloco{margin-top:0}
+
+/* ============================================================
+   ARKENESI PREMIUM v2 — sistema de design + modo escuro
+   ============================================================ */
+:root{
+  --raio:18px; --raio-sm:13px;
+  --sombra:0 1px 2px rgba(23,16,48,.05),0 10px 26px -14px rgba(23,16,48,.22);
+  --sombra-btn:0 8px 18px -8px color-mix(in srgb,var(--cor) 75%,transparent);
+  --cor-ui:var(--cor);
+  --trilho:color-mix(in srgb,var(--cor) 13%,var(--card));
+}
+:root[data-tema="escuro"]{
+  --fundo:#0f1512; --card:#18211b; --texto:#edf5ef; --muted:#9db1a3; --borda:#2a362e;
+  --pos:#3ecf7a; --neg:#ff8a7a;
+  --sombra:0 1px 2px rgba(0,0,0,.45),0 12px 28px -14px rgba(0,0,0,.6);
+  --cor-ui:color-mix(in srgb,var(--cor) 58%,#fff);
+  --perigo:#ff8a7a;
+}
+body{font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;transition:background-color .3s ease,color .3s ease}
+::selection{background:color-mix(in srgb,var(--cor) 30%,transparent)}
+/* --- Tipografia com hierarquia --- */
+.topo h1{font-size:20px;font-weight:800;letter-spacing:-.2px}
+.topo p{font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;opacity:.82;margin-top:1px}
+.titulo-view{font-size:15px;font-weight:800;letter-spacing:.1px}
+.form label,.campo{font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase}
+.form label.check{text-transform:none;letter-spacing:0}
+input,select,textarea{text-transform:none}
+/* --- Cabeçalho com presença de marca --- */
+.topo{background:linear-gradient(135deg,color-mix(in srgb,var(--cor) 84%,#000) 0%,var(--cor) 58%,color-mix(in srgb,var(--cor) 80%,#fff) 135%);box-shadow:0 10px 24px -12px color-mix(in srgb,var(--cor) 80%,transparent)}
+.logo{border-radius:14px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.38),0 6px 14px -6px rgba(0,0,0,.35);letter-spacing:.5px}
+.topo .btn.ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.55);box-shadow:none}
+/* --- Cartões --- */
+.card{border-radius:var(--raio);box-shadow:var(--sombra);transition:background-color .3s ease,border-color .3s ease,transform .15s ease}
+main{padding:16px 14px}
+/* --- Campos refinados --- */
+input,select,textarea{background:var(--card);border-radius:var(--raio-sm);border-width:1.5px;transition:border-color .2s ease,box-shadow .2s ease,background-color .3s ease}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cor-ui);box-shadow:0 0 0 3.5px color-mix(in srgb,var(--cor) 20%,transparent)}
+dialog{background:var(--card);color:var(--texto);border-radius:22px;box-shadow:0 24px 60px -18px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(10,8,20,.55)}
+option{background:var(--card);color:var(--texto)}
+/* --- Botões com profundidade --- */
+.btn{border-radius:var(--raio-sm);transition:transform .12s ease,box-shadow .2s ease,background-color .3s ease,color .3s ease,border-color .3s ease}
+.btn:not(.ghost):not(.perigo){background-image:linear-gradient(180deg,color-mix(in srgb,var(--cor) 88%,#fff),color-mix(in srgb,var(--cor) 94%,#000));box-shadow:var(--sombra-btn),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn:active{transform:translateY(1px) scale(.995)}
+.btn.ghost{border-color:var(--cor-ui);color:var(--cor-ui)}
+.topo .btn.ghost{color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.perigo{border-color:var(--perigo);color:var(--perigo)}
+:focus-visible{outline:2.5px solid var(--cor-ui);outline-offset:2px}
+/* --- Segmentado (Dia/Semana e tema) --- */
+.seg{display:flex;background:var(--trilho);border-radius:12px;padding:3px;gap:2px}
+.seg-btn{border:0;background:transparent;padding:9px 16px;min-height:44px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;flex:1;transition:background-color .2s ease,color .2s ease}
+.seg-btn.ativa{background:var(--card);color:var(--cor-ui);box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.seg-tema .seg-btn{padding:9px 6px;font-size:13.5px}
+/* --- Barra inferior com ícones SVG --- */
+.tabbar{background:var(--card);box-shadow:0 -8px 24px -14px rgba(0,0,0,.25);transition:background-color .3s ease}
+.tabbar button{position:relative;transition:color .2s ease}
+.tabbar button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tabbar button span{letter-spacing:.2px}
+.tabbar button.ativa{color:var(--cor-ui)}
+.tabbar button.ativa span{font-weight:800}
+.tabbar button.ativa::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:26px;height:3.5px;border-radius:0 0 4px 4px;background:var(--cor-ui)}
+/* --- Toast e swatches --- */
+#toast{box-shadow:0 12px 30px -10px rgba(0,0,0,.4);font-weight:600}
+:root[data-tema="escuro"] #toast{background:var(--card);color:var(--texto);border:1px solid var(--borda)}
+.swatches button{border:2px solid var(--card);box-shadow:0 0 0 1.5px var(--borda),0 3px 8px rgba(0,0,0,.18)}
+/* --- Toque em cartões clicáveis --- */
+.ag:active,.cliente-card:active,.card.clicavel:active,.gestao-card:active{transform:scale(.99)}
+
+/* --- Financeiro: trilhos dos gráficos e selos --- */
+.barra-fundo,.progresso-fundo{background:var(--trilho)}
+:root[data-tema="escuro"] .b-pago{background:rgba(52,199,89,.16);color:#6fe08c}
+:root[data-tema="escuro"] .b-pendente{background:rgba(245,197,66,.15);color:#f5cf6b}
+:root[data-tema="escuro"] .b-vencida{background:rgba(255,110,90,.15);color:#ff9d8f}
+:root[data-tema="escuro"] .b-vencendo{background:rgba(255,150,60,.16);color:#ffb066}
+:root[data-tema="escuro"] .b-recorrente{background:rgba(148,156,180,.18);color:#b9c0d4}
+:root[data-tema="escuro"] .alerta-vencidas{background:color-mix(in srgb,#ff6e5a 9%,var(--card));border-color:rgba(255,110,90,.35)}
