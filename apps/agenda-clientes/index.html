@@ -44,6 +44,24 @@
     <div id="listaPedidos" class="lista"></div>
   </section>
 
+  <!-- CAIXA -->
+  <section class="view" id="view-caixa">
+    <div class="linha-controles">
+      <input type="date" id="dataCaixa">
+      <div class="seg">
+        <button id="btnCaixaDia" class="seg-btn ativa">Dia</button>
+        <button id="btnCaixaMes" class="seg-btn">Mês</button>
+      </div>
+    </div>
+    <div id="caixaResumo"></div>
+    <div class="acoes-caixa">
+      <button class="btn" id="btnNovoLanc">+ Lançamento</button>
+      <button class="btn ghost" id="btnFecharCaixa">Fechamento do dia</button>
+    </div>
+    <div id="fechamentoBox" style="margin-bottom:12px"></div>
+    <div id="listaCaixa" class="lista"></div>
+  </section>
+
   <!-- CLIENTES -->
   <section class="view" id="view-clientes">
     <div class="linha-controles">
@@ -126,6 +144,7 @@
 <nav class="tabbar">
   <button data-view="agenda" class="ativa"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17"/><path d="M8 3v3.5M16 3v3.5"/><path d="M7.5 14h3M7.5 17h6"/></svg><span>Agenda</span></button>
   <button data-view="pedidos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9L19.5 8v12a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V5A1.5 1.5 0 0 1 6 3.5Z"/><path d="M14.5 3.5V8.5H19.5"/><path d="M8 13h8M8 16.5h5"/></svg><span>Pedidos</span><span class="badge-tab" id="badgePedidos" hidden>0</span></button>
+  <button data-view="caixa"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12.5" rx="2.5"/><circle cx="12" cy="12.25" r="2.7"/><path d="M6 9.4h.01M18 15.1h.01"/></svg><span>Caixa</span></button>
   <button data-view="clientes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3.6 19.6c.7-3.1 2.8-4.7 5.4-4.7s4.7 1.6 5.4 4.7"/><path d="M15.8 5.2a3.4 3.4 0 0 1 0 5.9"/><path d="M17.9 15.4c1.3.8 2.2 2.2 2.5 4.2"/></svg><span>Clientes</span></button>
   <button data-view="servicos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.2" cy="6.2" r="2.7"/><circle cx="6.2" cy="17.8" r="2.7"/><path d="M8.4 8.4 20 20M8.4 15.6 20 4"/></svg><span>Serviços</span></button>
   <button data-view="ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v6.7M7 15.3V20M12 4v2.7M12 11.3V20M17 4v9.7M17 18.3V20"/><circle cx="7" cy="13" r="2.3"/><circle cx="12" cy="9" r="2.3"/><circle cx="17" cy="16" r="2.3"/></svg><span>Ajustes</span></button>
@@ -161,8 +180,74 @@
       <button type="button" class="btn ghost" data-fechar>Cancelar</button>
       <button type="submit" class="btn">Salvar</button>
     </div>
+    <button type="button" class="btn bloco" id="btnReceberDlg" hidden>💰 Concluir e receber</button>
     <button type="button" class="btn perigo bloco" id="btnExcluirAg" hidden>Excluir agendamento</button>
   </form>
+</dialog>
+
+<!-- MODAL RECEBER (concluir atendimento e lançar no caixa) -->
+<dialog id="dlgReceber">
+  <form method="dialog" class="form" id="formReceber">
+    <h3>Concluir e receber</h3>
+    <input type="hidden" id="rcAgId">
+    <div class="resumo" id="rcResumo"></div>
+    <label>Valor recebido (R$)
+      <input type="number" id="rcValor" min="0" step="0.01" required>
+    </label>
+    <label>Forma de pagamento
+      <select id="rcForma">
+        <option value="pix">Pix</option>
+        <option value="dinheiro">Dinheiro</option>
+        <option value="cartao">Cartão</option>
+        <option value="outro">Outro</option>
+      </select>
+    </label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Confirmar recebimento</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- MODAL LANÇAMENTO MANUAL DO CAIXA -->
+<dialog id="dlgLancamento">
+  <form method="dialog" class="form" id="formLancamento">
+    <h3>Novo lançamento</h3>
+    <label>Tipo
+      <select id="lcTipo">
+        <option value="entrada">Entrada</option>
+        <option value="saida">Saída (despesa)</option>
+      </select>
+    </label>
+    <label>Descrição <input id="lcDescricao" required placeholder="Ex.: Material, venda de produto..."></label>
+    <div class="grid2">
+      <label>Valor (R$) <input type="number" id="lcValor" min="0" step="0.01" required></label>
+      <label>Forma
+        <select id="lcForma">
+          <option value="pix">Pix</option>
+          <option value="dinheiro">Dinheiro</option>
+          <option value="cartao">Cartão</option>
+          <option value="outro">Outro</option>
+        </select>
+      </label>
+    </div>
+    <label>Data <input type="date" id="lcData" required></label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Lançar no caixa</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- MODAL FECHAMENTO DE CAIXA -->
+<dialog id="dlgFechamento">
+  <div class="form">
+    <h3 id="fcTitulo">Fechamento de caixa</h3>
+    <div id="fcCorpo"></div>
+    <div class="acoes">
+      <button type="button" class="btn" data-fechar>Fechar</button>
+    </div>
+  </div>
 </dialog>
 
 <!-- MODAL CLIENTE -->

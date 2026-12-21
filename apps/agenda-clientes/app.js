@@ -41,16 +41,46 @@ function montarSeedAgendamentos(db){
     {id:uid(),clientId:c4.id,serviceId:s4.id,proId:p0.id,data:somaDias(h,2),hora:'11:00',status:'confirmado'},
     {id:uid(),clientId:c5.id,serviceId:s1.id,proId:p0.id,data:somaDias(h,-32),hora:'10:00',status:'concluido'}
   ];
+  /* Caixa da demonstração: atendimento concluído antigo já recebido
+     (entrada vinculada) + uma saída de material de hoje. */
+  const agConc=db.appointments[5];
+  const lancConc={id:uid(),tipo:'entrada',valor:s1.preco,forma:'pix',descricao:s1.nome+' — '+c5.nome,data:agConc.data,hora:'11:30',agendamentoId:agConc.id,criadoEm:new Date().toISOString()};
+  agConc.pagamento={valor:lancConc.valor,forma:'pix',lancId:lancConc.id,em:lancConc.criadoEm};
+  db.caixa=[lancConc,{id:uid(),tipo:'saida',valor:45,forma:'dinheiro',descricao:'Material — tintura e shampoo',data:h,hora:'08:15',agendamentoId:null,criadoEm:new Date().toISOString()}];
+  db.fechamentos=[];
   return db;
 }
 let db;
-function load(){ try{ db=JSON.parse(localStorage.getItem(KEY))||null; }catch(e){ db=null; } if(!db||!db.biz){ db=montarSeedAgendamentos(seed()); save(); } }
+function load(){ try{ db=JSON.parse(localStorage.getItem(KEY))||null; }catch(e){ db=null; } if(!db||!db.biz){ db=montarSeedAgendamentos(seed()); save(); } normalizarCaixa(); }
 function save(){ localStorage.setItem(KEY,JSON.stringify(db)); }
+/* Caixa: garante as coleções em bases antigas (pré-módulo) e, só nesse
+   caso legado, lança no caixa os atendimentos já concluídos sem registro
+   de pagamento, para o histórico não nascer furado. */
+function normalizarCaixa(){
+  if(!db) return;
+  const legado=!Array.isArray(db.caixa);
+  if(legado) db.caixa=[];
+  if(!Array.isArray(db.fechamentos)) db.fechamentos=[];
+  if(legado){
+    let mudou=false;
+    db.appointments.forEach(a=>{
+      if(a.status==='concluido'&&!a.pagamento){
+        const lanc={id:uid(),tipo:'entrada',valor:Number(servico(a.serviceId).preco)||0,forma:'pix',descricao:servico(a.serviceId).nome+' — '+cliente(a.clientId).nome,data:a.data,hora:a.hora,agendamentoId:a.id,criadoEm:new Date().toISOString()};
+        db.caixa.push(lanc);
+        a.pagamento={valor:lanc.valor,forma:lanc.forma,lancId:lanc.id,em:lanc.criadoEm};
+        mudou=true;
+      }
+    });
+    if(mudou) save();
+  }
+}
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
 
 const cliente=id=>db.clients.find(c=>c.id===id)||{nome:'(removido)'};
 const servico=id=>db.services.find(s=>s.id===id)||{nome:'(removido)',dur:0,preco:0};
 const pro=id=>db.pros.find(p=>p.id===id)||{nome:'—'};
+const FORMAS={dinheiro:'Dinheiro',pix:'Pix',cartao:'Cartão',outro:'Outro'};
+const horaAgora=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 
 let modoSemana=false;
 function renderAgenda(){
@@ -63,14 +93,17 @@ function renderAgenda(){
     if(!ags.length){ html+=`<div class="card vazio">Nenhum agendamento ${modoSemana?'neste dia':'nesta data'}.</div>`; continue; }
     for(const a of ags){
       const fim=(()=>{const [H,M]=a.hora.split(':').map(Number);const t=new Date(0,0,0,H,M+ (servico(a.serviceId).dur||0));return String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')})();
+      const infoPago=a.pagamento?`<div class="det pago-info">✓ Pago ${fmtBRL(a.pagamento.valor)} · ${FORMAS[a.pagamento.forma]||a.pagamento.forma}</div>`:'';
+      const acaoReceber=(!a.pagamento&&a.status!=='cancelado')?`<button type="button" class="btn btn-receber" data-receber="${a.id}">💰 ${a.status==='concluido'?'Registrar recebimento':'Concluir e receber'}</button>`:'';
       html+=`<div class="card ag" data-ag="${a.id}"><div class="hora">${a.hora}<div style="font-size:11px;color:var(--muted);font-weight:600">até ${fim}</div></div>
       <div style="flex:1"><div class="quem">${esc(cliente(a.clientId).nome)}</div>
       <div class="det">${esc(servico(a.serviceId).nome)} · ${esc(pro(a.proId).nome)} · ${fmtBRL(servico(a.serviceId).preco)}</div>
-      <span class="badge b-${a.status}">${a.status}</span></div></div>`;
+      <span class="badge b-${a.status}">${a.status}</span>${infoPago}${acaoReceber}</div></div>`;
     }
   }
   box.innerHTML=html;
   box.querySelectorAll('[data-ag]').forEach(el=>el.addEventListener('click',()=>abrirAgendamento(el.dataset.ag)));
+  box.querySelectorAll('[data-receber]').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); abrirReceber(b.dataset.receber); }));
   renderRetornos();
 }
 function renderRetornos(){
@@ -105,7 +138,7 @@ function aplicarBiz(){
   $('#bizNomeInput').value=db.biz.nome; $('#bizLogoInput').value=db.biz.logo||''; $('#bizCorInput').value=db.biz.cor;
   document.title=db.biz.nome+' — Agenda & Clientes';
 }
-function renderTudo(){ aplicarBiz(); renderAgenda(); renderClientes(); renderServicos(); renderPedidos(); renderDisponibilidade(); }
+function renderTudo(){ aplicarBiz(); renderAgenda(); renderClientes(); renderServicos(); renderPedidos(); renderDisponibilidade(); renderCaixa(); }
 
 /* ------- Solicitações da agenda pública (LojaDB) ------- */
 const ROTULO_SOL={pendente:'em solicitação',confirmada:'confirmada',recusada:'recusada'};
@@ -187,6 +220,7 @@ function abrirAgendamento(id){
   $('#agId').value=a?a.id:''; if(a){ $('#agCliente').value=a.clientId; $('#agServico').value=a.serviceId; $('#agPro').value=a.proId; $('#agData').value=a.data; $('#agHora').value=a.hora; $('#agStatus').value=a.status; }
   else { $('#agData').value=$('#dataAgenda').value||hoje(); $('#agHora').value='09:00'; $('#agStatus').value='confirmado'; }
   $('#btnExcluirAg').hidden=!a;
+  $('#btnReceberDlg').hidden=!(a&&!a.pagamento&&a.status!=='cancelado');
   $('#dlgAgendamento').showModal();
 }
 $('#formAgendamento').addEventListener('submit',e=>{
@@ -203,6 +237,123 @@ $('#formAgendamento').addEventListener('submit',e=>{
   save(); $('#dlgAgendamento').close(); $('#dataAgenda').value=dados.data; renderAgenda(); toast('Agendamento salvo.');
 });
 $('#btnExcluirAg').addEventListener('click',()=>{ db.appointments=db.appointments.filter(a=>a.id!==$('#agId').value); save(); $('#dlgAgendamento').close(); renderAgenda(); toast('Agendamento excluído.'); });
+$('#btnReceberDlg').addEventListener('click',()=>{ const id=$('#agId').value; $('#dlgAgendamento').close(); abrirReceber(id); });
+
+/* ------- Recebimento: concluir o atendimento e lançar no caixa ------- */
+function abrirReceber(agId){
+  const a=db.appointments.find(x=>x.id===agId);
+  if(!a||a.pagamento) return;
+  $('#rcAgId').value=a.id;
+  $('#rcResumo').innerHTML=`<strong>${esc(cliente(a.clientId).nome)}</strong> · ${esc(servico(a.serviceId).nome)} com ${esc(pro(a.proId).nome)}<br>${fmtData(a.data)} às ${a.hora}`;
+  $('#rcValor').value=Number(servico(a.serviceId).preco||0).toFixed(2);
+  $('#rcForma').value='pix';
+  $('#dlgReceber').showModal();
+}
+function receberPagamento(agId,valor,forma){
+  const a=db.appointments.find(x=>x.id===agId);
+  if(!a||a.pagamento) return null;
+  const v=Math.round(Number(valor)*100)/100;
+  const lanc={id:uid(),tipo:'entrada',valor:v,forma:FORMAS[forma]?forma:'outro',descricao:servico(a.serviceId).nome+' — '+cliente(a.clientId).nome,data:a.data,hora:horaAgora(),agendamentoId:a.id,criadoEm:new Date().toISOString()};
+  db.caixa.push(lanc);
+  a.status='concluido';
+  a.pagamento={valor:v,forma:lanc.forma,lancId:lanc.id,em:lanc.criadoEm};
+  save();
+  return lanc;
+}
+$('#formReceber').addEventListener('submit',e=>{
+  e.preventDefault();
+  const valor=Number($('#rcValor').value);
+  if(!(valor>=0)){ toast('Informe o valor recebido.'); return; }
+  const lanc=receberPagamento($('#rcAgId').value,valor,$('#rcForma').value);
+  if(!lanc){ toast('Este atendimento já foi recebido.'); return; }
+  $('#dlgReceber').close(); renderAgenda(); renderCaixa();
+  toast('Recebido: '+fmtBRL(lanc.valor)+' no '+FORMAS[lanc.forma]+' — lançado no caixa.');
+});
+
+/* ------- Caixa: fluxo de dinheiro do dia e do mês ------- */
+let caixaModoMes=false, caixaData=hoje();
+function lancamentosDoPeriodo(){
+  if(caixaModoMes){ const prefixo=caixaData.slice(0,7); return db.caixa.filter(l=>l.data.startsWith(prefixo)); }
+  return db.caixa.filter(l=>l.data===caixaData);
+}
+function totaisCaixa(lista){
+  const t={entradas:0,saidas:0,saldo:0,porForma:{dinheiro:0,pix:0,cartao:0,outro:0},n:lista.length};
+  lista.forEach(l=>{ if(l.tipo==='entrada'){ t.entradas+=l.valor; t.porForma[l.forma]=(t.porForma[l.forma]||0)+l.valor; } else { t.saidas+=l.valor; } });
+  t.saldo=t.entradas-t.saidas;
+  return t;
+}
+function renderCaixa(){
+  const lista=lancamentosDoPeriodo();
+  const t=totaisCaixa(lista);
+  const rotuloPeriodo=caixaModoMes?'do mês':'do dia';
+  $('#caixaResumo').innerHTML=`<div class="card caixa-resumo">
+    <div class="cx-topo"><span>Saldo ${rotuloPeriodo}</span><strong class="cx-saldo">${fmtBRL(t.saldo)}</strong></div>
+    <div class="cx-grid">
+      <div class="cx-item"><span>Entradas</span><strong class="valor-pos">+ ${fmtBRL(t.entradas)}</strong></div>
+      <div class="cx-item"><span>Saídas</span><strong class="valor-neg">− ${fmtBRL(t.saidas)}</strong></div>
+    </div>
+    <div class="cx-formas">
+      ${Object.keys(FORMAS).map(f=>`<div class="linha"><span>${FORMAS[f]}</span><strong>${fmtBRL(t.porForma[f]||0)}</strong></div>`).join('')}
+    </div>
+    <p class="muted" style="margin-top:10px;font-size:12.5px">Totais por forma consideram as entradas (recebimentos).</p>
+  </div>`;
+  /* fechamento salvo do dia selecionado */
+  const fcBox=$('#fechamentoBox');
+  const fc=db.fechamentos.find(f=>f.data===caixaData);
+  if(fc&&!caixaModoMes){
+    fcBox.innerHTML=`<div class="card fechamento-salvo"><div class="linha-flex"><strong>✓ Caixa fechado — ${fmtData(fc.data)}</strong><button type="button" class="btn ghost btn-mini" id="btnVerFechamento">Ver resumo</button></div>
+    <div class="det muted" style="margin-top:4px">Entradas ${fmtBRL(fc.entradas)} · Saídas ${fmtBRL(fc.saidas)} · Saldo <strong>${fmtBRL(fc.saldo)}</strong> · salvo às ${fc.criadoEm.slice(11,16)}</div></div>`;
+    $('#btnVerFechamento').addEventListener('click',()=>mostrarFechamento(fc));
+  } else { fcBox.innerHTML=''; }
+  /* lançamentos */
+  const ordenados=[...lista].sort((a,b)=>(b.data+b.hora).localeCompare(a.data+a.hora));
+  $('#listaCaixa').innerHTML= ordenados.length? ordenados.map(l=>`<div class="card linha-flex lanc">
+    <div style="flex:1;min-width:0"><strong>${esc(l.descricao)}</strong>
+    <div class="muted" style="font-size:12.5px">${caixaModoMes?fmtData(l.data)+' · ':''}${l.hora} · ${FORMAS[l.forma]||l.forma}${l.agendamentoId?' · atendimento':''}</div></div>
+    <span class="lanc-valor ${l.tipo==='entrada'?'valor-pos':'valor-neg'}">${l.tipo==='entrada'?'+':'−'} ${fmtBRL(l.valor)}</span></div>`).join('')
+    : `<div class="card vazio">Nenhum lançamento ${caixaModoMes?'neste mês':'neste dia'}.</div>`;
+}
+function mostrarFechamento(fc){
+  $('#fcTitulo').textContent='Fechamento — '+fmtData(fc.data);
+  $('#fcCorpo').innerHTML=`
+    <div class="cx-grid" style="margin-top:0">
+      <div class="cx-item"><span>Entradas</span><strong class="valor-pos">+ ${fmtBRL(fc.entradas)}</strong></div>
+      <div class="cx-item"><span>Saídas</span><strong class="valor-neg">− ${fmtBRL(fc.saidas)}</strong></div>
+    </div>
+    <div class="cx-topo" style="margin-top:12px"><span>Saldo do dia</span><strong class="cx-saldo">${fmtBRL(fc.saldo)}</strong></div>
+    <div class="cx-formas">${Object.keys(FORMAS).map(f=>`<div class="linha"><span>${FORMAS[f]}</span><strong>${fmtBRL(fc.porForma[f]||0)}</strong></div>`).join('')}</div>
+    <p class="muted" style="margin-top:10px">${fc.lancamentos} ${fc.lancamentos===1?'lançamento':'lançamentos'} · resumo salvo às ${fc.criadoEm.slice(11,16)} de ${fmtData(fc.data)}. O fechamento é um relatório: os lançamentos continuam editáveis.</p>`;
+  $('#dlgFechamento').showModal();
+}
+function fecharCaixaDoDia(){
+  const lista=db.caixa.filter(l=>l.data===caixaData);
+  const t=totaisCaixa(lista);
+  const existente=db.fechamentos.find(f=>f.data===caixaData);
+  const fc={id:existente?existente.id:uid(),data:caixaData,entradas:t.entradas,saidas:t.saidas,saldo:t.saldo,porForma:t.porForma,lancamentos:t.n,criadoEm:new Date().toISOString()};
+  if(existente) Object.assign(existente,fc); else db.fechamentos.push(fc);
+  save(); renderCaixa(); mostrarFechamento(fc);
+  toast('Fechamento de '+fmtData(caixaData)+' salvo.');
+}
+$('#dataCaixa').addEventListener('change',()=>{ caixaData=$('#dataCaixa').value||hoje(); renderCaixa(); });
+$('#btnCaixaDia').addEventListener('click',()=>{ caixaModoMes=false; $('#btnCaixaDia').classList.add('ativa'); $('#btnCaixaMes').classList.remove('ativa'); renderCaixa(); });
+$('#btnCaixaMes').addEventListener('click',()=>{ caixaModoMes=true; $('#btnCaixaMes').classList.add('ativa'); $('#btnCaixaDia').classList.remove('ativa'); renderCaixa(); });
+$('#btnFecharCaixa').addEventListener('click',fecharCaixaDoDia);
+$('#btnNovoLanc').addEventListener('click',()=>{
+  $('#lcTipo').value='entrada'; $('#lcDescricao').value=''; $('#lcValor').value=''; $('#lcForma').value='pix'; $('#lcData').value=caixaData;
+  $('#dlgLancamento').showModal();
+});
+$('#formLancamento').addEventListener('submit',e=>{
+  e.preventDefault();
+  const valor=Math.round(Number($('#lcValor').value)*100)/100;
+  const desc=$('#lcDescricao').value.trim();
+  if(!(valor>0)){ toast('Informe um valor maior que zero.'); return; }
+  if(!desc){ toast('Descreva o lançamento.'); return; }
+  const data=$('#lcData').value||hoje();
+  db.caixa.push({id:uid(),tipo:$('#lcTipo').value==='saida'?'saida':'entrada',valor,forma:FORMAS[$('#lcForma').value]?$('#lcForma').value:'outro',descricao:desc,data,hora:horaAgora(),agendamentoId:null,criadoEm:new Date().toISOString()});
+  save(); $('#dlgLancamento').close();
+  caixaData=data; $('#dataCaixa').value=data; renderCaixa();
+  toast('Lançamento salvo no caixa.');
+});
 
 /* ------- Cliente ------- */
 function abrirCliente(id){
@@ -273,13 +424,14 @@ $('#btnBackup').addEventListener('click',()=>{
 });
 $('#fileRestore').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
-  f.text().then(t=>{ try{ const bruto=JSON.parse(t); const novo=bruto.agenda||bruto; if(!novo.biz||!Array.isArray(novo.clients)) throw 0; db=novo; save(); if(bruto.loja&&bruto.loja.disponibilidade) LojaDB.saveLoja(bruto.loja); renderTudo(); toast('Backup restaurado.'); }catch(_){ toast('Arquivo de backup inválido.'); } });
+  f.text().then(t=>{ try{ const bruto=JSON.parse(t); const novo=bruto.agenda||bruto; if(!novo.biz||!Array.isArray(novo.clients)) throw 0; db=novo; normalizarCaixa(); save(); if(bruto.loja&&bruto.loja.disponibilidade) LojaDB.saveLoja(bruto.loja); renderTudo(); toast('Backup restaurado.'); }catch(_){ toast('Arquivo de backup inválido.'); } });
 });
 $('#btnReset').addEventListener('click',()=>{ if(confirm('Apagar todos os dados e voltar à demonstração?')){ localStorage.removeItem(KEY); LojaDB.resetLoja(); load(); $('#dataAgenda').value=hoje(); renderTudo(); toast('Demonstração restaurada.'); } });
 
 /* ------- Início ------- */
 load();
 $('#dataAgenda').value=hoje();
+$('#dataCaixa').value=caixaData;
 renderTudo();
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 

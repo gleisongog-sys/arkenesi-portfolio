@@ -102,6 +102,23 @@ var LojaDB = (function () {
       { id: uid(), clientId: c[4].id, serviceId: s[4].id, proId: p[0].id, data: somaDias(h, 2), hora: '11:00', status: 'confirmado' },
       { id: uid(), clientId: c[5].id, serviceId: s[1].id, proId: p[0].id, data: somaDias(h, -32), hora: '10:00', status: 'concluido' }
     ];
+    /* Caixa da demonstração: o atendimento concluído antigo já nasce
+       recebido (entrada vinculada) + uma saída de material de hoje. */
+    var agConc = db.appointments[db.appointments.length - 1];
+    var svcConc = db.services.find(function (x) { return x.id === agConc.serviceId; });
+    var cliConc = db.clients.find(function (x) { return x.id === agConc.clientId; });
+    var lancConc = {
+      id: uid(), tipo: 'entrada', valor: (svcConc && svcConc.preco) || 0, forma: 'pix',
+      descricao: ((svcConc && svcConc.nome) || 'Serviço') + ' — ' + ((cliConc && cliConc.nome) || ''),
+      data: agConc.data, hora: '11:30', agendamentoId: agConc.id, criadoEm: new Date().toISOString()
+    };
+    agConc.pagamento = { valor: lancConc.valor, forma: 'pix', lancId: lancConc.id, em: lancConc.criadoEm };
+    db.caixa = [lancConc, {
+      id: uid(), tipo: 'saida', valor: 45, forma: 'dinheiro',
+      descricao: 'Material — tintura e shampoo', data: h, hora: '08:15',
+      agendamentoId: null, criadoEm: new Date().toISOString()
+    }];
+    db.fechamentos = [];
     saveAdminDb(db);
     return db;
   }
