@@ -309,3 +309,8 @@ input,select,textarea{padding-top:12px;padding-bottom:12px}
    nomes de card/lista em 16px peso 500; título da barra em 16px peso 500. */
 .linha-flex>strong:first-child,.linha-flex>div:first-child>strong,.fluxo-item>strong,.alerta-vencidas .item>strong{font-size:16px;font-weight:500}
 .topo h1{font-size:16px;font-weight:500}
+
+/* Caixa do texto esticada até o fim do espaço útil (21/12/2026):
+   o fade só aparece quando o texto alcança o elemento da direita. */
+.linha-flex>strong:first-child{flex:1 1 auto}
+.linha-flex>div:first-child{flex:1 1 auto}
