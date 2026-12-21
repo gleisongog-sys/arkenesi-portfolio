@@ -59,7 +59,8 @@ function renderCardapio(){
     if(!doCat.length) continue;
     html+=`<div class="cat-titulo">${esc(cat)}</div><div class="lista">`;
     for(const i of doCat){
-      html+=`<div class="card item-card"><div class="item-info"><div class="nome">${esc(i.nome)}</div><div class="desc">${esc(i.desc||'')}</div><div class="preco">${fmtBRL(i.preco)}</div></div><div class="qtd-ctrl">${qtdCtrl(i.id)}</div></div>`;
+      const foto=i.foto?`<img class="item-foto" src="${esc(i.foto)}" alt="" loading="lazy" onerror="this.remove()">`:'';
+      html+=`<div class="card item-card">${foto}<div class="item-info"><div class="nome">${esc(i.nome)}</div><div class="desc">${esc(i.desc||'')}</div><div class="preco">${fmtBRL(i.preco)}</div></div><div class="qtd-ctrl">${qtdCtrl(i.id)}</div></div>`;
     }
     html+='</div>';
   }
@@ -123,6 +124,89 @@ function enviarPedido(){
   return pedido;
 }
 
+/* ------- Pedidos do cardápio público (LojaDB, camada compartilhada) ------- */
+function lojaOK(){ return typeof LojaDB!=='undefined'; }
+const ROTULO_STATUS={novo:'novo',preparando:'preparando',saiu:'saiu para entrega',entregue:'entregue',cancelado:'cancelado'};
+const PROXIMO_STATUS={novo:{para:'preparando',rotulo:'Começar preparo'},preparando:{para:'saiu',rotulo:'Saiu para entrega'},saiu:{para:'entregue',rotulo:'Marcar entregue'}};
+function horaPedido(iso){ const d=new Date(iso); return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); }
+function renderBadgePedidos(){
+  const badge=$('#badgePedidos'); if(!badge) return;
+  const n=lojaOK()?LojaDB.pedidosNovos().length:0;
+  badge.hidden=n===0; badge.textContent=n;
+  const alerta=$('#alertaPedidos');
+  if(alerta){ alerta.hidden=n===0; alerta.textContent=n===1?'🔔 1 pedido novo do cardápio público aguardando atendimento.':`🔔 ${n} pedidos novos do cardápio público aguardando atendimento.`; }
+}
+function renderPedidosPublicos(){
+  const box=$('#listaPedidosPublicos'); if(!box) return;
+  renderBadgePedidos();
+  if(!lojaOK()){ box.innerHTML=''; return; }
+  const pedidos=LojaDB.pedidos();
+  if(!pedidos.length){ box.innerHTML=`<div class="card vazio">Nenhum pedido pelo cardápio público ainda. Compartilhe o link do cardápio para começar a receber.</div>`; return; }
+  box.innerHTML=pedidos.map(p=>{
+    const itensHtml=p.itens.map(i=>`<div class="linha-flex"><span>${i.qtd}x ${esc(i.nome)}${i.obs?` <em class="obs-linha">(${esc(i.obs)})</em>`:''}</span><strong>${fmtBRL(i.preco*i.qtd)}</strong></div>`).join('');
+    const prox=PROXIMO_STATUS[p.status];
+    const finalizado=p.status==='entregue'||p.status==='cancelado';
+    let acoes='';
+    if(prox) acoes+=`<button class="btn" data-avancar="${p.id}">${prox.rotulo}</button>`;
+    if(!finalizado) acoes+=`<button class="btn ghost perigo-txt" data-cancelar="${p.id}">Cancelar</button>`;
+    let zap='';
+    if(p.status==='saiu') zap=`<a class="btn bloco whatsapp" href="${LojaDB.linkWhatsAppCliente(p,'saiu')}" target="_blank" rel="noopener">Avisar o cliente no WhatsApp (saiu para entrega)</a>`;
+    if(p.status==='entregue') zap=`<a class="btn bloco whatsapp" href="${LojaDB.linkWhatsAppCliente(p,'entregue')}" target="_blank" rel="noopener">Avisar o cliente no WhatsApp (entregue)</a>`;
+    return `<div class="card pedido-card pub ${p.status==='novo'?'pendente':''}">
+    <div class="cab"><span class="quem">Pedido #${p.numero} · ${esc(p.cliente.nome)}</span><strong class="preco">${fmtBRL(p.total)}</strong></div>
+    <div class="det">${horaPedido(p.data)} · ${p.tipo==='entrega'?'Entrega':'Retirada'} · ${esc(p.pagamento)}<br>${esc(p.cliente.endereco||'—')}<br>WhatsApp: ${esc(p.cliente.whatsapp)}</div>
+    <div class="itens-pedido">${itensHtml}
+      <div class="linha-flex"><span>Subtotal</span><span>${fmtBRL(p.subtotal)}</span></div>
+      ${p.tipo==='entrega'?`<div class="linha-flex"><span>Taxa de entrega</span><span>${fmtBRL(p.taxa)}</span></div>`:''}
+      <div class="linha-flex total"><span>Total</span><strong>${fmtBRL(p.total)}</strong></div>
+      ${p.obs?`<div class="obs-geral">Obs.: ${esc(p.obs)}</div>`:''}
+    </div>
+    <span class="badge b-${p.status}">${ROTULO_STATUS[p.status]||p.status}</span>
+    ${acoes?`<div class="acoes-pedido">${acoes}</div>`:''}
+    <div class="acoes-pedido secundarias">
+      <button class="btn ghost" data-comanda="${p.id}">🖨 Comanda</button>
+      ${p.tipo==='entrega'?`<a class="btn ghost" href="${LojaDB.linkMaps(p)}" target="_blank" rel="noopener">📍 Abrir no Maps</a>`:''}
+    </div>
+    ${p.tipo==='entrega'?`<a class="btn bloco ghost" href="${LojaDB.linkCompartilharLocalizacao(p)}" target="_blank" rel="noopener">Compartilhar localização (motoboy)</a>`:''}
+    ${zap}
+    </div>`;
+  }).join('');
+  box.querySelectorAll('[data-avancar]').forEach(b=>b.addEventListener('click',()=>{
+    const p=LojaDB.pedidoPorId(b.dataset.avancar); if(!p) return;
+    const prox=PROXIMO_STATUS[p.status]; if(!prox) return;
+    LojaDB.mudarStatus(p.id,prox.para); renderPedidosPublicos();
+    toast(prox.para==='saiu'?'Pedido saiu para entrega. Avise o cliente!':'Status atualizado: '+prox.para+'.');
+  }));
+  box.querySelectorAll('[data-cancelar]').forEach(b=>b.addEventListener('click',()=>{
+    if(!confirm('Cancelar este pedido?')) return;
+    LojaDB.mudarStatus(b.dataset.cancelar,'cancelado'); renderPedidosPublicos(); toast('Pedido cancelado.');
+  }));
+  box.querySelectorAll('[data-comanda]').forEach(b=>b.addEventListener('click',()=>{
+    const p=LojaDB.pedidoPorId(b.dataset.comanda); if(p) imprimirComanda(p);
+  }));
+}
+
+/* ------- Comanda da cozinha (impressão) ------- */
+function imprimirComanda(p){
+  const box=$('#comandaPrint'); if(!box) return;
+  const d=new Date(p.data);
+  const itens=p.itens.map(i=>`<div class="cmd-item"><span class="cmd-qtd">${i.qtd}x</span><span class="cmd-nome">${esc(i.nome)}</span></div>${i.obs?`<div class="cmd-obs">↳ ${esc(i.obs)}</div>`:''}`).join('');
+  box.innerHTML=`<div class="comanda">
+    <div class="cmd-loja">${esc(db.biz.nome)}</div>
+    <div class="cmd-num">PEDIDO #${p.numero}</div>
+    <div class="cmd-meta">${d.toLocaleDateString('pt-BR')} · ${d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</div>
+    <div class="cmd-tipo">${p.tipo==='entrega'?'★ ENTREGA ★':'★ RETIRADA ★'}</div>
+    <div class="cmd-sep">--------------------------------</div>
+    ${itens}
+    <div class="cmd-sep">--------------------------------</div>
+    ${p.obs?`<div class="cmd-obs-geral">Obs.: ${esc(p.obs)}</div>`:''}
+    <div class="cmd-cliente">Cliente: ${esc(p.cliente.nome)}</div>
+    ${p.tipo==='entrega'?`<div class="cmd-cliente">Endereço: ${esc(p.cliente.endereco)}</div>`:''}
+    <div class="cmd-cliente">Pagamento: ${esc(p.pagamento)} · Total: ${fmtBRL(p.total)}</div>
+  </div>`;
+  window.print();
+}
+
 /* ------- Histórico de pedidos ------- */
 function renderPedidos(){
   const box=$('#listaPedidos');
@@ -152,7 +236,7 @@ function abrirItem(id){
   const i=item(id);
   $('#dlgItemTitulo').textContent=i?'Editar item':'Novo item';
   $('#itId').value=i?i.id:''; $('#itNome').value=i?i.nome:''; $('#itCategoria').value=i?i.categoria:'';
-  $('#itDesc').value=i?(i.desc||''):''; $('#itPreco').value=i?i.preco:0; $('#itDisp').checked=i?!!i.disponivel:true;
+  $('#itDesc').value=i?(i.desc||''):''; $('#itFoto').value=i?(i.foto||''):''; $('#itPreco').value=i?i.preco:0; $('#itDisp').checked=i?!!i.disponivel:true;
   $('#btnExcluirItem').hidden=!i;
   $('#dlgItem').showModal();
 }
@@ -167,7 +251,7 @@ function aplicarBiz(){
   $('#bizLogoInput').value=db.biz.logo||''; $('#bizCorInput').value=db.biz.cor;
   document.title=db.biz.nome+' — Catálogo & Pedidos';
 }
-function renderTudo(){ aplicarBiz(); renderCardapio(); renderPedido(); renderPedidos(); renderItens(); }
+function renderTudo(){ aplicarBiz(); renderCardapio(); renderPedido(); renderPedidos(); renderPedidosPublicos(); renderItens(); }
 
 /* ------- Navegação ------- */
 function irPara(view){
@@ -188,7 +272,7 @@ $('#formPedido').addEventListener('submit',e=>{ e.preventDefault(); enviarPedido
 $('#formItem').addEventListener('submit',e=>{
   e.preventDefault();
   const id=$('#itId').value;
-  const dados={nome:$('#itNome').value.trim(),categoria:$('#itCategoria').value.trim()||'Outros',desc:$('#itDesc').value.trim(),preco:Number($('#itPreco').value)||0,disponivel:$('#itDisp').checked};
+  const dados={nome:$('#itNome').value.trim(),categoria:$('#itCategoria').value.trim()||'Outros',desc:$('#itDesc').value.trim(),foto:$('#itFoto').value.trim(),preco:Number($('#itPreco').value)||0,disponivel:$('#itDisp').checked};
   if(!dados.nome){ toast('Informe o nome do item.'); return; }
   if(id) Object.assign(item(id),dados); else db.items.push({id:uid(),...dados});
   save(); $('#dlgItem').close(); renderCardapio(); renderItens(); toast('Item salvo.');
@@ -213,14 +297,22 @@ $('#formBiz').addEventListener('submit',e=>{
   save(); aplicarBiz(); $('#pedTaxa').value=db.biz.taxa; renderPedido(); toast('Personalização salva.');
 });
 $('#btnBackup').addEventListener('click',()=>{
-  const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+  const pacote=lojaOK()?{catalogo:db,loja:LojaDB.getLoja()}:db;
+  const blob=new Blob([JSON.stringify(pacote,null,2)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='catalogo-pedidos-backup.json'; a.click(); URL.revokeObjectURL(a.href);
 });
 $('#fileRestore').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
-  f.text().then(t=>{ try{ const novo=JSON.parse(t); if(!novo.biz||!Array.isArray(novo.items)||!Array.isArray(novo.orders)) throw 0; db=novo; if(!db.cart) db.cart={}; save(); $('#pedTaxa').value=db.biz.taxa||0; renderTudo(); toast('Backup restaurado.'); }catch(_){ toast('Arquivo de backup inválido.'); } });
+  f.text().then(t=>{ try{ const bruto=JSON.parse(t); const novo=bruto.catalogo||bruto; if(!novo.biz||!Array.isArray(novo.items)||!Array.isArray(novo.orders)) throw 0; db=novo; if(!db.cart) db.cart={}; save(); if(bruto.loja&&Array.isArray(bruto.loja.pedidos)&&lojaOK()) LojaDB.saveLoja(bruto.loja); $('#pedTaxa').value=db.biz.taxa||0; renderTudo(); toast('Backup restaurado.'); }catch(_){ toast('Arquivo de backup inválido.'); } });
 });
-$('#btnReset').addEventListener('click',()=>{ if(confirm('Apagar todos os dados e voltar à demonstração?')){ localStorage.removeItem(KEY); load(); $('#pedTaxa').value=db.biz.taxa; renderTudo(); toast('Demonstração restaurada.'); } });
+$('#btnReset').addEventListener('click',()=>{ if(confirm('Apagar todos os dados e voltar à demonstração?')){ localStorage.removeItem(KEY); if(lojaOK()) LojaDB.resetLoja(); load(); $('#pedTaxa').value=db.biz.taxa; renderTudo(); toast('Demonstração restaurada.'); } });
+
+/* Pedido novo na face pública (outra aba) aparece no painel sozinho. */
+window.addEventListener('storage',e=>{
+  if(!lojaOK()) return;
+  if(e.key===LojaDB.LOJA_KEY){ renderPedidosPublicos(); toast('🔔 Novo pedido no cardápio público.'); }
+  if(e.key===LojaDB.ADMIN_KEY){ load(); renderTudo(); }
+});
 
 /* ------- Início ------- */
 load();

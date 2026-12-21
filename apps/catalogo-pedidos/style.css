@@ -156,3 +156,58 @@ option{background:var(--card);color:var(--texto)}
 :root[data-tema="escuro"] .b-entregue{background:rgba(148,156,180,.18);color:#b9c0d4}
 :root[data-tema="escuro"] .b-off{background:rgba(255,110,90,.15);color:#ff9d8f}
 :root[data-tema="escuro"] .cartbar{border-top:1px solid var(--borda)}
+
+/* ============================================================
+   PRO — Cardápio público, painel de pedidos e comanda
+   ============================================================ */
+/* selo de pendentes na barra inferior */
+.badge-tab{position:absolute;top:4px;right:calc(50% - 24px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#d92d20;color:#fff;font-size:11px;font-weight:800;line-height:19px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+/* banner de pedidos novos */
+.alerta-pedidos{display:block;width:100%;text-align:left;font:inherit;font-size:14px;font-weight:700;color:var(--texto);background:color-mix(in srgb,#f5c542 16%,var(--card));border:1.5px solid rgba(214,164,32,.55);border-radius:var(--raio);padding:13px 14px;margin-bottom:12px;cursor:pointer;box-shadow:var(--sombra)}
+/* cartões de pedido público */
+.pedido-card.pub.pendente{border-color:rgba(214,164,32,.65);box-shadow:var(--sombra),0 0 0 1px rgba(214,164,32,.35)}
+.itens-pedido{margin-top:10px;border-top:1px dashed var(--borda);padding-top:9px;display:flex;flex-direction:column;gap:5px;font-size:14px}
+.itens-pedido .total{border-top:1px dashed var(--borda);padding-top:7px;font-size:15px}
+.itens-pedido .obs-linha{color:var(--muted);font-size:12.5px}
+.itens-pedido .obs-geral{font-size:13px;color:var(--muted)}
+.acoes-pedido{display:flex;gap:9px;margin-top:11px}
+.acoes-pedido .btn{flex:1}
+.acoes-pedido.secundarias .btn{font-size:14.5px;min-height:44px}
+.pedido-card .btn.bloco{margin-top:11px}
+.btn.perigo-txt{color:var(--perigo);border-color:var(--perigo)}
+.b-cancelado{background:#fbe3e0;color:#a03024}
+:root[data-tema="escuro"] .b-cancelado{background:rgba(255,110,90,.15);color:#ff9d8f}
+/* foto do item (quando houver) */
+.item-foto{width:58px;height:58px;border-radius:12px;object-fit:cover;flex:none;border:1px solid var(--borda)}
+/* --- face pública --- */
+body.pub{padding-bottom:118px}
+body.pub .cartbar{bottom:0}
+.pub-intro{font-size:15px;color:var(--muted);margin:2px 2px 12px;line-height:1.45}
+.rotulo-campo{display:block;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted)}
+.obs-item{margin-top:10px}
+.erro{color:var(--perigo);font-size:14px;font-weight:600}
+.sucesso-card{text-align:center;padding:28px 18px}
+.sucesso-icone{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#1d7a38;color:#fff;font-size:32px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px -8px rgba(29,122,56,.55)}
+.sucesso-card h2{font-size:20px;margin-bottom:8px}
+.sucesso-card .muted{margin-top:8px;line-height:1.55}
+:root[data-tema="escuro"] .sucesso-icone{background:#2f9e4f}
+body.pub #toast{bottom:96px}
+/* --- comanda da cozinha: só ela sai no papel --- */
+#comandaPrint{display:none}
+@media print{
+  body>*{display:none!important}
+  #comandaPrint{display:block!important}
+  body{padding:0;background:#fff}
+  .comanda{font-family:'Courier New',monospace;color:#000;max-width:340px;margin:0 auto;font-size:14px;line-height:1.45}
+  .cmd-loja{text-align:center;font-size:17px;font-weight:700}
+  .cmd-num{text-align:center;font-size:22px;font-weight:700;margin-top:4px}
+  .cmd-meta{text-align:center}
+  .cmd-tipo{text-align:center;font-size:17px;font-weight:700;margin-top:6px}
+  .cmd-sep{text-align:center;letter-spacing:-1px}
+  .cmd-item{display:flex;gap:8px;font-size:16px;margin-top:5px}
+  .cmd-qtd{font-weight:700;min-width:34px}
+  .cmd-nome{font-weight:700}
+  .cmd-obs{font-size:13px;margin-left:42px}
+  .cmd-obs-geral{font-size:14px;font-weight:700;margin:6px 0}
+  .cmd-cliente{font-size:13.5px;margin-top:4px}
+}
