@@ -147,3 +147,35 @@ option{background:var(--card);color:var(--texto)}
 :root[data-tema="escuro"] .b-vencendo{background:rgba(255,150,60,.16);color:#ffb066}
 :root[data-tema="escuro"] .b-recorrente{background:rgba(148,156,180,.18);color:#b9c0d4}
 :root[data-tema="escuro"] .alerta-vencidas{background:color-mix(in srgb,#ff6e5a 9%,var(--card));border-color:rgba(255,110,90,.35)}
+
+/* ===== Financeiro PRO: fluxo projetado, orçamento, comparativo, logomarca ===== */
+.alerta-neg{background:#fdf0ef;border:1px solid #f0c4bf;border-radius:13px;padding:10px 12px;margin-top:12px;font-size:14px;color:var(--neg)}
+:root[data-tema="escuro"] .alerta-neg{background:color-mix(in srgb,#ff6e5a 9%,var(--card));border-color:rgba(255,110,90,.35)}
+.fluxo-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-top:1px dashed var(--borda);font-size:14px}
+.fluxo-item:first-child{margin-top:8px}
+.barra-fill.perto{background:#e8a13a}
+.barra-fill.estourado{background:var(--neg)}
+.barra-fill.pos{background:var(--pos)}
+.barra-fill.neg{background:var(--neg)}
+.barra-fundo.mini{height:9px}
+.comp-mes{padding:10px 0 12px;border-bottom:1px solid var(--borda)}
+.comp-mes:first-child{padding-top:2px}
+.comp-mes:last-child{border-bottom:0;padding-bottom:2px}
+.logo{overflow:hidden;flex:none}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.logo.com-foto{background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.logo-edit{display:flex;gap:12px;align-items:center}
+.logo-preview{width:64px;height:64px;border-radius:16px;background:var(--cor);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;overflow:hidden;flex:none}
+.logo-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.logo-preview.com-foto{background:transparent;border:1px solid var(--borda)}
+.logo-acoes{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.logo-acoes .btn.mini{margin-top:0}
+
+/* ===== Como usar (guia de introdução) ===== */
+.intro-card{background:color-mix(in srgb,var(--cor) 8%,var(--card));border-color:color-mix(in srgb,var(--cor) 35%,var(--borda))}
+.ajuda-passos{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.45}
+.ajuda-passos li::marker{font-weight:800;color:var(--cor-ui)}
+.ajuda-area{margin-bottom:13px}
+.ajuda-area:last-child{margin-bottom:0}
+.ajuda-area strong{display:block;margin-bottom:2px}
+#view-ajuda .card p{font-size:15px;line-height:1.5}
