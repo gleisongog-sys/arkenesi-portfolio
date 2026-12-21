@@ -20,14 +20,19 @@
     </div>
   </div>
   <button class="btn ghost" id="btnNovoTopo">+ Lançar</button>
-  <div class="menu-wrap">
-    <button type="button" class="btn-menu" id="btnMenuTopo" aria-label="Menu" aria-haspopup="true" aria-expanded="false">☰</button>
-    <div class="menu-topo" id="menuTopo" hidden>
-      <button type="button" class="menu-item" id="menuGuia">📖 Guia de como usar</button>
-      <button type="button" class="menu-item" id="menuAjustes">⚙️ Ajustes</button>
-    </div>
-  </div>
+  <button type="button" class="btn-menu" id="btnMenuTopo" aria-label="Menu" aria-haspopup="true" aria-expanded="false">☰</button>
 </header>
+
+<!-- MENU LATERAL (gaveta da esquerda): Guia e Ajustes -->
+<div class="gaveta-fundo" id="gavetaFundo"></div>
+<aside class="gaveta" id="menuTopo" aria-label="Menu">
+  <div class="gaveta-cab">
+    <strong>Menu</strong>
+    <button type="button" class="gaveta-fechar" id="btnFecharMenu" aria-label="Fechar menu">✕</button>
+  </div>
+  <button type="button" class="menu-item" id="menuGuia"><span class="menu-ico" aria-hidden="true">📖</span>Guia</button>
+  <button type="button" class="menu-item" id="menuAjustes"><span class="menu-ico" aria-hidden="true">⚙️</span>Ajustes</button>
+</aside>
 
 <main>
   <!-- RESUMO -->
