@@ -135,3 +135,63 @@ option{background:var(--card);color:var(--texto)}
 .grafico-card .graf-txt{fill:var(--muted)}
 :root[data-tema="escuro"] .delta-pos{color:#4cc06f}
 :root[data-tema="escuro"] .delta-neg{color:#ff8a7a}
+
+/* ============================================================
+   ACOMPANHAMENTO PRO — metas, página do aluno, fotos, logomarca
+   e relatório imprimível
+   ============================================================ */
+.logo{overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.rotulo-campo{font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.logo-edit{display:flex;gap:12px;align-items:center}
+.logo-prev{width:56px;height:56px;border-radius:14px;background:var(--cor);color:#fff;font-size:20px;flex:none}
+.logo-edit-acoes{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.foto-prev{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--borda)}
+.foto-mini{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none}
+.foto-mini-txt{background:color-mix(in srgb,var(--cor) 16%,transparent);color:var(--cor-ui);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.pessoa-id{display:inline-flex;align-items:center;gap:10px;min-width:0}
+/* --- Barra de progresso das metas --- */
+.progresso{height:9px;border-radius:6px;background:var(--trilho);margin-top:10px;overflow:hidden}
+.progresso i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--cor) 80%,#fff),var(--cor));transition:width .35s ease}
+/* --- Alerta de medição atrasada --- */
+.alerta-card{border:1.5px solid color-mix(in srgb,var(--perigo) 55%,var(--borda));background:color-mix(in srgb,var(--perigo) 6%,var(--card));margin-bottom:12px}
+.atraso-linha{padding:9px 0;border-top:1px solid var(--borda)}
+.atraso-linha:last-child{padding-bottom:0}
+.alerta-card .btn.mini{text-decoration:none;flex:none}
+/* --- Página do aluno --- */
+.pub-intro{font-size:15px;color:var(--muted);margin:4px 2px 14px;line-height:1.45}
+.erro{color:var(--perigo);font-size:14px;font-weight:600}
+.aluno-cab{display:flex;gap:12px;align-items:center;margin-bottom:4px}
+.aluno-foto{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+.aluno-avatar{width:56px;height:56px;border-radius:50%;background:var(--cor);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;flex:none}
+.plano-texto{white-space:pre-line;line-height:1.55;font-size:15px}
+/* --- Relatório: só existe na impressão --- */
+#relatorioPrint{display:none}
+@media print{
+  :root{--fundo:#fff;--card:#fff;--texto:#161616;--muted:#5a5a5a;--borda:#d8d8d8;--cor-ui:var(--cor)}
+  body{padding:0!important;background:#fff!important}
+  header.topo,main,.tabbar,#toast,dialog{display:none!important}
+  #relatorioPrint{display:block!important;color:#161616;font-size:14px;line-height:1.45}
+  .rel-topo{display:flex;gap:14px;align-items:center;border-bottom:2.5px solid var(--cor);padding-bottom:12px;margin-bottom:16px}
+  .rel-logo{width:54px;height:54px;object-fit:contain}
+  .rel-logo-txt{background:var(--cor);color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+  .rel-biz{font-size:21px;font-weight:800}
+  .rel-sub{color:#5a5a5a;font-size:13px}
+  .rel-pessoa{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+  .rel-pessoa h2{font-size:19px}
+  .rel-foto{width:64px;height:64px;border-radius:50%;object-fit:cover}
+  .rel-metrica{margin-bottom:18px;break-inside:avoid}
+  .rel-metrica h3,.rel-pessoa+h3,#relatorioPrint h3{font-size:15px;margin:14px 0 8px}
+  .rel-resumo{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+  .rel-graf{border:1px solid #d8d8d8;border-radius:10px;padding:8px}
+  .rel-graf svg{width:100%;height:auto}
+  .rel-meta{margin-bottom:6px}
+  .rel-plano{white-space:pre-line;border:1px solid #d8d8d8;border-radius:10px;padding:12px}
+  .rel-rodape{margin-top:22px;color:#5a5a5a;font-size:12px;border-top:1px solid #d8d8d8;padding-top:8px}
+}
+
+/* --- Guia "Comece aqui" --- */
+.passos{margin:0 0 0 20px;display:flex;flex-direction:column;gap:12px;line-height:1.5;font-size:15px}
+.dicas{margin:0 0 0 20px;display:flex;flex-direction:column;gap:10px;line-height:1.5;font-size:15px}
+#view-guia .card p{line-height:1.55;font-size:15px}
+.tabbar button[data-view="guia"] span{font-size:10px}

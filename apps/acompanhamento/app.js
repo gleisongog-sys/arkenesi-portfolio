@@ -11,6 +11,12 @@ const fmtNum=v=>{const n=Number(v); if(!isFinite(n)) return '—'; return (Math.
 const fmtAssinado=v=>{const n=Number(v); const s=fmtNum(Math.abs(n)); return (n>0?'+':n<0?'−':'')+s};
 
 function seed(){
+  /* A demonstração canônica vive na LojaDB (mesma massa de dados nas
+     duas faces). O seedLegado abaixo só é usado se a loja.js faltar. */
+  if(window.LojaDB&&LojaDB.seedDemo) return LojaDB.seedDemo();
+  return seedLegado();
+}
+function seedLegado(){
   const h=hoje();
   const mPeso={id:uid(),nome:'Peso',unidade:'kg'};
   const mAbd={id:uid(),nome:'Circunferência abdominal',unidade:'cm'};
@@ -41,7 +47,15 @@ function seed(){
   };
 }
 let db;
-function load(){ try{ db=JSON.parse(localStorage.getItem(KEY))||null; }catch(e){ db=null; } if(!db||!db.biz||!Array.isArray(db.people)||!Array.isArray(db.records)||!Array.isArray(db.metrics)){ db=seed(); save(); } }
+function normalizarDb(){
+  if(!db||typeof db!=='object') return;
+  if(typeof db.biz.logoImg!=='string') db.biz.logoImg='';
+  if(!Array.isArray(db.goals)) db.goals=[];
+  if(!db.config||typeof db.config!=='object') db.config={diasAlerta:14};
+  if(!(Number(db.config.diasAlerta)>0)) db.config.diasAlerta=14;
+  db.people.forEach(p=>{ if(typeof p.fone!=='string')p.fone=''; if(typeof p.codigo!=='string')p.codigo=''; if(typeof p.foto!=='string')p.foto=''; if(typeof p.plano!=='string')p.plano=''; });
+}
+function load(){ try{ db=JSON.parse(localStorage.getItem(KEY))||null; }catch(e){ db=null; } if(!db||!db.biz||!Array.isArray(db.people)||!Array.isArray(db.records)||!Array.isArray(db.metrics)){ db=seed(); } normalizarDb(); save(); }
 function save(){ localStorage.setItem(KEY,JSON.stringify(db)); }
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
 
@@ -56,11 +70,60 @@ function renderPessoas(){
   const lista=db.people.filter(p=>p.nome.toLowerCase().includes(q)).sort((a,b)=>a.nome.localeCompare(b.nome));
   box.innerHTML= lista.length? lista.map(p=>{
     const total=db.records.filter(r=>r.personId===p.id).length;
-    return `<div class="card clicavel" data-pe="${p.id}"><div class="linha-flex"><span class="nome">${esc(p.nome)}</span><span class="badge">${total} registro${total===1?'':'s'}</span></div>
+    const foto=p.foto?`<img class="foto-mini" src="${p.foto}" alt="">`:`<span class="foto-mini foto-mini-txt">${esc(p.nome.trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase())}</span>`;
+    return `<div class="card clicavel" data-pe="${p.id}"><div class="linha-flex"><span class="pessoa-id">${foto}<span class="nome">${esc(p.nome)}</span></span><span class="badge">${total} registro${total===1?'':'s'}</span></div>
     <div class="sub">${p.objetivo?'Objetivo: '+esc(p.objetivo):'Sem objetivo definido'}${p.inicio?' · desde '+fmtData(p.inicio):''}</div>
     ${p.obs?`<div class="sub">${esc(p.obs)}</div>`:''}</div>`;
   }).join('') : `<div class="card vazio">Nenhuma pessoa encontrada.</div>`;
   box.querySelectorAll('[data-pe]').forEach(el=>el.addEventListener('click',()=>abrirPessoa(el.dataset.pe)));
+}
+
+/* ------- Lembrete de medição (atrasadas) ------- */
+function renderAtrasadas(){
+  const box=$('#alertaAtrasadas');
+  if(!box) return;
+  if(!(window.LojaDB&&LojaDB.atrasadas)){ box.innerHTML=''; return; }
+  const lista=LojaDB.atrasadas(db);
+  if(!lista.length){ box.innerHTML=''; return; }
+  box.innerHTML=`<div class="card alerta-card"><div class="nome" style="margin-bottom:8px">⏰ Medição atrasada</div>`+lista.map(x=>{
+    const link=LojaDB.linkWhatsAppCobranca(db,x.pessoa,x.dias);
+    const quando=x.ultimoISO?`última medição em ${fmtData(x.ultimoISO)} · há ${x.dias} dias`:'nenhuma medição registrada ainda';
+    return `<div class="linha-flex atraso-linha"><div><div class="nome">${esc(x.pessoa.nome)}</div><div class="sub">${quando}</div></div>
+    ${link?`<a class="btn mini" href="${link}" target="_blank" rel="noopener">Cobrar no WhatsApp</a>`:`<span class="sub">sem WhatsApp cadastrado</span>`}</div>`;
+  }).join('')+`</div>`;
+}
+
+/* ------- Metas (na tela de Evolução, da pessoa selecionada) ------- */
+function renderMetas(){
+  const box=$('#listaMetas');
+  if(!box) return;
+  const metas=(db.goals||[]).filter(g=>g.personId===evoPessoaId);
+  box.innerHTML= metas.length? metas.map(g=>{
+    const m=metrica(g.metricId);
+    const pr=(window.LojaDB&&LojaDB.progressoMeta)?LojaDB.progressoMeta(db,g):{semDados:true,pct:0,atingida:false};
+    const barra=pr.semDados?0:Math.round(pr.pct);
+    return `<div class="card clicavel" data-meta="${g.id}"><div class="linha-flex"><span class="nome">${esc(m.nome)}</span>
+    ${pr.atingida?`<span class="badge">Meta atingida ✓</span>`:`<span class="badge">${barra}%</span>`}</div>
+    <div class="sub">Chegar a ${fmtNum(g.alvo)}${m.unidade?' '+esc(m.unidade):''}${g.prazo?' até '+fmtData(g.prazo):''}${pr.semDados?' · sem registros ainda':' · hoje: '+fmtNum(pr.atual)+(m.unidade?' '+esc(m.unidade):'')+' · faltam '+fmtNum(pr.falta)+(m.unidade?' '+esc(m.unidade):'')}</div>
+    <div class="progresso"><i style="width:${barra}%"></i></div></div>`;
+  }).join('') : `<div class="card vazio">Nenhuma meta para ${esc(pessoa(evoPessoaId).nome)} ainda.</div>`;
+  box.querySelectorAll('[data-meta]').forEach(el=>el.addEventListener('click',()=>abrirMeta(el.dataset.meta)));
+}
+function preencherSelectsMeta(){
+  $('#mtPessoa').innerHTML=db.people.map(p=>`<option value="${p.id}">${esc(p.nome)}</option>`).join('');
+  $('#mtMetrica').innerHTML=db.metrics.map(m=>`<option value="${m.id}">${esc(m.nome)}${m.unidade?' ('+esc(m.unidade)+')':''}</option>`).join('');
+}
+function abrirMeta(id){
+  if(!db.people.length){ toast('Cadastre uma pessoa primeiro.'); return; }
+  if(!db.metrics.length){ toast('Cadastre uma métrica nos Ajustes primeiro.'); return; }
+  preencherSelectsMeta();
+  const g=(db.goals||[]).find(x=>x.id===id);
+  $('#dlgMetaTitulo').textContent=g?'Editar meta':'Nova meta';
+  $('#mtId').value=g?g.id:'';
+  if(g){ $('#mtPessoa').value=g.personId; $('#mtMetrica').value=g.metricId; $('#mtAlvo').value=g.alvo; $('#mtPrazo').value=g.prazo||''; }
+  else { if(evoPessoaId) $('#mtPessoa').value=evoPessoaId; if(evoMetricaId) $('#mtMetrica').value=evoMetricaId; $('#mtAlvo').value=''; $('#mtPrazo').value=''; }
+  $('#btnExcluirMeta').hidden=!g;
+  $('#dlgMeta').showModal();
 }
 
 /* ------- Registros ------- */
@@ -155,33 +218,83 @@ function aplicarBiz(){
   document.documentElement.style.setProperty('--cor',db.biz.cor);
   aplicarTema();
   document.querySelector('meta[name=theme-color]').setAttribute('content',db.biz.cor);
-  $('#bizName').textContent=db.biz.nome; $('#logoBox').textContent=db.biz.logo||db.biz.nome.slice(0,2).toUpperCase();
+  $('#bizName').textContent=db.biz.nome;
+  const caixa=$('#logoBox');
+  if(db.biz.logoImg){ caixa.innerHTML=`<img src="${db.biz.logoImg}" alt="">`; } else { caixa.textContent=db.biz.logo||db.biz.nome.slice(0,2).toUpperCase(); }
+  const prev=$('#logoPreview');
+  if(prev){ if(db.biz.logoImg){ prev.innerHTML=`<img src="${db.biz.logoImg}" alt="">`; } else { prev.textContent=db.biz.logo||db.biz.nome.slice(0,2).toUpperCase(); } }
+  const btnLogo=$('#btnRemoverLogo'); if(btnLogo) btnLogo.hidden=!db.biz.logoImg;
   $('#bizNomeInput').value=db.biz.nome; $('#bizLogoInput').value=db.biz.logo||''; $('#bizCorInput').value=db.biz.cor;
+  const da=$('#diasAlertaInput'); if(da) da.value=db.config.diasAlerta;
   document.title=db.biz.nome+' — Acompanhamento';
 }
-function renderTudo(){ aplicarBiz(); renderPessoas(); renderRegistros(); renderEvolucao(); renderMetricas(); }
+function renderTudo(){ aplicarBiz(); renderAtrasadas(); renderPessoas(); renderRegistros(); renderEvolucao(); renderMetas(); renderMetricas(); }
 
 /* ------- Pessoa ------- */
+let fotoTemp='';
+function mostrarFotoPessoa(){
+  const img=$('#peFotoPreview'), av=$('#peFotoAvatar');
+  if(fotoTemp){ img.src=fotoTemp; img.hidden=false; av.hidden=true; }
+  else { img.hidden=true; av.hidden=false; const n=$('#peNome').value.trim(); av.textContent=n?n.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase():'?'; }
+  $('#btnRemoverFoto').hidden=!fotoTemp;
+}
 function abrirPessoa(id){
   const p=db.people.find(x=>x.id===id);
   $('#dlgPessoaTitulo').textContent=p?'Editar pessoa':'Nova pessoa';
-  $('#peId').value=p?p.id:''; $('#peNome').value=p?p.nome:''; $('#peObjetivo').value=p?(p.objetivo||''):''; $('#peInicio').value=p?(p.inicio||''):hoje(); $('#peObs').value=p?(p.obs||''):'';
+  $('#peId').value=p?p.id:''; $('#peNome').value=p?p.nome:''; $('#peFone').value=p?(p.fone||''):''; $('#peCodigo').value=p?(p.codigo||''):''; $('#peObjetivo').value=p?(p.objetivo||''):''; $('#peInicio').value=p?(p.inicio||''):hoje(); $('#pePlano').value=p?(p.plano||''):''; $('#peObs').value=p?(p.obs||''):'';
+  fotoTemp=p?(p.foto||''):'';
+  mostrarFotoPessoa();
   $('#btnExcluirPessoa').hidden=!p;
   $('#dlgPessoa').showModal();
 }
+$('#peNome').addEventListener('input',()=>{ if(!fotoTemp) mostrarFotoPessoa(); });
+$('#fileFotoPessoa').addEventListener('change',e=>{
+  const f=e.target.files[0]; if(!f) return;
+  if(!(window.LojaDB&&LojaDB.reduzirImagem)){ toast('Não foi possível ler a imagem.'); return; }
+  LojaDB.reduzirImagem(f,800,url=>{ if(url){ fotoTemp=url; mostrarFotoPessoa(); } else toast('Não foi possível ler a imagem.'); });
+  e.target.value='';
+});
+$('#btnRemoverFoto').addEventListener('click',()=>{ fotoTemp=''; mostrarFotoPessoa(); });
 $('#formPessoa').addEventListener('submit',e=>{
   e.preventDefault();
   const id=$('#peId').value;
-  const dados={nome:$('#peNome').value.trim(),objetivo:$('#peObjetivo').value.trim(),inicio:$('#peInicio').value,obs:$('#peObs').value.trim()};
+  let codigo=$('#peCodigo').value.replace(/\D/g,'');
+  if(codigo&&codigo.length!==4){ toast('O código de acesso precisa ter 4 dígitos.'); return; }
+  if(!codigo) codigo=String(Math.floor(1000+Math.random()*9000));
+  const dados={nome:$('#peNome').value.trim(),fone:$('#peFone').value.replace(/\D/g,''),codigo,objetivo:$('#peObjetivo').value.trim(),inicio:$('#peInicio').value,plano:$('#pePlano').value.trim(),obs:$('#peObs').value.trim(),foto:fotoTemp};
   if(!dados.nome){ toast('Informe o nome.'); return; }
   if(id) Object.assign(db.people.find(p=>p.id===id),dados); else db.people.push({id:uid(),...dados});
-  save(); $('#dlgPessoa').close(); renderTudo(); toast('Pessoa salva.');
+  save(); $('#dlgPessoa').close(); renderTudo(); toast('Pessoa salva. Código do aluno: '+codigo);
 });
 $('#btnExcluirPessoa').addEventListener('click',()=>{
   const id=$('#peId').value;
   if(!confirm('Excluir esta pessoa e todos os registros dela?')) return;
-  db.people=db.people.filter(p=>p.id!==id); db.records=db.records.filter(r=>r.personId!==id);
+  db.people=db.people.filter(p=>p.id!==id); db.records=db.records.filter(r=>r.personId!==id); db.goals=(db.goals||[]).filter(g=>g.personId!==id);
   save(); $('#dlgPessoa').close(); renderTudo(); toast('Pessoa excluída.');
+});
+
+/* ------- Meta ------- */
+$('#btnNovaMeta').addEventListener('click',()=>abrirMeta(null));
+$('#formMeta').addEventListener('submit',e=>{
+  e.preventDefault();
+  const id=$('#mtId').value;
+  const dados={personId:$('#mtPessoa').value,metricId:$('#mtMetrica').value,alvo:Number($('#mtAlvo').value),prazo:$('#mtPrazo').value||''};
+  if(!dados.personId||!dados.metricId||!isFinite(dados.alvo)){ toast('Preencha pessoa, métrica e valor alvo.'); return; }
+  if(!Array.isArray(db.goals)) db.goals=[];
+  if(id) Object.assign(db.goals.find(g=>g.id===id),dados); else db.goals.push({id:uid(),...dados});
+  save(); $('#dlgMeta').close(); renderTudo(); toast('Meta salva.');
+});
+$('#btnExcluirMeta').addEventListener('click',()=>{
+  db.goals=(db.goals||[]).filter(g=>g.id!==$('#mtId').value);
+  save(); $('#dlgMeta').close(); renderTudo(); toast('Meta excluída.');
+});
+
+/* ------- Relatório imprimível da pessoa (na tela de Evolução) ------- */
+$('#btnRelatorio').addEventListener('click',()=>{
+  if(!(window.LojaDB&&LojaDB.montarRelatorio)){ toast('Relatório indisponível.'); return; }
+  if(!evoPessoaId){ toast('Selecione uma pessoa.'); return; }
+  $('#relatorioPrint').innerHTML=LojaDB.montarRelatorio(db,evoPessoaId);
+  window.print();
 });
 
 /* ------- Registro ------- */
@@ -225,6 +338,7 @@ document.querySelectorAll('.tabbar button').forEach(b=>b.addEventListener('click
   window.scrollTo({top:0});
 }));
 $('#btnNovoTopo').addEventListener('click',()=>abrirRegistro(null));
+$('#btnIrGuia').addEventListener('click',()=>{ const b=document.querySelector('.tabbar button[data-view="guia"]'); if(b) b.click(); });
 $('#btnNovaPessoa').addEventListener('click',()=>abrirPessoa(null));
 $('#btnNovoRegistro').addEventListener('click',()=>abrirRegistro(null));
 $('#buscaPessoa').addEventListener('input',renderPessoas);
@@ -244,6 +358,19 @@ $('#formBiz').addEventListener('submit',e=>{
   db.biz.logo=($('#bizLogoInput').value.trim()||db.biz.nome.slice(0,2)).toUpperCase();
   db.biz.cor=$('#bizCorInput').value; save(); aplicarBiz(); toast('Personalização salva.');
 });
+$('#fileLogo').addEventListener('change',e=>{
+  const f=e.target.files[0]; if(!f) return;
+  if(!(window.LojaDB&&LojaDB.reduzirImagem)){ toast('Não foi possível ler a imagem.'); return; }
+  LojaDB.reduzirImagem(f,800,url=>{ if(url){ db.biz.logoImg=url; save(); aplicarBiz(); toast('Logomarca salva.'); } else toast('Não foi possível ler a imagem.'); });
+  e.target.value='';
+});
+$('#btnRemoverLogo').addEventListener('click',()=>{ db.biz.logoImg=''; save(); aplicarBiz(); toast('Logomarca removida.'); });
+$('#formAlerta').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=Number($('#diasAlertaInput').value);
+  db.config.diasAlerta=(n>0)?Math.round(n):14;
+  save(); renderTudo(); toast('Lembrete atualizado.');
+});
 $('#formMetrica').addEventListener('submit',e=>{
   e.preventDefault();
   const nome=$('#metNome').value.trim(); if(!nome) return;
@@ -257,7 +384,7 @@ $('#btnBackup').addEventListener('click',()=>{
 });
 $('#fileRestore').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
-  f.text().then(t=>{ try{ const novo=JSON.parse(t); if(!novo.biz||!Array.isArray(novo.people)||!Array.isArray(novo.records)||!Array.isArray(novo.metrics)) throw 0; db=novo; save(); renderTudo(); toast('Backup restaurado.'); }catch(_){ toast('Arquivo de backup inválido.'); } });
+  f.text().then(t=>{ try{ const novo=JSON.parse(t); if(!novo.biz||!Array.isArray(novo.people)||!Array.isArray(novo.records)||!Array.isArray(novo.metrics)) throw 0; db=novo; normalizarDb(); save(); renderTudo(); toast('Backup restaurado.'); }catch(_){ toast('Arquivo de backup inválido.'); } });
 });
 $('#btnReset').addEventListener('click',()=>{ if(confirm('Apagar todos os dados e voltar à demonstração?')){ localStorage.removeItem(KEY); load(); renderTudo(); toast('Demonstração restaurada.'); } });
 

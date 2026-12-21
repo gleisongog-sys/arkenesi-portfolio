@@ -29,6 +29,7 @@
       <input type="search" id="buscaPessoa" placeholder="Buscar pessoa...">
       <button class="btn" id="btnNovaPessoa">+ Pessoa</button>
     </div>
+    <div id="alertaAtrasadas"></div>
     <div id="listaPessoas" class="lista"></div>
   </section>
 
@@ -38,8 +39,8 @@
       <select id="filtroPessoa" aria-label="Filtrar por pessoa"></select>
       <select id="filtroMetrica" aria-label="Filtrar por métrica"></select>
     </div>
+    <button class="btn bloco" id="btnNovoRegistro" style="margin:0 0 12px">+ Novo registro</button>
     <div id="listaRegistros" class="lista"></div>
-    <button class="btn bloco" id="btnNovoRegistro">+ Novo registro</button>
   </section>
 
   <!-- EVOLUÇÃO -->
@@ -51,19 +52,96 @@
     </div>
     <div class="card" id="evoResumo"></div>
     <div class="card grafico-card" id="graficoBox"></div>
+    <h2 class="titulo-view">Metas da pessoa</h2>
+    <button class="btn bloco ghost" id="btnNovaMeta" style="margin:0 0 12px">+ Nova meta</button>
+    <div id="listaMetas" class="lista"></div>
     <h2 class="titulo-view">Pontos registrados</h2>
     <div id="evoLista" class="lista"></div>
+    <button class="btn bloco" id="btnRelatorio">Imprimir relatório da pessoa</button>
+  </section>
+
+  <!-- COMECE AQUI -->
+  <section class="view" id="view-guia">
+    <h2 class="titulo-view">Comece aqui</h2>
+    <div class="card">
+      <p><strong>Este app acompanha a evolução das suas pessoas.</strong> Você registra as medidas de cada uma ao longo do tempo (peso, medidas do corpo, treinos — você escolhe o que acompanhar) e o app mostra a evolução em gráficos, cuida das metas e avisa quando alguém fica muito tempo sem medir.</p>
+      <p style="margin-top:10px">Cada pessoa ainda ganha uma <strong>página só dela</strong>, onde vê a própria evolução, as metas e o plano que você montou — sem ver nada de mais ninguém.</p>
+    </div>
+
+    <h2 class="titulo-view">Primeiros passos</h2>
+    <div class="card">
+      <ol class="passos">
+        <li><strong>Cadastre a pessoa</strong> — na aba Pessoas, toque em "+ Pessoa". Preencha o nome e o WhatsApp; se quiser, escolha uma foto da galeria do aparelho.</li>
+        <li><strong>Defina o código de acesso dela</strong> — no mesmo cadastro, crie um código de 4 dígitos (se deixar vazio, o app gera um) e passe esse código para a pessoa. É com ele que ela entra na página dela.</li>
+        <li><strong>Registre a primeira medição</strong> — toque em "+ Registro" no topo da tela: escolha a pessoa, a métrica e o valor. Repita a cada nova medição.</li>
+        <li><strong>Crie uma meta</strong> — na aba Evolução, toque em "+ Nova meta": por exemplo, "peso chegar a 70 kg até o fim do mês". O app mostra o andamento sozinho.</li>
+        <li><strong>Escreva o plano da pessoa</strong> — no cadastro dela, o campo "Plano atual" guarda o treino e a dieta, um item por linha. Ela lê esse plano na página dela.</li>
+      </ol>
+    </div>
+
+    <h2 class="titulo-view">Cada área do app</h2>
+    <div class="card stack">
+      <p><strong>Pessoas</strong> — a lista de quem você acompanha. Toque numa pessoa para editar cadastro, foto, código, plano e observações. No topo dessa aba aparece o aviso de <strong>medição atrasada</strong>, com o botão para cobrar a pessoa pelo WhatsApp.</p>
+      <p><strong>Registros</strong> — todas as medições lançadas, com filtro por pessoa e por métrica. Toque num registro para corrigir ou excluir.</p>
+      <p><strong>Evolução</strong> — o gráfico e os números de cada pessoa: primeiro × último valor, variação, metas com andamento e o botão de <strong>imprimir o relatório</strong> para entregar à pessoa.</p>
+      <p><strong>Ajustes</strong> — nome, cor e logomarca do seu negócio, modo claro/escuro, as métricas que você acompanha, o prazo do lembrete de medição e o backup dos dados.</p>
+    </div>
+
+    <h2 class="titulo-view">A página do aluno</h2>
+    <div class="card stack">
+      <p>Cada pessoa acessa a página dela pelo endereço do app com <strong>aluno</strong> no final (nos Ajustes, em "Página do aluno", tem o botão para abrir). Ela digita o próprio nome e o código de 4 dígitos e vê somente a evolução dela: métricas, gráfico, metas e o plano.</p>
+      <p><strong>Dica:</strong> mande o endereço da página para a pessoa pelo WhatsApp e peça para ela salvar o atalho na tela inicial do celular — vira um app para ela também.</p>
+      <a class="btn bloco ghost" href="aluno.html" target="_blank" rel="noopener">Abrir a página do aluno</a>
+    </div>
+
+    <h2 class="titulo-view">Dicas práticas</h2>
+    <div class="card">
+      <ul class="dicas">
+        <li>Meça sempre nas mesmas condições (mesmo horário, mesma balança) — a comparação fica justa.</li>
+        <li>Registre a medição na hora, no próprio app. Medição anotada em papel se perde.</li>
+        <li>Quando o aviso de medição atrasada aparecer, use o botão de cobrança: a mensagem já vai pronta no WhatsApp.</li>
+        <li>De tempos em tempos, baixe o backup em Ajustes → Dados e guarde o arquivo. Ele traz de volta pessoas, registros, metas, fotos e a logomarca.</li>
+        <li>Deixe o app com a sua cara em Ajustes: nome do negócio, sua cor e sua logomarca aparecem também na página do aluno e no relatório.</li>
+      </ul>
+    </div>
   </section>
 
   <!-- AJUSTES -->
   <section class="view" id="view-ajustes">
+    <div class="card stack" style="margin-bottom:14px">
+      <p class="muted">Novo por aqui? A aba <strong>Comece aqui</strong> explica o app inteiro em poucos minutos.</p>
+      <button class="btn bloco ghost" type="button" id="btnIrGuia">Abrir o guia "Comece aqui"</button>
+    </div>
     <h2 class="titulo-view">Personalizar o app</h2>
     <form id="formBiz" class="card form">
       <label>Nome do negócio <input id="bizNomeInput" required></label>
-      <label>Iniciais da logo (1-2 letras) <input id="bizLogoInput" maxlength="2"></label>
+      <div>
+        <span class="rotulo-campo">Logomarca do negócio</span>
+        <div class="logo-edit">
+          <div class="logo logo-prev" id="logoPreview">SM</div>
+          <div class="logo-edit-acoes">
+            <label class="btn ghost mini filelabel">Escolher da galeria <input type="file" id="fileLogo" accept="image/*" hidden></label>
+            <button class="btn perigo mini" type="button" id="btnRemoverLogo" hidden>Remover logo</button>
+          </div>
+        </div>
+        <p class="muted" style="margin-top:6px">A imagem é escolhida do aparelho, reduzida automaticamente e aparece no app, na página do aluno e no relatório.</p>
+      </div>
+      <label>Iniciais (usadas se não houver logomarca) <input id="bizLogoInput" maxlength="2"></label>
       <label>Cor principal <input type="color" id="bizCorInput"></label>
       <div class="swatches" id="swatches"></div>
       <button class="btn bloco" type="submit">Salvar personalização</button>
+    </form>
+
+    <h2 class="titulo-view">Página do aluno</h2>
+    <div class="card stack">
+      <p class="muted">Cada pessoa acompanhada acessa a própria evolução numa página só dela, com nome + código de acesso de 4 dígitos (definido no cadastro da pessoa).</p>
+      <a class="btn bloco ghost" href="aluno.html" target="_blank" rel="noopener">Abrir a página do aluno</a>
+    </div>
+
+    <h2 class="titulo-view">Lembrete de medição</h2>
+    <form id="formAlerta" class="card form">
+      <label>Alertar quando a pessoa ficar sem medição por (dias) <input type="number" id="diasAlertaInput" min="1" max="365" step="1"></label>
+      <button class="btn bloco" type="submit">Salvar lembrete</button>
     </form>
     <h2 class="titulo-view">Aparência</h2>
     <div class="card">
@@ -76,12 +154,12 @@
     </div>
 
     <h2 class="titulo-view">Métricas acompanhadas</h2>
-    <div id="listaMetricas" class="lista"></div>
-    <form id="formMetrica" class="card form">
+    <form id="formMetrica" class="card form" style="margin-bottom:12px">
       <label>Nome da métrica <input id="metNome" placeholder="Ex.: Pressão arterial" required></label>
       <label>Unidade <input id="metUnidade" placeholder="Ex.: kg, cm, mmHg"></label>
       <button class="btn bloco" type="submit">+ Adicionar métrica</button>
     </form>
+    <div id="listaMetricas" class="lista"></div>
 
     <h2 class="titulo-view">Dados</h2>
     <div class="card stack">
@@ -98,6 +176,7 @@
   <button data-view="registros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5h15"/><path d="M16.9 4.1a1.9 1.9 0 0 1 2.7 2.7L8.2 18.2l-3.4.9.9-3.4z"/></svg><span>Registros</span></button>
   <button data-view="evolucao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v15.5a.5.5 0 0 0 .5.5H20"/><path d="m5.5 15 4.2-4.5 3 2.8 5.6-5.8"/><path d="M14.6 7.3h3.7v3.7"/></svg><span>Evolução</span></button>
   <button data-view="ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v6.7M7 15.3V20M12 4v2.7M12 11.3V20M17 4v9.7M17 18.3V20"/><circle cx="7" cy="13" r="2.3"/><circle cx="12" cy="9" r="2.3"/><circle cx="17" cy="16" r="2.3"/></svg><span>Ajustes</span></button>
+  <button data-view="guia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18V5.5"/><path d="M8.5 7.5h7M8.5 11h5"/></svg><span>Comece aqui</span></button>
 </nav>
 
 <!-- MODAL PESSOA -->
@@ -105,9 +184,23 @@
   <form method="dialog" class="form" id="formPessoa">
     <h3 id="dlgPessoaTitulo">Nova pessoa</h3>
     <input type="hidden" id="peId">
+    <div>
+      <span class="rotulo-campo">Foto da pessoa</span>
+      <div class="logo-edit">
+        <img id="peFotoPreview" class="foto-prev" alt="" hidden>
+        <div class="aluno-avatar" id="peFotoAvatar">?</div>
+        <div class="logo-edit-acoes">
+          <label class="btn ghost mini filelabel">Escolher da galeria <input type="file" id="fileFotoPessoa" accept="image/*" hidden></label>
+          <button class="btn perigo mini" type="button" id="btnRemoverFoto" hidden>Remover foto</button>
+        </div>
+      </div>
+    </div>
     <label>Nome <input id="peNome" required></label>
+    <label>WhatsApp (com DDD) <input id="peFone" inputmode="tel" placeholder="Ex.: 88 99999-0000"></label>
+    <label>Código de acesso do aluno (4 dígitos) <input id="peCodigo" inputmode="numeric" maxlength="4" placeholder="Gerado se ficar vazio"></label>
     <label>Objetivo <input id="peObjetivo" placeholder="Ex.: Perder peso"></label>
     <label>Data de início <input type="date" id="peInicio"></label>
+    <label>Plano atual (treino/dieta, uma linha por item) <textarea id="pePlano" rows="5" placeholder="Ex.: TREINO (3x por semana)&#10;Seg: membros inferiores&#10;Qua: membros superiores"></textarea></label>
     <label>Observações <textarea id="peObs" rows="2"></textarea></label>
     <div class="acoes">
       <button type="button" class="btn ghost" data-fechar>Cancelar</button>
@@ -141,7 +234,32 @@
   </form>
 </dialog>
 
+<!-- MODAL META -->
+<dialog id="dlgMeta">
+  <form method="dialog" class="form" id="formMeta">
+    <h3 id="dlgMetaTitulo">Nova meta</h3>
+    <input type="hidden" id="mtId">
+    <label>Pessoa
+      <select id="mtPessoa" required></select>
+    </label>
+    <label>Métrica
+      <select id="mtMetrica" required></select>
+    </label>
+    <div class="grid2">
+      <label>Valor alvo <input type="number" id="mtAlvo" step="0.1" required></label>
+      <label>Prazo <input type="date" id="mtPrazo"></label>
+    </div>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirMeta" hidden>Excluir meta</button>
+  </form>
+</dialog>
+
+<div id="relatorioPrint"></div>
 <div id="toast"></div>
+<script src="loja.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
