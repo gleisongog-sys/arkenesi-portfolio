@@ -40,7 +40,8 @@
   <!-- VENDER (PDV) -->
   <section class="view ativa" id="view-vender">
     <div class="linha-controles">
-      <input type="search" id="buscaVenda" placeholder="Buscar produto...">
+      <input type="search" id="buscaVenda" placeholder="Buscar produto ou código...">
+      <button class="btn" id="btnEscanearVenda">📷 Escanear</button>
     </div>
     <div id="gradeProdutos" class="grade"></div>
 
@@ -65,7 +66,7 @@
   <section class="view" id="view-produtos">
     <div id="avisosEstoque"></div>
     <div class="linha-controles">
-      <input type="search" id="buscaProduto" placeholder="Buscar produto...">
+      <input type="search" id="buscaProduto" placeholder="Buscar produto ou código...">
       <button class="btn" id="btnNovoProduto">+ Produto</button>
     </div>
     <div id="listaProdutos" class="lista"></div>
@@ -150,12 +151,18 @@
     </div>
     <div class="card guia">
       <h3>Cada área, em poucas palavras</h3>
-      <p><strong>Vender</strong> — é o caixa do balcão. Toque nos produtos para montar a venda. Se o cliente for pagar depois, escolha "A prazo / Fiado": a venda baixa o estoque e vira uma conta a receber dele.</p>
-      <p><strong>Produtos</strong> — sua lista de mercadorias, com custo, preço, estoque atual e estoque mínimo. Quando algo chega, use "+ Entrada de estoque" ou registre a compra na aba Contas.</p>
+      <p><strong>Vender</strong> — é o caixa do balcão. Toque nos produtos para montar a venda, ou toque em 📷 Escanear e monte a venda lendo o código de barras de cada embalagem com a câmera. Se o cliente for pagar depois, escolha "A prazo / Fiado": a venda baixa o estoque e vira uma conta a receber dele.</p>
+      <p><strong>Produtos</strong> — sua lista de mercadorias, com custo, preço, estoque atual e estoque mínimo. Cada produto pode guardar o código de barras da embalagem, que é o que o leitor da tela de venda reconhece. Quando algo chega, use "+ Entrada de estoque" ou registre a compra na aba Contas.</p>
       <p><strong>Caixa</strong> — o dinheiro do dia: quanto entrou, quanto saiu e o fechamento com os totais por forma de pagamento. Despesas e outros movimentos entram pelo botão + Lançamento, no topo.</p>
       <p><strong>Contas</strong> — tudo que você tem a receber e a pagar. O fiado dos clientes aparece em "Contas a receber"; quando uma conta vence, ela ganha destaque e, no fiado, aparece o botão para cobrar pelo WhatsApp. As compras de mercadoria ficam registradas aqui e geram a conta a pagar do fornecedor automaticamente. O selo vermelho na aba Contas avisa quantas contas estão vencidas.</p>
       <p><strong>Relatórios</strong> — o raio-x do negócio: vendas do dia, da semana ou do mês, produtos mais vendidos, quanto vale seu estoque e o resultado simples do período (vendas menos compras menos despesas), além do fluxo de caixa completo.</p>
       <p><strong>Ajustes</strong> — nome, logomarca e cor da loja, aparência clara ou escura e o backup dos seus dados.</p>
+    </div>
+    <div class="card guia">
+      <h3>Vender com o leitor de código de barras</h3>
+      <p>Na aba Vender, o botão <strong>📷 Escanear</strong> abre a câmera do aparelho como leitor: é só apontar para o código de barras da embalagem que o produto entra na venda na hora, com um bip de confirmação. Pode escanear um produto atrás do outro, sem fechar a câmera — toque em Concluir quando terminar.</p>
+      <p>Para o leitor reconhecer um produto, ele precisa ter o código cadastrado. Faça isso <strong>uma única vez por produto</strong>: na aba Produtos, abra o produto (ou cadastre um novo), toque em 📷 Escanear ao lado do campo "Código de barras" e aponte para a embalagem — o código real do produto fica gravado. Se preferir, digite os números do código no campo. Depois disso, a busca das telas Vender e Produtos também encontra o produto digitando o código.</p>
+      <p>No primeiro uso, o aparelho pede <strong>permissão para usar a câmera</strong> — é só aceitar. Se a câmera não estiver disponível, o app avisa e você pode digitar o código na mesma tela do leitor.</p>
     </div>
     <div class="card guia">
       <h3>Dicas práticas</h3>
@@ -241,6 +248,12 @@
       </div>
     </div>
     <label>Código <input id="prCodigo" placeholder="Ex.: 001"></label>
+    <label>Código de barras
+      <span class="campo-scan">
+        <input id="prCodigoBarras" inputmode="numeric" autocomplete="off" placeholder="EAN da embalagem">
+        <button type="button" class="btn ghost mini" id="btnEscanearProduto">📷 Escanear</button>
+      </span>
+    </label>
     <div class="grid2">
       <label>Custo (R$) <input type="number" id="prCusto" min="0" step="0.01" value="0"></label>
       <label>Preço de venda (R$) <input type="number" id="prPreco" min="0" step="0.01" value="0"></label>
@@ -394,8 +407,40 @@
   </form>
 </dialog>
 
+<!-- LEITOR DE CÓDIGO DE BARRAS (tela cheia, câmera do aparelho).
+     É um <dialog> modal para ficar ACIMA do diálogo de produto
+     quando a leitura parte do formulário. -->
+<dialog id="scanner" class="scanner" aria-label="Leitor de código de barras">
+  <div class="scanner-topo">
+    <strong>📷 Escanear código de barras</strong>
+    <button type="button" class="scanner-fechar" id="btnFecharScanner" aria-label="Fechar leitor">✕</button>
+  </div>
+  <div class="scanner-palco">
+    <video id="scannerVideo" playsinline muted></video>
+    <div class="scanner-mira" aria-hidden="true"></div>
+    <div class="scanner-ultimo" id="scannerUltimo" hidden></div>
+  </div>
+  <p class="scanner-msg" id="scannerMsg">Abrindo a câmera...</p>
+  <div class="scanner-oferta" id="scannerOferta" hidden>
+    <p id="scannerOfertaTxt"></p>
+    <div class="scanner-oferta-acoes">
+      <button type="button" class="btn" id="btnOfertaCadastrar">Cadastrar produto</button>
+      <button type="button" class="btn ghost" id="btnOfertaContinuar">Continuar escaneando</button>
+    </div>
+  </div>
+  <div class="scanner-erro" id="scannerErro" hidden>
+    <p id="scannerErroTxt"></p>
+    <div class="scanner-manual">
+      <input id="scannerManual" inputmode="numeric" autocomplete="off" placeholder="Digite o código de barras">
+      <button type="button" class="btn" id="btnScannerManual">Usar código</button>
+    </div>
+  </div>
+  <button type="button" class="btn bloco scanner-concluir" id="btnConcluirScanner">Concluir</button>
+</dialog>
+
 <div id="toast"></div>
 <script src="loja.js"></script>
+<script src="leitor.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

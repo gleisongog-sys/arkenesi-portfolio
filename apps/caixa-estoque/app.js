@@ -88,8 +88,9 @@ function abrirFiado(){
 }
 function renderVender(){
   const q=($('#buscaVenda').value||'').toLowerCase();
+  const qd=q.replace(/\D/g,'');
   const grade=$('#gradeProdutos');
-  const lista=db.products.filter(p=>p.nome.toLowerCase().includes(q)||String(p.codigo||'').toLowerCase().includes(q));
+  const lista=db.products.filter(p=>p.nome.toLowerCase().includes(q)||String(p.codigo||'').toLowerCase().includes(q)||(qd&&String(p.codigoBarras||'').replace(/\D/g,'').includes(qd)));
   grade.innerHTML= lista.length? lista.map(p=>`<button type="button" class="prod-venda${Number(p.estoque)<=0?' sem-estoque':''}" data-add="${p.id}">
     ${p.foto?`<img class="prod-foto" src="${p.foto}" alt="">`:''}
     <span class="nome">${esc(p.nome)}</span>
@@ -115,13 +116,15 @@ function renderProdutos(){
   avisos.innerHTML= baixos.length? `<div class="aviso" id="blocoAvisos"><h4>⚠️ Estoque baixo — ${baixos.length} produto(s) no mínimo ou abaixo dele</h4>`+
     baixos.map(p=>`<div class="item"><span>${esc(p.nome)}</span><span><strong>${p.estoque}</strong> ${esc(p.unidade)} (mín. ${p.minimo})</span></div>`).join('')+`</div>` : '';
   const q=($('#buscaProduto').value||'').toLowerCase();
+  const qd=q.replace(/\D/g,'');
   const box=$('#listaProdutos');
-  const lista=db.products.filter(p=>p.nome.toLowerCase().includes(q)||String(p.codigo||'').toLowerCase().includes(q))
+  const lista=db.products.filter(p=>p.nome.toLowerCase().includes(q)||String(p.codigo||'').toLowerCase().includes(q)||(qd&&String(p.codigoBarras||'').replace(/\D/g,'').includes(qd)))
     .sort((a,b)=>a.nome.localeCompare(b.nome));
   box.innerHTML= lista.length? lista.map(p=>`<div class="card prod-card" data-prod="${p.id}">
     <div class="prod-topo">${p.foto?`<img class="prod-thumb" src="${p.foto}" alt="">`:''}<div class="prod-info">
     <div class="linha-flex"><span class="nome">${esc(p.nome)}</span>${Number(p.estoque)<=0?'<span class="badge b-esgotado">Esgotado</span>':(estoqueBaixo(p)?'<span class="badge b-baixo">Estoque baixo</span>':'')}</div>
     <div class="sub">Cód. ${esc(p.codigo||'—')} · Estoque: <strong>${p.estoque} ${esc(p.unidade)}</strong> (mín. ${p.minimo})</div>
+    ${p.codigoBarras?`<div class="sub">Cód. barras: ${esc(p.codigoBarras)}</div>`:''}
     <div class="precos">Custo ${fmtBRL(p.custo)} · Venda <span style="font-weight:800;color:var(--cor)">${fmtBRL(p.preco)}</span></div>
     </div></div>
     <div class="prod-acoes">
@@ -138,10 +141,11 @@ function atualizarPreviewFoto(){
   img.hidden=!fotoTemp; if(fotoTemp) img.src=fotoTemp;
   $('#btnRemoverFoto').hidden=!fotoTemp;
 }
-function abrirProduto(id){
-  const p=produto(id);
+function abrirProduto(id,codigoBarrasInicial){
+  const p=id?produto(id):null;
   $('#dlgProdutoTitulo').textContent=p?'Editar produto':'Novo produto';
   $('#prId').value=p?p.id:''; $('#prNome').value=p?p.nome:''; $('#prCodigo').value=p?(p.codigo||''):'';
+  $('#prCodigoBarras').value=p?(p.codigoBarras||''):(codigoBarrasInicial||'');
   $('#prCusto').value=p?p.custo:0; $('#prPreco').value=p?p.preco:0;
   $('#prEstoque').value=p?p.estoque:0; $('#prMinimo').value=p?p.minimo:0;
   $('#prUnidade').value=p?p.unidade:'un';
@@ -155,6 +159,158 @@ function abrirEntrada(id){
   $('#enProdutoNome').textContent=p.nome+' — estoque atual: '+p.estoque+' '+p.unidade;
   $('#dlgEntrada').showModal();
 }
+
+/* ------- Leitor de código de barras (câmera do aparelho) -------
+   A detecção mora no LeitorBarras (leitor.js): BarcodeDetector
+   nativo ou ZXing local. Aqui fica a LÓGICA do que fazer com
+   cada código lido — é ela que os testes exercitam, trocando a
+   detecção por chamadas diretas a processarLeitura(). */
+let scannerModo='vender';        /* 'vender' (contínuo) | 'produto' (leitura única) */
+let scannerNaTela=false;
+let deteccaoPausada=false;       /* true enquanto a oferta de cadastro está visível */
+let codigoDesconhecido='';       /* código da oferta de cadastro atualmente visível */
+let ignorarCodigo='';            /* código desconhecido dispensado: não reoferece até ler outro */
+let ultimoScan={codigo:'',em:0};
+let audioCtxScan=null;
+function bipScan(freq,dur){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC) return;
+    if(!audioCtxScan) audioCtxScan=new AC();
+    if(audioCtxScan.state==='suspended') audioCtxScan.resume();
+    const t=audioCtxScan.currentTime;
+    const osc=audioCtxScan.createOscillator(), ganho=audioCtxScan.createGain();
+    osc.type='sine'; osc.frequency.value=freq||880;
+    ganho.gain.setValueAtTime(0.12,t);
+    ganho.gain.exponentialRampToValueAtTime(0.001,t+(dur||0.09));
+    osc.connect(ganho); ganho.connect(audioCtxScan.destination);
+    osc.start(t); osc.stop(t+(dur||0.09));
+  }catch(_){ /* sem áudio: o aviso visual continua valendo */ }
+}
+function vibrarScan(){ try{ if(navigator.vibrate) navigator.vibrate(50); }catch(_){} }
+function mesmoCodigo(a,b){
+  const da=String(a||'').replace(/\D/g,''), db2=String(b||'').replace(/\D/g,'');
+  if(da&&db2) return da===db2;
+  const ta=String(a||'').trim();
+  return !!ta&&ta===String(b||'').trim();
+}
+function produtoPorCodigo(codigo){
+  return db.products.find(p=>p.codigoBarras&&mesmoCodigo(p.codigoBarras,codigo))||null;
+}
+/* Núcleo testável: tenta pôr o produto do código no carrinho. */
+function adicionarPorCodigoBarras(codigo){
+  const cod=String(codigo||'').trim();
+  if(!cod) return {status:'invalido'};
+  const p=produtoPorCodigo(cod);
+  if(!p) return {status:'desconhecido',codigo:cod};
+  const noCarrinho=(carrinho.find(i=>i.productId===p.id)||{qtd:0}).qtd;
+  if(noCarrinho+1>Number(p.estoque)) return {status:'sem-estoque',produto:p};
+  addToCart(p.id);
+  return {status:'ok',produto:p};
+}
+function mostrarUltimoScan(html,alerta){
+  const el=$('#scannerUltimo');
+  el.innerHTML=html;
+  el.classList.toggle('alerta',!!alerta);
+  el.hidden=false;
+}
+function tratarCodigo(codigo){
+  if(scannerModo==='produto'){
+    $('#prCodigoBarras').value=String(codigo||'').trim();
+    bipScan(880); vibrarScan();
+    fecharScanner();
+    toast('Código de barras preenchido: '+String(codigo||'').trim());
+    return;
+  }
+  const r=adicionarPorCodigoBarras(codigo);
+  if(r.status==='ok'){
+    bipScan(880); vibrarScan();
+    const item=carrinho.find(i=>i.productId===r.produto.id);
+    mostrarUltimoScan('✓ <strong>'+esc(r.produto.nome)+'</strong> — '+fmtBRL(r.produto.preco)+' · na venda: '+(item?item.qtd:1)+' un',false);
+  }else if(r.status==='sem-estoque'){
+    bipScan(240,0.15);
+    mostrarUltimoScan('⚠️ Sem estoque suficiente de <strong>'+esc(r.produto.nome)+'</strong>.',true);
+  }else if(r.status==='desconhecido'){
+    bipScan(240,0.15);
+    deteccaoPausada=true;
+    codigoDesconhecido=r.codigo;
+    $('#scannerOfertaTxt').textContent='Nenhum produto cadastrado com o código '+r.codigo+'. Quer cadastrar o produto já com esse código preenchido?';
+    $('#scannerOferta').hidden=false;
+  }
+}
+/* Ponto de entrada da detecção (câmera ou código digitado na mão). */
+function processarLeitura(codigo){
+  codigo=String(codigo||'').trim();
+  if(!codigo||deteccaoPausada) return;
+  if(ignorarCodigo&&mesmoCodigo(codigo,ignorarCodigo)) return;
+  if(!mesmoCodigo(codigo,ignorarCodigo)) ignorarCodigo='';
+  const agora=Date.now();
+  if(codigo===ultimoScan.codigo&&agora-ultimoScan.em<1500) return; /* mesmo código parado na frente da câmera */
+  ultimoScan={codigo:codigo,em:agora};
+  tratarCodigo(codigo);
+}
+function mostrarErroScanner(e){
+  $('#scannerMsg').textContent='A câmera não abriu.';
+  $('#scannerErroTxt').textContent=(e&&e.mensagem)||'Não consegui abrir a câmera deste aparelho. Você pode digitar o código abaixo.';
+  $('#scannerErro').hidden=false;
+}
+function abrirScanner(modo){
+  scannerModo=modo||'vender';
+  deteccaoPausada=false; ignorarCodigo=''; ultimoScan={codigo:'',em:0};
+  $('#scannerUltimo').hidden=true;
+  $('#scannerOferta').hidden=true;
+  $('#scannerErro').hidden=true;
+  $('#scannerManual').value='';
+  $('#scannerMsg').textContent='Abrindo a câmera...';
+  const scEl=$('#scanner');
+  if(!scEl.open) scEl.showModal();
+  scannerNaTela=true;
+  document.body.style.overflow='hidden';
+  if(!window.LeitorBarras){ mostrarErroScanner(null); return; }
+  LeitorBarras.iniciar($('#scannerVideo'),processarLeitura)
+    .then(()=>{ $('#scannerMsg').textContent=scannerModo==='produto'
+      ? 'Aponte a câmera para o código de barras da embalagem.'
+      : 'Aponte a câmera para o código de barras. Cada leitura entra na venda — toque em Concluir ao terminar.'; })
+    .catch(mostrarErroScanner);
+}
+function aoFecharScanner(){
+  if(window.LeitorBarras) LeitorBarras.parar();
+  const v=$('#scannerVideo');
+  if(v){ try{ v.pause(); }catch(_){ } v.srcObject=null; }
+  scannerNaTela=false;
+  document.body.style.overflow='';
+}
+function fecharScanner(){
+  const sc=$('#scanner');
+  if(sc.open) sc.close(); /* o evento close roda aoFecharScanner */
+  else aoFecharScanner();
+}
+$('#scanner').addEventListener('close',aoFecharScanner);
+$('#btnEscanearVenda').addEventListener('click',()=>abrirScanner('vender'));
+$('#btnEscanearProduto').addEventListener('click',()=>abrirScanner('produto'));
+$('#btnFecharScanner').addEventListener('click',fecharScanner);
+$('#btnConcluirScanner').addEventListener('click',fecharScanner);
+$('#btnOfertaContinuar').addEventListener('click',()=>{
+  $('#scannerOferta').hidden=true;
+  ignorarCodigo=codigoDesconhecido;
+  deteccaoPausada=false;
+});
+$('#btnOfertaCadastrar').addEventListener('click',()=>{
+  const cod=codigoDesconhecido;
+  $('#scannerOferta').hidden=true;
+  deteccaoPausada=false;
+  fecharScanner();
+  abrirProduto(null,cod);
+  setTimeout(()=>{ try{ $('#prNome').focus(); }catch(_){ } },50);
+});
+$('#btnScannerManual').addEventListener('click',()=>{
+  const cod=$('#scannerManual').value.trim();
+  if(!cod){ toast('Digite o código de barras.'); return; }
+  $('#scannerManual').value='';
+  ultimoScan={codigo:'',em:0};
+  tratarCodigo(cod);
+});
+$('#scannerManual').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('#btnScannerManual').click(); } });
 
 /* ------- Caixa ------- */
 function renderCaixa(){
@@ -393,7 +549,7 @@ function renderTudo(){ aplicarBiz(); renderVender(); renderProdutos(); renderCai
 $('#formProduto').addEventListener('submit',e=>{
   e.preventDefault();
   const id=$('#prId').value;
-  const dados={nome:$('#prNome').value.trim(),codigo:$('#prCodigo').value.trim(),custo:Number($('#prCusto').value)||0,preco:Number($('#prPreco').value)||0,estoque:Number($('#prEstoque').value)||0,minimo:Number($('#prMinimo').value)||0,unidade:$('#prUnidade').value,foto:fotoTemp||''};
+  const dados={nome:$('#prNome').value.trim(),codigo:$('#prCodigo').value.trim(),codigoBarras:$('#prCodigoBarras').value.trim(),custo:Number($('#prCusto').value)||0,preco:Number($('#prPreco').value)||0,estoque:Number($('#prEstoque').value)||0,minimo:Number($('#prMinimo').value)||0,unidade:$('#prUnidade').value,foto:fotoTemp||''};
   if(!dados.nome){ toast('Informe o nome do produto.'); return; }
   if(id) Object.assign(produto(id),dados); else db.products.push({id:uid(),...dados});
   save(); $('#dlgProduto').close(); renderProdutos(); renderVender(); renderRelatorios(); toast('Produto salvo.');
