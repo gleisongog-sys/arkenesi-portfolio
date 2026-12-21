@@ -329,3 +329,11 @@ input,select,textarea{padding-top:12px;padding-bottom:12px}
    nomes de card/lista em 16px peso 500; título da barra em 16px peso 500. */
 .nome{font-size:16px;font-weight:500}
 .topo h1{font-size:16px;font-weight:500}
+
+/* Caixa do texto esticada até o fim do espaço útil (21/12/2026):
+   o fade só aparece quando o texto alcança o elemento da direita. */
+#alMetricas .linha-flex>div:first-child{flex:1 1 auto}
+#listaPessoas .pessoa-id{flex:1 1 auto}
+.atraso-linha>div:first-child{flex:1 1 auto;min-width:0}
+#listaRegistros .linha-flex>div:first-child,#listaMetas .linha-flex>div:first-child,#alMetas .linha-flex>div:first-child{flex:1 1 auto;min-width:0}
+#evoLista .linha-flex>span:first-child,#alPontos .linha-flex>span:first-child{flex:1 1 auto;min-width:0}
