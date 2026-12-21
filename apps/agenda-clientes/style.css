@@ -265,7 +265,7 @@ option{background:var(--card);color:var(--texto)}
 .cx-formas .linha>span:first-child,
 #listaCaixa .lanc strong,
 #listaCaixa .lanc .muted,
-.pub-servico-nome{white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent 98%);mask-image:linear-gradient(to right,#000 82%,transparent 98%)}
+.pub-servico-nome{white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%)}
 .ag>div,#listaServicos .linha-flex>div{min-width:0}
 .cliente-card .nome,.pedido-card .quem,.pub-servico-nome,
 .retorno .item>span:first-child,.cx-formas .linha>span:first-child{min-width:0}
@@ -340,8 +340,8 @@ body.menu-aberto{overflow:hidden}
 .marca{flex:1 1 auto;min-width:0;gap:10px}
 .marca-txt{flex:1;min-width:0}
 .logo{width:38px;height:38px;border-radius:11px;font-size:15px;font-weight:700;box-shadow:inset 0 0 0 1px rgba(255,255,255,.32),0 4px 10px -6px rgba(0,0,0,.3)}
-.topo h1{font-size:17px;font-weight:700;letter-spacing:-.1px;text-overflow:clip;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent 98%);mask-image:linear-gradient(to right,#000 82%,transparent 98%)}
-.topo p{font-size:10px;font-weight:600;letter-spacing:1.2px;white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent 98%);mask-image:linear-gradient(to right,#000 82%,transparent 98%)}
+.topo h1{font-size:17px;font-weight:700;letter-spacing:-.1px;text-overflow:clip;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%)}
+.topo p{font-size:10px;font-weight:600;letter-spacing:1.2px;white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%)}
 .topo .btn{flex:none;white-space:nowrap;font-size:14px;font-weight:600;padding:9px 13px;min-height:44px;border-radius:11px}
 .btn-menu{width:44px;height:44px;min-width:44px;border-radius:11px;border-width:1px;background:rgba(255,255,255,.12);font-size:18px}
 /* --- Tipografia e componentes na escala refinada --- */
@@ -383,3 +383,12 @@ input,select,textarea{padding-top:12px;padding-bottom:12px}
 /* Divisória do menu lateral (21/12/2026): linha de 1px entre os itens, com recuo de 18px das laterais do modal */
 .menu-item{position:relative}
 .menu-item + .menu-item::before{content:"";position:absolute;top:0;left:2px;right:2px;height:1px;background:var(--borda);pointer-events:none}
+
+/* Fade por distância + tipografia de texto do ArcDex (21/12/2026):
+   fade só nos últimos 24px do texto (termina a 18px do ícone/ação nas linhas com gap de 18px);
+   nomes de card/lista em 16px peso 500; título da barra em 16px peso 500. */
+.ag .quem,.cliente-card .nome,.pedido-card .quem,#listaServicos .linha-flex>div>strong,#listaCaixa .lanc strong,.pub-servico-nome{font-size:16px;font-weight:500}
+.topo h1{font-size:16px;font-weight:500}
+.cliente-card .nome{flex:1 1 auto}
+.cliente-card .linha-flex{gap:18px}
+.retorno .item{gap:18px}
