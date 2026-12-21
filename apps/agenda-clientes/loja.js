@@ -74,7 +74,7 @@ var LojaDB = (function () {
   function seedAdminDb() {
     var h = hojeISO();
     var db = {
-      biz: { nome: 'Studio Bella', logo: 'SB', cor: '#7c3aed', tema: 'auto' },
+      biz: { nome: 'Studio Bella', logo: 'SB', cor: '#7c3aed', tema: 'auto', logoImg: '' },
       services: [
         { id: uid(), nome: 'Corte feminino', dur: 45, preco: 60 },
         { id: uid(), nome: 'Coloração', dur: 90, preco: 180 },

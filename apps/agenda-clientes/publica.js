@@ -14,6 +14,18 @@ let sel = { serviceId: null, proId: null, data: null, hora: null };
 
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2400); }
 
+/* Com logomarca do estabelecimento, mostra a imagem; sem, as iniciais. */
+function pintarLogo(el, logoImg, iniciais) {
+  if (!el) return;
+  if (logoImg) {
+    el.classList.add('tem-img'); el.textContent = '';
+    const img = document.createElement('img'); img.className = 'logo-img'; img.alt = ''; img.src = logoImg;
+    el.appendChild(img);
+  } else {
+    el.classList.remove('tem-img'); el.textContent = iniciais;
+  }
+}
+
 function aplicarBiz() {
   document.documentElement.style.setProperty('--cor', adm.biz.cor);
   const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
@@ -21,7 +33,7 @@ function aplicarBiz() {
   document.documentElement.setAttribute('data-tema', t);
   document.querySelector('meta[name=theme-color]').setAttribute('content', adm.biz.cor);
   $('#bizName').textContent = adm.biz.nome;
-  $('#logoBox').textContent = adm.biz.logo || adm.biz.nome.slice(0, 2).toUpperCase();
+  pintarLogo($('#logoBox'), adm.biz.logoImg, adm.biz.logo || adm.biz.nome.slice(0, 2).toUpperCase());
   document.title = 'Agendar horário — ' + adm.biz.nome;
 }
 

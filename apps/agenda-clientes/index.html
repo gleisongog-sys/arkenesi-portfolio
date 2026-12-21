@@ -81,14 +81,77 @@
     <div id="listaPros" class="lista"></div>
   </section>
 
+  <!-- COMECE AQUI -->
+  <section class="view" id="view-guia">
+    <h2 class="titulo-view">Comece aqui</h2>
+    <div class="card">
+      <p><strong>Este app organiza o seu negócio de atendimentos.</strong> Você cuida da agenda, dos clientes e do dinheiro num lugar só — e seus clientes ainda podem pedir horário sozinhos, por uma página sua na internet, sem precisar te chamar no WhatsApp a cada vez.</p>
+      <p style="margin-top:10px">O que ele faz por você: <strong>agenda</strong> do dia e da semana, <strong>clientes</strong> com telefone e observações, <strong>pedidos</strong> que chegam da sua página pública e <strong>caixa</strong> com tudo que entra e sai.</p>
+    </div>
+
+    <h2 class="titulo-view">Primeiros passos</h2>
+    <div class="card">
+      <ol class="passos">
+        <li><strong>Personalize o seu negócio</strong> — na aba Ajustes, coloque o nome do seu salão (ou do seu negócio), escolha a cor do app e adicione a sua logomarca, escolhendo a imagem nos arquivos do aparelho. É essa cara que seus clientes veem na página pública.</li>
+        <li><strong>Cadastre seus serviços e profissionais</strong> — na aba Serviços, toque em "+ Novo serviço" e informe nome, duração e preço de cada um; depois cadastre quem atende em "+ Novo profissional".</li>
+        <li><strong>Configure os dias e horários da agenda pública</strong> — em Ajustes, na parte "Agenda pública", marque os dias em que você atende, o horário de abertura e fechamento e o intervalo entre um horário e outro.</li>
+        <li><strong>Compartilhe o link da sua agenda pública</strong> — é por ela que os clientes pedem horário sozinhos. Mande o link no WhatsApp, coloque na bio do Instagram e peça para os clientes salvarem nos favoritos.</li>
+        <li><strong>Acompanhe os Pedidos e receba pelo Caixa</strong> — quando um pedido chegar, confirme ou recuse na aba Pedidos. Depois do atendimento, toque em "Concluir e receber" na agenda: o valor entra no Caixa automaticamente.</li>
+      </ol>
+    </div>
+
+    <h2 class="titulo-view">Cada área do app</h2>
+    <div class="card stack">
+      <p><strong>Agenda</strong> — seus atendimentos do dia ou da semana. Toque em "+ Agendar" para marcar um horário e toque num atendimento para mudar horário, trocar o status ou concluir e receber.</p>
+      <p><strong>Pedidos</strong> — os horários que os clientes pedem pela sua página pública. Ao <strong>confirmar</strong>, o horário entra na agenda; ao <strong>recusar</strong>, ele volta a ficar livre na página. O selo vermelho na aba avisa quantos pedidos estão esperando.</p>
+      <p><strong>Caixa</strong> — o dinheiro do negócio: o que entrou dos atendimentos, despesas e outros lançamentos, com totais por forma de pagamento (Pix, dinheiro, cartão). No fim do dia, use o "Fechamento do dia" para conferir e guardar o resumo.</p>
+      <p><strong>Clientes</strong> — a ficha de cada cliente: nome, WhatsApp, aniversário e observações (preferências, alergias, o que ela gosta). Toque em "+ Cliente" para cadastrar.</p>
+      <p><strong>Serviços</strong> — o que você oferece (com duração e preço) e quem atende. São esses serviços que o cliente escolhe na página pública.</p>
+      <p><strong>Ajustes</strong> — nome, cor e logomarca do negócio, os dias e horários da agenda pública, a aparência (claro ou escuro) e o backup dos seus dados.</p>
+    </div>
+
+    <h2 class="titulo-view">Como o cliente agenda sozinho</h2>
+    <div class="card stack">
+      <p>Na sua <strong>agenda pública</strong>, o cliente escolhe o serviço, o profissional, o dia e um horário livre, e deixa o nome e o WhatsApp. Ele não precisa baixar nada nem criar conta.</p>
+      <p>O pedido chega para você na aba <strong>Pedidos</strong>. Enquanto você não confirma, aquele horário fica reservado na página; se você recusar, ele volta a ficar livre para outro cliente. Depois de confirmar, é só atender — e concluir recebendo pelo Caixa.</p>
+      <a class="btn bloco ghost" href="agenda-publica.html" target="_blank" rel="noopener">Abrir minha agenda pública</a>
+    </div>
+
+    <h2 class="titulo-view">Dicas práticas</h2>
+    <div class="card">
+      <ul class="dicas">
+        <li>Confirme os pedidos no mesmo dia em que eles chegam — cliente que espera resposta acaba marcando em outro lugar.</li>
+        <li>Feche o caixa no fim de cada dia: leva um minuto e você sabe exatamente quanto entrou e quanto saiu.</li>
+        <li>De vez em quando, baixe o backup em Ajustes → Dados e guarde o arquivo. Ele traz de volta agenda, clientes, serviços e caixa se você trocar de celular.</li>
+        <li>Mantenha serviços e preços atualizados — é essa lista que o cliente vê na página pública.</li>
+        <li>Anote nas observações do cliente o que importa para o próximo atendimento: preferência, fórmula usada, cuidado especial.</li>
+      </ul>
+    </div>
+  </section>
+
   <!-- AJUSTES -->
   <section class="view" id="view-ajustes">
+    <div class="card stack" style="margin-bottom:14px">
+      <p class="muted">Novo por aqui? A aba <strong>Comece aqui</strong> explica o app inteiro em poucos minutos.</p>
+      <button class="btn bloco ghost" type="button" id="btnIrGuia">Abrir o guia "Comece aqui"</button>
+    </div>
     <h2 class="titulo-view">Personalizar o app</h2>
     <form id="formBiz" class="card form">
       <label>Nome do negócio <input id="bizNomeInput" required></label>
       <label>Iniciais da logo (1-2 letras) <input id="bizLogoInput" maxlength="2"></label>
       <label>Cor principal <input type="color" id="bizCorInput"></label>
       <div class="swatches" id="swatches"></div>
+      <div class="logo-campo">
+        <span class="rotulo-campo">Logomarca do estabelecimento</span>
+        <div class="logo-editor">
+          <div class="logo logo-preview" id="logoPreview">SB</div>
+          <div class="logo-acoes">
+            <label class="btn ghost filelabel"><span id="logoFileTxt">Adicionar logomarca</span><input type="file" id="bizLogoFile" accept="image/*" hidden></label>
+            <button type="button" class="btn ghost perigo" id="btnRemoverLogo" hidden>Remover</button>
+          </div>
+        </div>
+        <p class="muted">Escolha a imagem nos arquivos do aparelho. Ela aparece no topo do app e na sua agenda pública, junto do nome do negócio.</p>
+      </div>
       <button class="btn bloco" type="submit">Salvar personalização</button>
     </form>
     <h2 class="titulo-view">Agenda pública</h2>
@@ -148,6 +211,7 @@
   <button data-view="clientes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3.6 19.6c.7-3.1 2.8-4.7 5.4-4.7s4.7 1.6 5.4 4.7"/><path d="M15.8 5.2a3.4 3.4 0 0 1 0 5.9"/><path d="M17.9 15.4c1.3.8 2.2 2.2 2.5 4.2"/></svg><span>Clientes</span></button>
   <button data-view="servicos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.2" cy="6.2" r="2.7"/><circle cx="6.2" cy="17.8" r="2.7"/><path d="M8.4 8.4 20 20M8.4 15.6 20 4"/></svg><span>Serviços</span></button>
   <button data-view="ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v6.7M7 15.3V20M12 4v2.7M12 11.3V20M17 4v9.7M17 18.3V20"/><circle cx="7" cy="13" r="2.3"/><circle cx="12" cy="9" r="2.3"/><circle cx="17" cy="16" r="2.3"/></svg><span>Ajustes</span></button>
+  <button data-view="guia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18V5.5"/><path d="M8.5 7.5h7M8.5 11h5"/></svg><span>Comece aqui</span></button>
 </nav>
 
 <!-- MODAL AGENDAMENTO -->

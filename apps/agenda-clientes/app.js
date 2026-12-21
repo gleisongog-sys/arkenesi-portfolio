@@ -11,7 +11,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function seed(){
   const h=hoje();
   return {
-    biz:{nome:'Studio Bella',logo:'SB',cor:'#7c3aed',tema:'auto'},
+    biz:{nome:'Studio Bella',logo:'SB',cor:'#7c3aed',tema:'auto',logoImg:''},
     services:[
       {id:uid(),nome:'Corte feminino',dur:45,preco:60},
       {id:uid(),nome:'Coloração',dur:90,preco:180},
@@ -130,12 +130,26 @@ function renderServicos(){
   $('#listaPros').innerHTML= db.pros.length? db.pros.map(p=>`<div class="card" data-pr="${p.id}"><strong>${esc(p.nome)}</strong></div>`).join('') : `<div class="card vazio">Nenhum profissional.</div>`;
   $('#listaPros').querySelectorAll('[data-pr]').forEach(el=>el.addEventListener('click',()=>abrirSimples('pro',el.dataset.pr)));
 }
+/* Pinta a identidade no cabeçalho/preview: com logomarca, a imagem;
+   sem logomarca, as iniciais como sempre foi. */
+function pintarLogo(el,logoImg,iniciais){
+  if(!el) return;
+  if(logoImg){
+    el.classList.add('tem-img'); el.textContent='';
+    const img=document.createElement('img'); img.className='logo-img'; img.alt=''; img.src=logoImg;
+    el.appendChild(img);
+  } else {
+    el.classList.remove('tem-img'); el.textContent=iniciais;
+  }
+}
 function aplicarBiz(){
   document.documentElement.style.setProperty('--cor',db.biz.cor);
   aplicarTema();
   document.querySelector('meta[name=theme-color]').setAttribute('content',db.biz.cor);
-  $('#bizName').textContent=db.biz.nome; $('#logoBox').textContent=db.biz.logo||db.biz.nome.slice(0,2).toUpperCase();
+  $('#bizName').textContent=db.biz.nome;
+  pintarLogo($('#logoBox'),db.biz.logoImg,db.biz.logo||db.biz.nome.slice(0,2).toUpperCase());
   $('#bizNomeInput').value=db.biz.nome; $('#bizLogoInput').value=db.biz.logo||''; $('#bizCorInput').value=db.biz.cor;
+  renderEditorLogo();
   document.title=db.biz.nome+' — Agenda & Clientes';
 }
 function renderTudo(){ aplicarBiz(); renderAgenda(); renderClientes(); renderServicos(); renderPedidos(); renderDisponibilidade(); renderCaixa(); }
@@ -399,6 +413,7 @@ document.querySelectorAll('.tabbar button').forEach(b=>b.addEventListener('click
   window.scrollTo({top:0});
 }));
 $('#btnNovoTopo').addEventListener('click',()=>abrirAgendamento(null));
+$('#btnIrGuia').addEventListener('click',()=>{ const b=document.querySelector('.tabbar button[data-view="guia"]'); if(b) b.click(); });
 $('#btnNovoCliente').addEventListener('click',()=>abrirCliente(null));
 $('#btnNovoServico').addEventListener('click',()=>abrirSimples('servico',null));
 $('#btnNovoPro').addEventListener('click',()=>abrirSimples('pro',null));
@@ -412,11 +427,61 @@ document.querySelectorAll('[data-fechar]').forEach(b=>b.addEventListener('click'
 const CORES=['#7c3aed','#db2777','#0ea5e9','#059669','#ea580c','#111827','#b45309','#0f766e'];
 $('#swatches').innerHTML=CORES.map(c=>`<button type="button" style="background:${c}" data-cor="${c}" aria-label="Cor ${c}"></button>`).join('');
 $('#swatches').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ $('#bizCorInput').value=b.dataset.cor; }));
+/* ------- Logomarca do estabelecimento -------
+   A imagem vem SEMPRE dos arquivos do aparelho (nunca URL — padrão da
+   plataforma). Ao escolher, ela é reduzida no próprio aparelho (máx.
+   800px; PNG quando tem transparência, senão JPEG) e fica em edição
+   até tocar em "Salvar personalização" — aí entra em db.biz.logoImg,
+   viajando junto no backup e voltando na restauração. */
+let logoTemp; // undefined = nada em edição; '' = remover; dataURL = nova logomarca
+function logoEfetiva(){ return logoTemp!==undefined ? logoTemp : (db.biz.logoImg||''); }
+function renderEditorLogo(){
+  const prev=$('#logoPreview'); if(!prev||!db||!db.biz) return;
+  const atual=logoEfetiva();
+  pintarLogo(prev,atual,db.biz.logo||db.biz.nome.slice(0,2).toUpperCase());
+  $('#btnRemoverLogo').hidden=!atual;
+  $('#logoFileTxt').textContent=atual?'Trocar logomarca':'Adicionar logomarca';
+}
+function processarLogoArquivo(file,pronto){
+  if(!file) return;
+  if(!/^image\//.test(file.type||'')){ toast('Escolha um arquivo de imagem.'); return; }
+  const url=URL.createObjectURL(file);
+  const img=new Image();
+  img.onload=()=>{
+    URL.revokeObjectURL(url);
+    const max=800, maior=Math.max(img.width||0,img.height||0);
+    const escala=maior>max?max/maior:1;
+    const w=Math.max(1,Math.round((img.width||1)*escala)), h=Math.max(1,Math.round((img.height||1)*escala));
+    const cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+    const ctx=cv.getContext('2d'); ctx.drawImage(img,0,0,w,h);
+    let temAlfa=false;
+    try{
+      const px=ctx.getImageData(0,0,w,h).data;
+      for(let i=3;i<px.length;i+=404){ if(px[i]<250){ temAlfa=true; break; } }
+    }catch(_){ temAlfa=(file.type==='image/png'||file.type==='image/webp'); }
+    pronto(cv.toDataURL(temAlfa?'image/png':'image/jpeg',0.85));
+  };
+  img.onerror=()=>{ URL.revokeObjectURL(url); toast('Não consegui ler essa imagem. Tente outra.'); };
+  img.src=url;
+}
+$('#bizLogoFile').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];
+  e.target.value='';
+  if(!f) return;
+  processarLogoArquivo(f,dataUrl=>{
+    logoTemp=dataUrl; renderEditorLogo();
+    toast('Logomarca pronta — toque em "Salvar personalização" para aplicar.');
+  });
+});
+$('#btnRemoverLogo').addEventListener('click',()=>{ logoTemp=''; renderEditorLogo(); toast('Logomarca removida — salve para aplicar.'); });
+
 $('#formBiz').addEventListener('submit',e=>{
   e.preventDefault();
   db.biz.nome=$('#bizNomeInput').value.trim()||db.biz.nome;
   db.biz.logo=($('#bizLogoInput').value.trim()||db.biz.nome.slice(0,2)).toUpperCase();
-  db.biz.cor=$('#bizCorInput').value; save(); aplicarBiz(); toast('Personalização salva.');
+  db.biz.cor=$('#bizCorInput').value;
+  if(logoTemp!==undefined){ db.biz.logoImg=logoTemp; logoTemp=undefined; }
+  save(); aplicarBiz(); toast('Personalização salva.');
 });
 $('#btnBackup').addEventListener('click',()=>{
   const blob=new Blob([JSON.stringify({agenda:db,loja:LojaDB.getLoja()},null,2)],{type:'application/json'});
@@ -426,7 +491,7 @@ $('#fileRestore').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
   f.text().then(t=>{ try{ const bruto=JSON.parse(t); const novo=bruto.agenda||bruto; if(!novo.biz||!Array.isArray(novo.clients)) throw 0; db=novo; normalizarCaixa(); save(); if(bruto.loja&&bruto.loja.disponibilidade) LojaDB.saveLoja(bruto.loja); renderTudo(); toast('Backup restaurado.'); }catch(_){ toast('Arquivo de backup inválido.'); } });
 });
-$('#btnReset').addEventListener('click',()=>{ if(confirm('Apagar todos os dados e voltar à demonstração?')){ localStorage.removeItem(KEY); LojaDB.resetLoja(); load(); $('#dataAgenda').value=hoje(); renderTudo(); toast('Demonstração restaurada.'); } });
+$('#btnReset').addEventListener('click',()=>{ if(confirm('Apagar todos os dados e voltar à demonstração?')){ logoTemp=undefined; localStorage.removeItem(KEY); LojaDB.resetLoja(); load(); $('#dataAgenda').value=hoje(); renderTudo(); toast('Demonstração restaurada.'); } });
 
 /* ------- Início ------- */
 load();
