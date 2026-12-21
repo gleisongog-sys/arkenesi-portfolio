@@ -319,3 +319,7 @@ input,select,textarea{padding-top:12px;padding-bottom:12px}
 .foto-mini{width:34px;height:34px;font-size:13px}
 .aluno-foto,.aluno-avatar{width:48px;height:48px}
 .aluno-avatar{font-size:17px;font-weight:700}
+
+/* Divisória do menu lateral (21/12/2026): linha de 1px entre os itens, com recuo de 18px das laterais do modal */
+.menu-item{position:relative}
+.menu-item + .menu-item::before{content:"";position:absolute;top:0;left:2px;right:2px;height:1px;background:var(--borda);pointer-events:none}
