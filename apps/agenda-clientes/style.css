@@ -21,7 +21,7 @@ input[type=color]{height:46px;padding:4px}
 .seg{display:flex;background:#e9e4f7;border-radius:11px;padding:3px}
 .seg-btn{border:0;background:transparent;padding:8px 16px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
 .seg-btn.ativa{background:#fff;color:var(--cor);box-shadow:0 1px 4px rgba(0,0,0,.12)}
-.lista{display:flex;flex-direction:column;gap:9px}
+.lista{display:flex;flex-direction:column;gap:12px}
 .card{background:var(--card);border:1px solid var(--borda);border-radius:15px;padding:13px 14px}
 .ag{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
 .ag .hora{font-weight:800;color:var(--cor);font-size:16px;min-width:52px}
@@ -244,4 +244,74 @@ option{background:var(--card);color:var(--texto)}
 .passos{margin:0 0 0 20px;display:flex;flex-direction:column;gap:12px;line-height:1.5;font-size:15px}
 .dicas{margin:0 0 0 20px;display:flex;flex-direction:column;gap:10px;line-height:1.5;font-size:15px}
 /* com 7 abas, o rótulo longo da guia quebra em duas linhas centralizadas */
-.tabbar button[data-view="guia"] span{line-height:1.15;text-align:center}
+
+/* ============================================================
+   LAPIDACAO 21/12/2026 — tres padroes novos da linha:
+   1) FADE DE TEXTO: linha de lista/tabela nao quebra — o texto
+      flexivel desvanesce no final (como os nomes das cartas na
+      Colecao do ArcDex); o valor se adapta ao conteudo, nunca
+      quebra e NUNCA leva fade.
+   2) COR ORGANIZACIONAL: degraus perceptiveis entre fundo,
+      cartao e borda; semantica fixa (verde=positivo, vermelho=
+      negativo/perigo, ambar=pendente/alerta, neutro=cinza).
+   3) SETAS DE SELECT a 18px da borda direita do campo.
+   ============================================================ */
+/* --- 1) Fade: textos flexiveis de uma linha --- */
+.ag .quem,.ag .det,
+.cliente-card .nome,
+#listaServicos .linha-flex>div>strong,
+.pedido-card .quem,
+.retorno .item>span:first-child,
+.cx-formas .linha>span:first-child,
+#listaCaixa .lanc strong,
+#listaCaixa .lanc .muted,
+.pub-servico-nome{white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent 98%);mask-image:linear-gradient(to right,#000 82%,transparent 98%)}
+.ag>div,#listaServicos .linha-flex>div{min-width:0}
+.cliente-card .nome,.pedido-card .quem,.pub-servico-nome,
+.retorno .item>span:first-child,.cx-formas .linha>span:first-child{min-width:0}
+#listaServicos .linha-flex>div>strong,#listaCaixa .lanc strong{display:block}
+/* --- 1) Valores e acoes: espaco pelo conteudo, sem quebra, sem fade --- */
+.preco,.lanc-valor,
+.pedido-card .linha-flex>.badge,
+.cliente-card .linha-flex>a,
+.retorno .item>a,
+.cx-formas .linha>strong,
+.pub-servico .preco,.pub-servico .muted{flex:0 0 auto;white-space:nowrap}
+/* --- 2) Cor organizacional: degraus de superficie --- */
+:root{--borda:#d8cff0}
+:root[data-tema="escuro"]{--card:#221e36;--borda:#3d3763}
+/* --- Setas dos selects: 18px de respiro da borda direita (padrao da linha) ---
+   A seta nativa nao permite posicionamento; entra chevron proprio a 18px da
+   borda, com padding-right que mantem o texto longe da seta. */
+select{appearance:none;-webkit-appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%236a6284' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center;background-size:12px 8px}
+:root[data-tema="escuro"] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23b3abd0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+input[type="date"]{padding-right:18px}
+
+/* ============================================================
+   MENU SUPERIOR (☰) — 21/12/2026: gaveta lateral ESQUERDA
+   (drawer) com overlay escurecido e exatamente dois itens:
+   "Guia" e "Ajustes". Guia e Ajustes vivem no menu ☰; a barra
+   inferior guarda somente as abas de trabalho do app.
+   ============================================================ */
+.menu-wrap{flex:none}
+.btn-menu{width:48px;height:48px;min-width:48px;border-radius:13px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:#fff;font-size:21px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.btn-menu:active{transform:scale(.97)}
+.menu-overlay{position:fixed;inset:0;background:rgba(8,6,18,.56);opacity:0;z-index:60;transition:opacity .25s ease}
+.menu-overlay[hidden]{display:none}
+.menu-overlay.aberto{opacity:1}
+.menu-lateral{position:fixed;top:0;bottom:0;left:0;width:min(320px,84vw);background:var(--card);color:var(--texto);border-right:1px solid var(--borda);z-index:61;box-shadow:18px 0 42px rgba(0,0,0,.28);padding:18px 16px;display:flex;flex-direction:column;gap:18px;transform:translateX(-105%);transition:transform .25s ease;overflow-y:auto}
+.menu-lateral[hidden]{display:none}
+.menu-lateral.aberto{transform:translateX(0)}
+.menu-lateral-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:18px;font-weight:800}
+.menu-fechar{width:48px;height:48px;min-width:48px;border:1px solid var(--borda);border-radius:13px;background:transparent;color:var(--texto);font-size:28px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.menu-lateral-nav{display:flex;flex-direction:column;gap:8px}
+.menu-item{display:flex;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-radius:12px;padding:14px 12px;min-height:52px;font:inherit;font-size:17px;font-weight:700;color:var(--texto);cursor:pointer}
+.menu-item:active{background:var(--trilho)}
+body.menu-aberto{overflow:hidden}
+
+/* --- Espacamento entre cards: 12px (padrao da linha) ---
+   Listas e grades usam gap de 12px; cards irmaos fora de lista
+   ganham o mesmo respiro. O respiro das bordas (16px) nao muda. */
+.card+.card{margin-top:12px}
+.lista>.card+.card,.stack>.card+.card{margin-top:0}
+.card+.lista,.lista+.card{margin-top:12px}
