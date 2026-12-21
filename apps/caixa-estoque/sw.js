@@ -1,4 +1,4 @@
-const CACHE='caixa-estoque-v7';
+const CACHE='caixa-estoque-v8';
 const ARQUIVOS=['./','./index.html','./style.css','./app.js','./loja.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQUIVOS)).then(()=>self.skipWaiting()));

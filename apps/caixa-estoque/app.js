@@ -517,11 +517,14 @@ function irParaAjuda(){
 }
 $('#btnAjudaAjustes').addEventListener('click',irParaAjuda);
 $('#btnVoltarAjuda').addEventListener('click',()=>ativarView(viewAnterior));
-/* ------- Menu superior (☰): Guia de como usar e Ajustes ------- */
-const menuTopoEl=$('#menuTopo'),btnMenuEl=$('#btnMenuTopo');
-function fecharMenu(){ menuTopoEl.hidden=true; btnMenuEl.setAttribute('aria-expanded','false'); }
-btnMenuEl.addEventListener('click',e=>{ e.stopPropagation(); const abrir=menuTopoEl.hidden; menuTopoEl.hidden=!abrir; btnMenuEl.setAttribute('aria-expanded',String(abrir)); });
-document.addEventListener('click',e=>{ if(!menuTopoEl.hidden&&!e.target.closest('.menu-wrap')) fecharMenu(); });
+/* ------- Menu (☰): gaveta lateral esquerda com Guia e Ajustes ------- */
+const menuTopoEl=$('#menuTopo'),gavetaFundoEl=$('#gavetaFundo'),btnMenuEl=$('#btnMenuTopo');
+function menuAberto(){ return menuTopoEl.classList.contains('aberta'); }
+function abrirMenu(){ menuTopoEl.classList.add('aberta'); gavetaFundoEl.classList.add('aberta'); btnMenuEl.setAttribute('aria-expanded','true'); }
+function fecharMenu(){ menuTopoEl.classList.remove('aberta'); gavetaFundoEl.classList.remove('aberta'); btnMenuEl.setAttribute('aria-expanded','false'); }
+btnMenuEl.addEventListener('click',e=>{ e.stopPropagation(); menuAberto()?fecharMenu():abrirMenu(); });
+gavetaFundoEl.addEventListener('click',fecharMenu);
+$('#btnFecharMenu').addEventListener('click',fecharMenu);
 $('#menuGuia').addEventListener('click',()=>{ fecharMenu(); irParaAjuda(); });
 $('#menuAjustes').addEventListener('click',()=>{ fecharMenu(); ativarView('ajustes'); });
 $('#btnNovoProdutoTopo').addEventListener('click',()=>abrirProduto(null));

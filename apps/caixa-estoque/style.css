@@ -267,16 +267,23 @@ input[type="date"]{padding-right:18px}
 .total-linha>span:last-child,.total{white-space:nowrap}
 
 /* ============================================================
-   MENU SUPERIOR (☰) — 21/12/2026: "Guia de como usar" e
-   "Ajustes" moram no menu da barra superior; a aba Ajustes
-   saiu da barra inferior. Alvo do ☰ ≥ 48px; o menu fecha ao
-   tocar fora ou no proprio botao.
+   MENU (☰) — GAVETA LATERAL ESQUERDA (21/12/2026): o botao de
+   tres tracos da barra superior abre um modal lateral que surge
+   da esquerda, com overlay escurecendo o resto da tela. Dentro,
+   so duas opcoes: "Guia" e "Ajustes". Fecha ao tocar no overlay
+   ou no botao de fechar (✕). A aba Ajustes NAO fica na barra
+   inferior — ela guarda so as areas de trabalho do app.
    ============================================================ */
-.menu-wrap{position:relative;flex:none}
-.btn-menu{width:48px;height:48px;min-width:48px;border-radius:13px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:#fff;font-size:21px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.btn-menu{flex:none;width:48px;height:48px;min-width:48px;border-radius:13px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:#fff;font-size:21px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .btn-menu:active{transform:scale(.97)}
-.menu-topo{position:absolute;top:calc(100% + 8px);right:0;min-width:224px;background:var(--card);color:var(--texto);border:1px solid var(--borda);border-radius:15px;box-shadow:0 18px 42px -12px rgba(0,0,0,.38);padding:6px;z-index:45;display:flex;flex-direction:column;gap:2px}
-.menu-topo[hidden]{display:none}
+.gaveta-fundo{position:fixed;inset:0;background:rgba(6,12,9,.55);opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:75}
+.gaveta-fundo.aberta{opacity:1;pointer-events:auto}
+.gaveta{position:fixed;top:0;left:0;bottom:0;width:min(280px,84vw);background:var(--card);color:var(--texto);border-right:1px solid var(--borda);box-shadow:24px 0 48px -24px rgba(0,0,0,.45);z-index:80;display:flex;flex-direction:column;gap:2px;padding:14px 12px calc(14px + env(safe-area-inset-bottom));transform:translateX(-105%);visibility:hidden;transition:transform .32s ease,visibility 0s linear .32s}
+.gaveta.aberta{transform:translateX(0);visibility:visible;transition:transform .32s ease}
+.gaveta-cab{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 12px;margin-bottom:6px;border-bottom:1px solid var(--borda)}
+.gaveta-cab strong{font-size:17px}
+.gaveta-fechar{width:48px;height:48px;min-width:48px;border-radius:13px;border:1px solid var(--borda);background:transparent;color:var(--texto);font-size:17px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.gaveta-fechar:active{background:var(--trilho)}
 .menu-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:12px;min-height:48px;font:inherit;font-size:15px;font-weight:600;color:var(--texto);cursor:pointer}
 .menu-item:active{background:var(--trilho)}
 
