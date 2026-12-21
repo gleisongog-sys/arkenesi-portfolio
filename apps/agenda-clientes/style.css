@@ -198,6 +198,8 @@ option{background:var(--card);color:var(--texto)}
 :root[data-tema="escuro"] .pago-info{color:#6fe08c}
 /* resumo do caixa */
 .acoes-caixa{display:flex;gap:9px;margin-bottom:12px}
+/* Padrão do Capitão: botão de adicionar no TOPO da lista (Serviços/Profissionais) */
+#view-servicos .btn.bloco{margin-top:0;margin-bottom:12px}
 .acoes-caixa .btn{flex:1}
 .caixa-resumo{margin-bottom:12px}
 .cx-topo{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
