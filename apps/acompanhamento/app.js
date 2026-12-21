@@ -34,7 +34,7 @@ function seed(){
   serieDias(p2,mTreino,[[-30,14],[0,16]]);
   serieDias(p3,mTreino,[[-30,8],[0,11]]);
   return {
-    biz:{nome:'Studio Movimento',logo:'SM',cor:'#ea580c'},
+    biz:{nome:'Studio Movimento',logo:'SM',cor:'#ea580c',tema:'auto'},
     metrics:[mPeso,mAbd,mTreino],
     people:[p1,p2,p3],
     records
@@ -105,15 +105,15 @@ function graficoSVG(pontos,unidade){
   const x=i=> PL + (W-PL-PR)*(pontos.length===1?0.5:i/(pontos.length-1));
   const y=v=> PT + (H-PT-PB)*(1-(v-min)/(max-min));
   const coords=pontos.map((p,i)=>x(i).toFixed(1)+','+y(Number(p.valor)).toFixed(1)).join(' ');
-  const circulos=pontos.map((p,i)=>`<circle class="ponto" cx="${x(i).toFixed(1)}" cy="${y(Number(p.valor)).toFixed(1)}" r="4.5" fill="var(--cor)" stroke="#fff" stroke-width="2"><title>${fmtData(p.data)}: ${fmtNum(p.valor)} ${esc(unidade)}</title></circle>`).join('');
+  const circulos=pontos.map((p,i)=>`<circle class="graf-ponto" cx="${x(i).toFixed(1)}" cy="${y(Number(p.valor)).toFixed(1)}" r="4.5"><title>${fmtData(p.data)}: ${fmtNum(p.valor)} ${esc(unidade)}</title></circle>`).join('');
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de evolução">
-    <line x1="${PL}" y1="${PT}" x2="${PL}" y2="${H-PB}" stroke="#e5ddd5" stroke-width="1"/>
-    <line x1="${PL}" y1="${H-PB}" x2="${W-PR}" y2="${H-PB}" stroke="#e5ddd5" stroke-width="1"/>
-    <text x="${PL-6}" y="${y(max-folga)+4}" text-anchor="end" font-size="11" fill="#85705f">${fmtNum(max-folga)}</text>
-    <text x="${PL-6}" y="${y(min+folga)+4}" text-anchor="end" font-size="11" fill="#85705f">${fmtNum(min+folga)}</text>
-    <text x="${PL}" y="${H-8}" font-size="11" fill="#85705f">${fmtDataCurta(pontos[0].data)}</text>
-    <text x="${W-PR}" y="${H-8}" text-anchor="end" font-size="11" fill="#85705f">${fmtDataCurta(pontos[pontos.length-1].data)}</text>
-    <polyline points="${coords}" fill="none" stroke="var(--cor)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line class="graf-eixo" x1="${PL}" y1="${PT}" x2="${PL}" y2="${H-PB}" stroke-width="1"/>
+    <line class="graf-eixo" x1="${PL}" y1="${H-PB}" x2="${W-PR}" y2="${H-PB}" stroke-width="1"/>
+    <text x="${PL-6}" y="${y(max-folga)+4}" text-anchor="end" font-size="11" class="graf-txt">${fmtNum(max-folga)}</text>
+    <text x="${PL-6}" y="${y(min+folga)+4}" text-anchor="end" font-size="11" class="graf-txt">${fmtNum(min+folga)}</text>
+    <text x="${PL}" y="${H-8}" font-size="11" class="graf-txt">${fmtDataCurta(pontos[0].data)}</text>
+    <text x="${W-PR}" y="${H-8}" text-anchor="end" font-size="11" class="graf-txt">${fmtDataCurta(pontos[pontos.length-1].data)}</text>
+    <polyline class="graf-linha" points="${coords}"/>
     ${circulos}
   </svg>`;
 }
@@ -153,6 +153,7 @@ function renderMetricas(){
 
 function aplicarBiz(){
   document.documentElement.style.setProperty('--cor',db.biz.cor);
+  aplicarTema();
   document.querySelector('meta[name=theme-color]').setAttribute('content',db.biz.cor);
   $('#bizName').textContent=db.biz.nome; $('#logoBox').textContent=db.biz.logo||db.biz.nome.slice(0,2).toUpperCase();
   $('#bizNomeInput').value=db.biz.nome; $('#bizLogoInput').value=db.biz.logo||''; $('#bizCorInput').value=db.biz.cor;
@@ -264,3 +265,16 @@ $('#btnReset').addEventListener('click',()=>{ if(confirm('Apagar todos os dados 
 load();
 renderTudo();
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+
+/* ------- Tema claro/escuro (salvo nas configurações) ------- */
+function normalizarTema(){ if(db&&db.biz&&!['auto','claro','escuro'].includes(db.biz.tema)) db.biz.tema='auto'; }
+function aplicarTema(){
+  normalizarTema(); if(!db||!db.biz) return;
+  const mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+  const t=db.biz.tema==='escuro'?'escuro':db.biz.tema==='claro'?'claro':(mq&&mq.matches?'escuro':'claro');
+  document.documentElement.setAttribute('data-tema',t);
+  document.querySelectorAll('#segTema button').forEach(b=>b.classList.toggle('ativa',b.dataset.tema===db.biz.tema));
+}
+if(window.matchMedia){ const mqT=window.matchMedia('(prefers-color-scheme: dark)'); if(mqT.addEventListener) mqT.addEventListener('change',()=>{ if(db&&db.biz&&(db.biz.tema||'auto')==='auto') aplicarTema(); }); }
+document.querySelectorAll('#segTema button').forEach(b=>b.addEventListener('click',()=>{ db.biz.tema=b.dataset.tema; save(); aplicarTema(); toast('Aparência atualizada.'); }));
+aplicarTema();
