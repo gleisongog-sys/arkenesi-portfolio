@@ -356,6 +356,7 @@ function irPara(view){
 document.querySelectorAll('.tabbar button').forEach(b=>b.addEventListener('click',()=>irPara(b.dataset.view)));
 $('#btnIrPedido').addEventListener('click',()=>irPara('pedido'));
 $('#btnVerPedidoTopo').addEventListener('click',()=>irPara('pedido'));
+$('#btnIrGuia').addEventListener('click',()=>{ const b=document.querySelector('.tabbar button[data-view="guia"]'); if(b) b.click(); });
 $('#buscaItem').addEventListener('input',renderCardapio);
 $('#pedTaxa').addEventListener('input',renderPedido);
 $('#btnNovoItem').addEventListener('click',()=>abrirItem(null));

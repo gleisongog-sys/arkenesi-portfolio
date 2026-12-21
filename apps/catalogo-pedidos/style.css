@@ -207,6 +207,10 @@ body.pub .cartbar{bottom:0}
 .sucesso-card .muted{margin-top:8px;line-height:1.55}
 :root[data-tema="escuro"] .sucesso-icone{background:#2f9e4f}
 body.pub #toast{bottom:96px}
+/* --- guia "Comece aqui" --- */
+.passos{margin:0 0 0 20px;display:flex;flex-direction:column;gap:12px;line-height:1.5;font-size:15px}
+.dicas{margin:0 0 0 20px;display:flex;flex-direction:column;gap:10px;line-height:1.5;font-size:15px}
+#view-guia .card p{line-height:1.55}
 /* --- comanda da cozinha: só ela sai no papel --- */
 #comandaPrint{display:none}
 @media print{

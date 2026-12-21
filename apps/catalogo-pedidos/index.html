@@ -72,8 +72,59 @@
     <div id="listaItens" class="lista"></div>
   </section>
 
+  <!-- COMECE AQUI -->
+  <section class="view" id="view-guia">
+    <h2 class="titulo-view">Comece aqui</h2>
+    <div class="card">
+      <p><strong>Este app é o cardápio digital da sua loja, com pedidos de verdade.</strong> Você monta o cardápio uma vez, compartilha o link com os clientes e eles pedem sozinhos, pelo celular. Cada pedido chega aqui no painel da loja, e você imprime a <strong>comanda da cozinha</strong> para preparar e despachar.</p>
+      <p style="margin-top:10px">Nada de anotar pedido em papel ou copiar mensagem: o cliente escolhe, preenche os dados e o pedido aparece organizado para você.</p>
+    </div>
+
+    <h2 class="titulo-view">Primeiros passos</h2>
+    <div class="card">
+      <ol class="passos">
+        <li><strong>Personalize a loja</strong> — na aba Ajustes, coloque o nome da loja, a sua cor e a logomarca do estabelecimento. É essa cara que o cliente vê no cardápio.</li>
+        <li><strong>Cadastre os itens</strong> — na aba Itens, toque em "+ Novo item": nome, categoria, descrição, preço e a foto escolhida da galeria do aparelho.</li>
+        <li><strong>Confira a taxa de entrega e os pagamentos</strong> — nos Ajustes, defina a taxa de entrega padrão. O cliente escolhe como pagar: Pix, cartão ou dinheiro.</li>
+        <li><strong>Compartilhe o link do cardápio público</strong> — é a página que o cliente abre para pedir. Mande no WhatsApp da loja, nas redes sociais e deixe o link sempre à mão.</li>
+        <li><strong>Acompanhe os pedidos</strong> — na aba Pedidos, cada pedido novo aparece com selo. Abra o pedido, imprima a comanda para a cozinha e despache usando o botão de abrir o endereço no Maps.</li>
+      </ol>
+    </div>
+
+    <h2 class="titulo-view">Cada área do app</h2>
+    <div class="card stack">
+      <p><strong>Cardápio</strong> — é assim que o seu cardápio aparece: itens por categoria, com foto e preço. Use a busca no topo para achar um item rápido.</p>
+      <p><strong>Pedido</strong> — monte um pedido na hora, para o cliente do balcão ou do telefone: escolha os itens, preencha nome e endereço e envie pelo WhatsApp da loja.</p>
+      <p><strong>Pedidos</strong> — todos os pedidos que chegam pelo cardápio público, com os dados do cliente (nome, endereço e WhatsApp), os itens e o total. Aqui você muda o andamento do pedido, imprime a comanda e abre o endereço no Maps para a entrega.</p>
+      <p><strong>Itens</strong> — o cadastro do cardápio: criar, editar, trocar a foto, mudar o preço e marcar o item como indisponível quando acabar.</p>
+      <p><strong>Ajustes</strong> — nome, WhatsApp e logomarca da loja, cor do app, taxa de entrega, modo claro/escuro, o atalho do cardápio público e o backup dos dados.</p>
+    </div>
+
+    <h2 class="titulo-view">Como o cliente pede sozinho</h2>
+    <div class="card stack">
+      <p>O cliente abre o link do <strong>cardápio público</strong> no celular dele — não precisa instalar nada nem criar conta. Ele escolhe os itens, monta o pedido e faz um <strong>cadastro simples</strong>: nome, endereço e WhatsApp. Esses dados ficam lembrados no aparelho dele para o próximo pedido.</p>
+      <p>Ao confirmar, o pedido chega aqui na hora, na aba <strong>Pedidos</strong>, com selo de novo. É só preparar, imprimir a comanda e despachar.</p>
+      <a class="btn bloco ghost" href="cardapio-publico.html" target="_blank" rel="noopener">Abrir meu cardápio público</a>
+    </div>
+
+    <h2 class="titulo-view">Dicas práticas</h2>
+    <div class="card">
+      <ul class="dicas">
+        <li>Foto boa vende mais: tire a foto do prato ou do produto com o próprio celular, com boa luz, e escolha da galeria no cadastro do item.</li>
+        <li>Mantenha o cardápio atualizado: acabou um item, marque como indisponível na hora — o cliente não pede o que não tem.</li>
+        <li>Pedido novo pede resposta rápida: fique de olho no selo da aba Pedidos e já mande a comanda para a cozinha.</li>
+        <li>Espalhe o link do cardápio público: na bio das redes sociais, no status do WhatsApp e num cartaz com o link no balcão.</li>
+        <li>De tempos em tempos, baixe o backup em Ajustes → Dados e guarde o arquivo. Ele traz de volta itens, fotos, pedidos e a logomarca.</li>
+      </ul>
+    </div>
+  </section>
+
   <!-- AJUSTES -->
   <section class="view" id="view-ajustes">
+    <div class="card stack" style="margin-bottom:14px">
+      <p class="muted">Novo por aqui? A aba <strong>Comece aqui</strong> explica o app inteiro em poucos minutos.</p>
+      <button class="btn bloco ghost" type="button" id="btnIrGuia">Abrir o guia "Comece aqui"</button>
+    </div>
     <h2 class="titulo-view">Personalizar o app</h2>
     <form id="formBiz" class="card form">
       <label>Nome da loja <input id="bizNomeInput" required></label>
@@ -129,6 +180,7 @@
   <button data-view="pedidos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4.5" width="13" height="16.5" rx="2"/><rect x="9" y="2.6" width="6" height="3.6" rx="1.2"/><path d="M9 11h6M9 14.5h6"/></svg><span>Pedidos</span><span class="badge-tab" id="badgePedidos" hidden>0</span></button>
   <button data-view="itens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.8v6.2M4.8 2.8v3.4a2.2 2.2 0 0 0 4.4 0V2.8M7 9v12.2"/><path d="M17.5 2.8c-1.3 2-2 4.3-2 6.7 0 1.8.7 2.7 2 2.7v9"/></svg><span>Itens</span></button>
   <button data-view="ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v6.7M7 15.3V20M12 4v2.7M12 11.3V20M17 4v9.7M17 18.3V20"/><circle cx="7" cy="13" r="2.3"/><circle cx="12" cy="9" r="2.3"/><circle cx="17" cy="16" r="2.3"/></svg><span>Ajustes</span></button>
+  <button data-view="guia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 18V5.5"/><path d="M8.5 7.5h7M8.5 11h5"/></svg><span>Comece aqui</span></button>
 </nav>
 
 <!-- MODAL ITEM -->
