@@ -30,7 +30,7 @@ var LojaDB = (function () {
   /* ---------- catálogo/negócio do painel (mesma chave do admin) ---------- */
   function seedAdminDb() {
     var db = {
-      biz: { nome: 'Forno & Lenha', logo: 'FL', cor: '#b45309', whatsapp: '5588999991000', taxa: 5, tema: 'auto' },
+      biz: { nome: 'Forno & Lenha', logo: 'FL', logoImg: '', cor: '#b45309', whatsapp: '5588999991000', taxa: 5, tema: 'auto' },
       items: [
         { id: uid(), nome: 'Pizza Margherita', categoria: 'Pizzas', desc: 'Molho de tomate, mussarela, manjericão fresco e azeite.', preco: 38, disponivel: true },
         { id: uid(), nome: 'Pizza Calabresa', categoria: 'Pizzas', desc: 'Calabresa fatiada, cebola roxa, mussarela e orégano.', preco: 42, disponivel: true },

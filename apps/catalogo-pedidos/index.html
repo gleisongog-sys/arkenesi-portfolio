@@ -68,8 +68,8 @@
   <!-- ITENS (GESTÃO) -->
   <section class="view" id="view-itens">
     <h2 class="titulo-view">Itens do catálogo</h2>
+    <button class="btn btn-topo" id="btnNovoItem">+ Novo item</button>
     <div id="listaItens" class="lista"></div>
-    <button class="btn bloco" id="btnNovoItem">+ Novo item</button>
   </section>
 
   <!-- AJUSTES -->
@@ -79,7 +79,17 @@
       <label>Nome da loja <input id="bizNomeInput" required></label>
       <label>WhatsApp da loja (com DDI+DDD) <input id="bizWhatsInput" inputmode="tel" placeholder="5588999999999"></label>
       <label>Taxa de entrega padrão (R$) <input type="number" id="bizTaxaInput" min="0" step="0.5"></label>
-      <label>Iniciais da logo (1-2 letras) <input id="bizLogoInput" maxlength="2"></label>
+      <div class="campo-foto">
+        <span class="rotulo-foto">Logomarca do estabelecimento (opcional)</span>
+        <div class="foto-linha">
+          <img id="bizLogoPreview" class="logo-preview" alt="Logomarca do estabelecimento" hidden>
+          <label class="btn ghost filelabel" for="bizLogoArquivo">🏷️ Escolher logomarca do aparelho</label>
+          <input type="file" id="bizLogoArquivo" accept="image/*" hidden>
+          <button type="button" class="btn ghost perigo-txt" id="btnRemoverLogo" hidden>Remover logomarca</button>
+        </div>
+        <p class="muted foto-ajuda">A logomarca sai da galeria do aparelho, é reduzida automaticamente e aparece no topo do app, no cardápio público e na comanda impressa. Sem logomarca, aparecem as iniciais abaixo.</p>
+      </div>
+      <label>Iniciais (usadas quando não há logomarca) <input id="bizLogoInput" maxlength="2"></label>
       <label>Cor principal <input type="color" id="bizCorInput"></label>
       <div class="swatches" id="swatches"></div>
       <button class="btn bloco" type="submit">Salvar personalização</button>
@@ -130,7 +140,16 @@
     <label>Categoria <input id="itCategoria" required placeholder="Ex.: Pizzas" list="listaCategorias"></label>
     <datalist id="listaCategorias"></datalist>
     <label>Descrição <textarea id="itDesc" rows="2"></textarea></label>
-    <label>Foto (URL, opcional) <input id="itFoto" type="url" placeholder="https://..."></label>
+    <div class="campo-foto">
+      <span class="rotulo-foto">Foto do item (opcional)</span>
+      <div class="foto-linha">
+        <img id="itFotoPreview" class="item-foto" alt="Foto do item" hidden>
+        <label class="btn ghost filelabel" for="itFotoArquivo">📷 Escolher foto do aparelho</label>
+        <input type="file" id="itFotoArquivo" accept="image/*" hidden>
+        <button type="button" class="btn ghost perigo-txt" id="btnRemoverFoto" hidden>Remover foto</button>
+      </div>
+      <p class="muted foto-ajuda">A foto sai da galeria do aparelho, é reduzida automaticamente e fica salva junto do item — e aparece no cardápio público.</p>
+    </div>
     <label>Preço (R$) <input type="number" id="itPreco" min="0" step="0.5" value="0" required></label>
     <label class="check"><input type="checkbox" id="itDisp" checked> Disponível no cardápio</label>
     <div class="acoes">

@@ -8,7 +8,7 @@ const STATUS=['novo','preparando','saiu','entregue'];
 
 function seed(){
   return {
-    biz:{nome:'Forno & Lenha',logo:'FL',cor:'#b45309',whatsapp:'5588999991000',taxa:5,tema:'auto'},
+    biz:{nome:'Forno & Lenha',logo:'FL',logoImg:'',cor:'#b45309',whatsapp:'5588999991000',taxa:5,tema:'auto'},
     items:[
       {id:uid(),nome:'Pizza Margherita',categoria:'Pizzas',desc:'Molho de tomate, mussarela, manjericão fresco e azeite.',preco:38,disponivel:true},
       {id:uid(),nome:'Pizza Calabresa',categoria:'Pizzas',desc:'Calabresa fatiada, cebola roxa, mussarela e orégano.',preco:42,disponivel:true},
@@ -192,6 +192,7 @@ function imprimirComanda(p){
   const d=new Date(p.data);
   const itens=p.itens.map(i=>`<div class="cmd-item"><span class="cmd-qtd">${i.qtd}x</span><span class="cmd-nome">${esc(i.nome)}</span></div>${i.obs?`<div class="cmd-obs">↳ ${esc(i.obs)}</div>`:''}`).join('');
   box.innerHTML=`<div class="comanda">
+    ${db.biz.logoImg?`<img class="cmd-logo" src="${esc(db.biz.logoImg)}" alt="">`:''}
     <div class="cmd-loja">${esc(db.biz.nome)}</div>
     <div class="cmd-num">PEDIDO #${p.numero}</div>
     <div class="cmd-meta">${d.toLocaleDateString('pt-BR')} · ${d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</div>
@@ -225,10 +226,102 @@ function renderPedidos(){
   }));
 }
 
+/* ------- Foto do item: arquivo do aparelho, reduzido e salvo com o item ------- */
+let fotoItemAtual='';
+function atualizarPreviewFoto(){
+  const img=$('#itFotoPreview'), rem=$('#btnRemoverFoto');
+  if(!img||!rem) return;
+  if(fotoItemAtual){ img.src=fotoItemAtual; img.hidden=false; rem.hidden=false; }
+  else { img.removeAttribute('src'); img.hidden=true; rem.hidden=true; }
+}
+function reduzirFotoItem(arquivo){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(arquivo);
+    const img=new Image();
+    img.onload=()=>{
+      try{
+        const MAX=800;
+        const nw=img.naturalWidth||img.width, nh=img.naturalHeight||img.height;
+        const escala=Math.min(1,MAX/Math.max(nw,nh));
+        const cv=document.createElement('canvas');
+        cv.width=Math.max(1,Math.round(nw*escala)); cv.height=Math.max(1,Math.round(nh*escala));
+        cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+        URL.revokeObjectURL(url);
+        resolve(cv.toDataURL('image/jpeg',0.8));
+      }catch(err){ URL.revokeObjectURL(url); reject(err); }
+    };
+    img.onerror=()=>{ URL.revokeObjectURL(url); reject(new Error('imagem inválida')); };
+    img.src=url;
+  });
+}
+$('#itFotoArquivo').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0]; e.target.value='';
+  if(!f) return;
+  try{ fotoItemAtual=await reduzirFotoItem(f); atualizarPreviewFoto(); toast('Foto aplicada ao item.'); }
+  catch(_){ toast('Não consegui ler essa imagem. Tente outra foto.'); }
+});
+$('#btnRemoverFoto').addEventListener('click',()=>{ fotoItemAtual=''; atualizarPreviewFoto(); });
+
+/* ------- Logomarca do estabelecimento: arquivo do aparelho, reduzida e salva com a loja ------- */
+let logoLojaAtual='';
+function atualizarPreviewLogo(){
+  const img=$('#bizLogoPreview'), rem=$('#btnRemoverLogo');
+  if(!img||!rem) return;
+  if(logoLojaAtual){ img.src=logoLojaAtual; img.hidden=false; rem.hidden=false; }
+  else { img.removeAttribute('src'); img.hidden=true; rem.hidden=true; }
+}
+function reduzirLogoLoja(arquivo){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(arquivo);
+    const img=new Image();
+    img.onload=()=>{
+      try{
+        const MAX=800;
+        const nw=img.naturalWidth||img.width, nh=img.naturalHeight||img.height;
+        const escala=Math.min(1,MAX/Math.max(nw,nh));
+        const cv=document.createElement('canvas');
+        cv.width=Math.max(1,Math.round(nw*escala)); cv.height=Math.max(1,Math.round(nh*escala));
+        const ctx=cv.getContext('2d');
+        ctx.drawImage(img,0,0,cv.width,cv.height);
+        /* Logomarca com transparência precisa sair em PNG; sem alfa, JPEG basta. */
+        let temAlfa=/png|webp|gif|svg/.test(String(arquivo.type||''));
+        try{
+          const px=ctx.getImageData(0,0,cv.width,cv.height).data;
+          temAlfa=false;
+          for(let i=3;i<px.length;i+=4){ if(px[i]<255){ temAlfa=true; break; } }
+        }catch(_){ /* sem leitura de pixels: vale o tipo do arquivo */ }
+        URL.revokeObjectURL(url);
+        resolve(temAlfa?cv.toDataURL('image/png'):cv.toDataURL('image/jpeg',0.85));
+      }catch(err){ URL.revokeObjectURL(url); reject(err); }
+    };
+    img.onerror=()=>{ URL.revokeObjectURL(url); reject(new Error('imagem inválida')); };
+    img.src=url;
+  });
+}
+$('#bizLogoArquivo').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0]; e.target.value='';
+  if(!f) return;
+  try{ logoLojaAtual=await reduzirLogoLoja(f); atualizarPreviewLogo(); toast('Logomarca aplicada. Salve a personalização para valer.'); }
+  catch(_){ toast('Não consegui ler essa imagem. Tente outra logomarca.'); }
+});
+$('#btnRemoverLogo').addEventListener('click',()=>{ logoLojaAtual=''; atualizarPreviewLogo(); });
+function pintarLogoCabecalho(){
+  const box=$('#logoBox'); if(!box) return;
+  if(db.biz.logoImg){
+    box.classList.add('com-logo'); box.textContent='';
+    const im=document.createElement('img');
+    im.className='logo-img'; im.alt='Logomarca de '+db.biz.nome; im.src=db.biz.logoImg;
+    box.appendChild(im);
+  } else {
+    box.classList.remove('com-logo');
+    box.textContent=db.biz.logo||db.biz.nome.slice(0,2).toUpperCase();
+  }
+}
+
 /* ------- Gestão de itens ------- */
 function renderItens(){
   const box=$('#listaItens');
-  box.innerHTML= db.items.length? db.items.map(i=>`<div class="card gestao-card" data-it="${i.id}"><div class="linha-flex"><span class="nome">${esc(i.nome)}</span><span class="preco">${fmtBRL(i.preco)}</span></div><div class="sub">${esc(i.categoria)}${i.desc?' · '+esc(i.desc):''}</div><span class="badge ${i.disponivel?'b-on':'b-off'}">${i.disponivel?'disponível':'indisponível'}</span></div>`).join('') : `<div class="card vazio">Nenhum item cadastrado.</div>`;
+  box.innerHTML= db.items.length? db.items.map(i=>`<div class="card gestao-card" data-it="${i.id}">${i.foto?`<img class="item-foto" src="${esc(i.foto)}" alt="" loading="lazy" onerror="this.remove()">`:''}<div class="gestao-info"><div class="linha-flex"><span class="nome">${esc(i.nome)}</span><span class="preco">${fmtBRL(i.preco)}</span></div><div class="sub">${esc(i.categoria)}${i.desc?' · '+esc(i.desc):''}</div><span class="badge ${i.disponivel?'b-on':'b-off'}">${i.disponivel?'disponível':'indisponível'}</span></div></div>`).join('') : `<div class="card vazio">Nenhum item cadastrado.</div>`;
   box.querySelectorAll('[data-it]').forEach(el=>el.addEventListener('click',()=>abrirItem(el.dataset.it)));
   $('#listaCategorias').innerHTML=categorias().map(c=>`<option value="${esc(c)}">`).join('');
 }
@@ -236,7 +329,7 @@ function abrirItem(id){
   const i=item(id);
   $('#dlgItemTitulo').textContent=i?'Editar item':'Novo item';
   $('#itId').value=i?i.id:''; $('#itNome').value=i?i.nome:''; $('#itCategoria').value=i?i.categoria:'';
-  $('#itDesc').value=i?(i.desc||''):''; $('#itFoto').value=i?(i.foto||''):''; $('#itPreco').value=i?i.preco:0; $('#itDisp').checked=i?!!i.disponivel:true;
+  $('#itDesc').value=i?(i.desc||''):''; fotoItemAtual=i?(i.foto||''):''; atualizarPreviewFoto(); $('#itPreco').value=i?i.preco:0; $('#itDisp').checked=i?!!i.disponivel:true;
   $('#btnExcluirItem').hidden=!i;
   $('#dlgItem').showModal();
 }
@@ -246,7 +339,8 @@ function aplicarBiz(){
   document.documentElement.style.setProperty('--cor',db.biz.cor);
   aplicarTema();
   document.querySelector('meta[name=theme-color]').setAttribute('content',db.biz.cor);
-  $('#bizName').textContent=db.biz.nome; $('#logoBox').textContent=db.biz.logo||db.biz.nome.slice(0,2).toUpperCase();
+  $('#bizName').textContent=db.biz.nome; pintarLogoCabecalho();
+  logoLojaAtual=db.biz.logoImg||''; atualizarPreviewLogo();
   $('#bizNomeInput').value=db.biz.nome; $('#bizWhatsInput').value=db.biz.whatsapp||''; $('#bizTaxaInput').value=db.biz.taxa??0;
   $('#bizLogoInput').value=db.biz.logo||''; $('#bizCorInput').value=db.biz.cor;
   document.title=db.biz.nome+' — Catálogo & Pedidos';
@@ -272,7 +366,7 @@ $('#formPedido').addEventListener('submit',e=>{ e.preventDefault(); enviarPedido
 $('#formItem').addEventListener('submit',e=>{
   e.preventDefault();
   const id=$('#itId').value;
-  const dados={nome:$('#itNome').value.trim(),categoria:$('#itCategoria').value.trim()||'Outros',desc:$('#itDesc').value.trim(),foto:$('#itFoto').value.trim(),preco:Number($('#itPreco').value)||0,disponivel:$('#itDisp').checked};
+  const dados={nome:$('#itNome').value.trim(),categoria:$('#itCategoria').value.trim()||'Outros',desc:$('#itDesc').value.trim(),foto:fotoItemAtual,preco:Number($('#itPreco').value)||0,disponivel:$('#itDisp').checked};
   if(!dados.nome){ toast('Informe o nome do item.'); return; }
   if(id) Object.assign(item(id),dados); else db.items.push({id:uid(),...dados});
   save(); $('#dlgItem').close(); renderCardapio(); renderItens(); toast('Item salvo.');
@@ -293,6 +387,7 @@ $('#formBiz').addEventListener('submit',e=>{
   db.biz.whatsapp=$('#bizWhatsInput').value.replace(/\D/g,'');
   db.biz.taxa=Number($('#bizTaxaInput').value)||0;
   db.biz.logo=($('#bizLogoInput').value.trim()||db.biz.nome.slice(0,2)).toUpperCase();
+  db.biz.logoImg=logoLojaAtual;
   db.biz.cor=$('#bizCorInput').value;
   save(); aplicarBiz(); $('#pedTaxa').value=db.biz.taxa; renderPedido(); toast('Personalização salva.');
 });

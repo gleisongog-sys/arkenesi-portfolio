@@ -35,7 +35,16 @@ function aplicarBiz() {
   document.documentElement.setAttribute('data-tema', t);
   document.querySelector('meta[name=theme-color]').setAttribute('content', adm.biz.cor);
   $('#bizName').textContent = adm.biz.nome;
-  $('#logoBox').textContent = adm.biz.logo || adm.biz.nome.slice(0, 2).toUpperCase();
+  const box = $('#logoBox');
+  if (adm.biz.logoImg) {
+    box.classList.add('com-logo'); box.textContent = '';
+    const im = document.createElement('img');
+    im.className = 'logo-img'; im.alt = 'Logomarca de ' + adm.biz.nome; im.src = adm.biz.logoImg;
+    box.appendChild(im);
+  } else {
+    box.classList.remove('com-logo');
+    box.textContent = adm.biz.logo || adm.biz.nome.slice(0, 2).toUpperCase();
+  }
   document.title = 'Cardápio — ' + adm.biz.nome;
 }
 
