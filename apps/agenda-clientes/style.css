@@ -392,3 +392,11 @@ input,select,textarea{padding-top:12px;padding-bottom:12px}
 .cliente-card .nome{flex:1 1 auto}
 .cliente-card .linha-flex{gap:18px}
 .retorno .item{gap:18px}
+
+/* Caixa do texto esticada até o fim do espaço útil (21/12/2026):
+   o fade só aparece quando o texto alcança o elemento da direita. */
+#listaServicos .linha-flex>div:first-child{flex:1 1 auto;min-width:0}
+.pedido-card .quem{flex:1 1 auto;min-width:0}
+#listaCaixa .lanc>div:first-child{flex:1 1 auto;min-width:0}
+.retorno .item>span:first-child{flex:1 1 auto;min-width:0}
+.cx-formas .linha>span:first-child{flex:1 1 auto;min-width:0}
