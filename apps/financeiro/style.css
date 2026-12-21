@@ -244,3 +244,58 @@ input[type="date"]{padding-right:18px}
 .card+.card{margin-top:12px}
 .lista>.card+.card,.stack>.card+.card{margin-top:0}
 .card+.lista,.lista+.card{margin-top:12px}
+
+/* ============================================================
+   REFINO VISUAL — 21/12/2026 (ordem do Capitao, print do
+   Cardapio): escala mais leve e elegante em toda a linha.
+   1) BARRA SUPERIOR: ordem [☰] [logo] [titulo flexivel] [acao].
+      O ☰ mora a ESQUERDA, combinando com a gaveta que surge da
+      esquerda. O titulo NUNCA invade os botoes: bloco flexivel
+      com min-width:0, nome e subtitulo em UMA linha com o fade
+      padrao da casa; a acao e nowrap/flex:none, tipografia menor.
+   2) ESCALA REFINADA (regua unica no PADROES.md): titulos -2px
+      e um degrau a menos no peso (800->700, 700->600); cabecalho
+      mais baixo; logo menor; botoes, selos e icones contidos;
+      sombras e raios mais sutis. Alvos de toque de acao
+      principal seguem >= 44px — o refino e VISUAL (tipografia,
+      padding otico, sombra), nao da area de toque.
+   ============================================================ */
+:root{--raio:16px;--raio-sm:12px;
+  --sombra:0 1px 2px rgba(23,16,48,.04),0 8px 20px -14px rgba(23,16,48,.16);
+  --sombra-btn:0 6px 14px -8px color-mix(in srgb,var(--cor) 70%,transparent)}
+:root[data-tema="escuro"]{--sombra:0 1px 2px rgba(0,0,0,.4),0 10px 22px -14px rgba(0,0,0,.5)}
+/* --- Barra superior: ordem, respiro e titulo protegido --- */
+.topo{justify-content:flex-start;padding:10px 16px;gap:10px;box-shadow:0 8px 20px -12px color-mix(in srgb,var(--cor) 75%,transparent)}
+.marca{flex:1 1 auto;min-width:0;gap:10px}
+.marca-txt{flex:1;min-width:0}
+.logo{width:38px;height:38px;border-radius:11px;font-size:15px;font-weight:700;box-shadow:inset 0 0 0 1px rgba(255,255,255,.32),0 4px 10px -6px rgba(0,0,0,.3)}
+.topo h1{font-size:17px;font-weight:700;letter-spacing:-.1px;text-overflow:clip;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent 98%);mask-image:linear-gradient(to right,#000 82%,transparent 98%)}
+.topo p{font-size:10px;font-weight:600;letter-spacing:1.2px;white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent 98%);mask-image:linear-gradient(to right,#000 82%,transparent 98%)}
+.topo .btn{flex:none;white-space:nowrap;font-size:14px;font-weight:600;padding:9px 13px;min-height:44px;border-radius:11px}
+.btn-menu{width:44px;height:44px;min-width:44px;border-radius:11px;border-width:1px;background:rgba(255,255,255,.12);font-size:18px}
+/* --- Tipografia e componentes na escala refinada --- */
+.titulo-view{font-size:14px;font-weight:700}
+.btn{font-size:15px;padding:12px 15px}
+.badge{font-size:10.5px;font-weight:600;padding:2px 8px}
+.card{padding:12px 13px}
+#view-ajustes .card{padding:14px}
+dialog{border-radius:20px;padding:18px;box-shadow:0 20px 48px -18px rgba(0,0,0,.4)}
+dialog h3{font-size:16px;font-weight:700}
+input,select,textarea{padding-top:12px;padding-bottom:12px}
+.tabbar{box-shadow:0 -6px 18px -14px rgba(0,0,0,.22)}
+.tabbar button{min-height:56px}
+.tabbar button svg{width:22px;height:22px}
+.tabbar button.ativa span{font-weight:700}
+.tabbar button.ativa::before{width:24px;height:3px}
+.badge-tab{min-width:17px;height:17px;line-height:17px;font-size:10.5px}
+.swatches button{width:30px;height:30px}
+.menu-item{font-size:15px;font-weight:600;min-height:48px;padding:12px}
+.gaveta{box-shadow:18px 0 38px -20px rgba(0,0,0,.4)}
+.gaveta-cab strong{font-size:16px;font-weight:700}
+/* --- Financeiro: numeros de destaque e navegacao de mes --- */
+.saldo-valor{font-size:28px;font-weight:700}
+.valor-pos,.valor-neg{font-size:17px;font-weight:700}
+.lanc-valor{font-weight:700}
+.mes-nav strong{font-size:16px}
+.mes-btn{font-size:20px;padding:8px 14px}
+.logo-preview{width:56px;height:56px;font-size:19px;font-weight:700}
