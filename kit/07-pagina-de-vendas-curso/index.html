@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<!-- KIT ARKENESI — Template "Página de Vendas de Curso Online". Procure por EDITE AQUI neste arquivo para achar todos os pontos de personalização. Passo a passo completo no GUIA-DO-COMPRADOR.html. -->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- EDITE AQUI: nome do seu curso no título da aba do navegador -->
+<title>Método Vendas Diárias — Venda todos os dias pelo WhatsApp</title>
+<meta name="description" content="Curso online: o passo a passo pra transformar seu WhatsApp numa rotina de vendas diárias, mesmo começando do zero. Garantia de 7 dias.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0c14;--panel:#121627;--panel2:#171c33;--ink:#f2f0e6;--mut:#a7adc2;--gold:#e3b959;--gold2:#f3d27a;--line:#232842;--green:#22c55e}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;font-size:15.5px;line-height:1.55;overflow-x:clip}
+h1,h2{font-family:'Archivo',sans-serif;font-weight:900;line-height:1.1}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+section{padding:52px 0;overflow-x:clip}
+.kicker{color:var(--gold);text-transform:uppercase;letter-spacing:.24em;font-size:11.5px;font-weight:800;text-align:center}
+.kicker::after{content:"";display:block;width:54px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:10px auto 0}
+h2.title{font-size:27px;text-align:center;margin:14px 0 8px;text-transform:uppercase}
+.sub{color:var(--mut);text-align:center;max-width:560px;margin:0 auto 32px}
+@keyframes shine{from{left:-80%}to{left:130%}}
+@keyframes glowpulse{0%,100%{opacity:.5}50%{opacity:.95}}
+@keyframes risein{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-in{animation:risein .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-in.d1{animation-delay:.12s}.hero-in.d2{animation-delay:.26s}.hero-in.d3{animation-delay:.4s}
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bgfx::before,.bgfx::after{content:"";position:absolute;border-radius:50%;filter:blur(80px)}
+.bgfx::before{width:360px;height:360px;background:rgba(227,185,89,.12);top:-110px;right:-90px;animation:glowpulse 7s ease-in-out infinite}
+.bgfx::after{width:320px;height:320px;background:rgba(227,185,89,.07);bottom:-130px;left:-90px;animation:glowpulse 8s ease-in-out infinite reverse}
+.sl{transform:translateX(-70px);opacity:0}
+.sr{transform:translateX(70px);opacity:0}
+.sl,.sr{transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .8s ease}
+.sl.in,.sr.in{transform:translateX(0);opacity:1}
+.topbar{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(10,12,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-family:'Archivo',sans-serif;font-weight:900;font-size:18px;color:var(--ink);text-decoration:none;text-transform:uppercase}
+.logo b{color:var(--gold)}
+.btn{position:relative;overflow:hidden;display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1d1503;font-weight:800;padding:15px 30px;border-radius:12px;text-decoration:none;font-size:16px;box-shadow:0 12px 30px rgba(227,185,89,.30);border:none;cursor:pointer}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
+.btn.mini{padding:8px 15px;font-size:13px}
+.btn.green{background:linear-gradient(135deg,#4ade80,var(--green));color:#06280f;box-shadow:0 12px 30px rgba(34,197,94,.28)}
+/* ---------- hero com imagem integrada ---------- */
+.hero{position:relative;padding:0;text-align:left;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,12,20,.96) 0%,rgba(10,12,20,.88) 44%,rgba(10,12,20,.38) 74%,rgba(10,12,20,.12) 100%),linear-gradient(to top,var(--bg) 0%,transparent 24%)}
+.hero .wrap{position:relative;padding-top:130px;padding-bottom:56px}
+.pill{display:inline-block;background:rgba(227,185,89,.14);border:1px solid rgba(227,185,89,.55);color:var(--gold2);font-weight:800;font-size:12.5px;padding:6px 14px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+.hero h1{font-size:clamp(30px,6.6vw,48px);max-width:620px;margin-top:16px;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:#cfd4e4;max-width:480px;margin:15px 0 25px;font-size:16.5px}
+.cta-row{text-align:center}
+.cta-note{color:var(--mut);font-size:13px;margin-top:10px;text-align:center}
+.grid{display:grid;gap:14px}
+@media(min-width:760px){.grid.g2{grid-template-columns:repeat(2,1fr)}.grid.g3{grid-template-columns:repeat(3,1fr)}}
+.dor{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:21px}
+.dor h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:17px;margin-bottom:6px}
+.dor p{color:var(--mut);font-size:14px}
+.mod{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:21px}
+.mod .num{font-family:'Archivo',sans-serif;font-weight:900;font-size:13px;color:var(--gold);letter-spacing:.1em}
+.mod h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:17.5px;margin:5px 0 6px}
+.mod p{color:var(--mut);font-size:14px}
+.mod ul{list-style:none;margin-top:10px;display:grid;gap:6px}
+.mod li{color:var(--mut);font-size:13.5px;padding-left:19px;position:relative}
+.mod li::before{content:"▸";position:absolute;left:0;color:var(--gold);font-weight:800}
+.bonus{background:var(--panel2);border:1.5px dashed rgba(227,185,89,.55);border-radius:16px;padding:21px}
+.bonus h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:17px;margin-bottom:6px}
+.bonus p{color:var(--mut);font-size:14px}
+.bonus .val{margin-top:9px;font-weight:800;color:var(--gold2);font-size:14px}
+.mentor{display:grid;gap:26px;align-items:center}
+@media(min-width:820px){.mentor{grid-template-columns:300px 1fr}}
+.mentor img{width:100%;height:340px;object-fit:cover;object-position:center 20%;border-radius:18px;border:1px solid var(--line);display:block}
+.mentor p{color:var(--mut);margin-bottom:12px}
+.mentor p b{color:var(--ink)}
+.depo{display:grid;gap:22px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}
+@media(min-width:820px){.depo{grid-template-columns:280px 1fr}}
+.depo img{width:100%;height:230px;object-fit:cover;border-radius:14px;display:block}
+.depo .stars{color:var(--gold);letter-spacing:.3em;font-size:15px}
+.depo p{font-size:17.5px;line-height:1.5;margin:10px 0}
+.depo span{color:var(--mut);font-size:13.5px;font-weight:700}
+.oferta{max-width:620px;margin:0 auto;background:linear-gradient(170deg,var(--panel2),var(--panel));border:1.5px solid rgba(227,185,89,.6);border-radius:22px;padding:32px 28px;text-align:center;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.oferta .de{color:var(--mut);font-size:15px}
+.oferta .de s{color:#e0655f}
+.oferta .por{font-family:'Archivo',sans-serif;font-weight:900;font-size:46px;color:var(--gold2);margin:4px 0}
+.oferta .parc{color:var(--mut);font-size:14.5px;margin-bottom:20px}
+.oferta ul{list-style:none;text-align:left;max-width:400px;margin:0 auto 22px;display:grid;gap:8px}
+.oferta li{color:var(--ink);font-size:14.5px;padding-left:24px;position:relative}
+.oferta li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.garantia{max-width:620px;margin:22px auto 0;display:flex;gap:18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.garantia .selo7{flex:0 0 auto;width:74px;height:74px;border-radius:50%;border:2px dashed var(--gold);display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Archivo',sans-serif;font-weight:900;font-size:13px;color:var(--gold2);line-height:1.2}
+.garantia p{color:var(--mut);font-size:14.5px}
+.garantia p b{color:var(--ink)}
+.faq{max-width:680px;margin:0 auto;display:grid;gap:10px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 18px}
+summary{cursor:pointer;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{color:var(--mut);margin-top:8px;font-size:14.5px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:34px 20px 40px}
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  section{padding:40px 0}
+  .hero .wrap{padding-top:104px;padding-bottom:44px}
+  .hero-veil{background:linear-gradient(90deg,rgba(10,12,20,.97) 0%,rgba(10,12,20,.92) 58%,rgba(10,12,20,.5) 100%),linear-gradient(to top,var(--bg) 0%,transparent 20%)}
+  .hero h1{font-size:29px}
+  .hero p{font-size:15.5px}
+  h2.title{font-size:22px}
+  .cta-row .btn{display:block;max-width:360px;margin:0 auto}
+  .sl{transform:translateX(-34px)}
+  .sr{transform:translateX(34px)}
+  .oferta .por{font-size:38px}
+  .garantia{flex-direction:column;text-align:center}
+}
+/* feedback de toque: profundidade (inspirado no ArcDex) */
+.btn{transition:box-shadow .1s ease,filter .1s ease}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset -5px -5px 7px -5px rgba(60,40,0,.4);transition:box-shadow .1s ease;pointer-events:none}
+.btn:active{filter:brightness(.97)}
+.btn:active::before{box-shadow:inset 5px 5px 7px -5px rgba(60,40,0,.4)}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+
+<header class="topbar">
+  <div class="wrap">
+    <!-- EDITE AQUI: nome do seu curso (cabeçalho da página) -->
+    <a class="logo" href="#">Método <b>Vendas Diárias</b></a>
+    <a class="btn mini" href="#oferta">Quero entrar</a>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="hero-bg" src="img/curso-hero.jpg" alt="Empreendedor comemorando uma venda pelo celular">
+  <div class="hero-veil"></div>
+  <div class="wrap">
+    <span class="pill hero-in">Curso online · acesso imediato</span>
+    <!-- EDITE AQUI: a promessa principal do seu curso (frase de impacto e texto de apoio) -->
+    <h1 class="hero-in d1">Venda <em>todos os dias</em> pelo WhatsApp — sem anúncio e sem audiência</h1>
+    <p class="hero-in d2">Um método direto, feito pra quem vende produto ou serviço e depende de indicação: rotina de conversa, abordagem e follow-up que transformam o WhatsApp que você já tem numa agenda de vendas.</p>
+    <div class="cta-row hero-in d3"><a class="btn" href="#oferta">Quero vender todos os dias</a></div>
+    <p class="cta-note hero-in d3">Pagamento único · Acesso pra sempre · Garantia de 7 dias</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">O problema</p>
+    <h2 class="title">Reconhece alguma dessas cenas?</h2>
+    <p class="sub">Se sim, o problema não é o seu produto. É a falta de uma rotina de venda.</p>
+    <!-- EDITE AQUI: as dores do seu público (os problemas que o curso resolve) -->
+    <div class="grid g3">
+      <div class="dor"><h3>Semana boa, semana morta</h3><p>Você vende quando aparece alguém — e passa o resto do mês esperando a próxima indicação cair do céu.</p></div>
+      <div class="dor"><h3>Conversa que morre no "vou pensar"</h3><p>O cliente chama, você responde, ele some. Sem follow-up estruturado, 8 em cada 10 conversas terminam aí.</p></div>
+      <div class="dor"><h3>Vergonha de oferecer</h3><p>Postar todo dia e abordar cliente parece chato — então você não faz, e quem faz (do jeito errado) fica com a venda.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#0d1020">
+  <div class="wrap">
+    <p class="kicker">O conteúdo</p>
+    <h2 class="title">O que você vai aprender</h2>
+    <p class="sub">6 módulos, 34 aulas curtas, direto ao ponto: assistir hoje e aplicar hoje.</p>
+    <!-- EDITE AQUI: os módulos do seu curso e o que cada um ensina -->
+    <div class="grid g2">
+      <div class="mod"><span class="num">MÓDULO 1</span><h3>A base: seu WhatsApp de vendas</h3><p>Foto, recado, catálogo e etiquetas organizados pra vender — não pra acumular conversa.</p><ul><li>Perfil comercial que passa confiança</li><li>Catálogo completo em 1 hora</li><li>Etiquetas que viram funil</li></ul></div>
+      <div class="mod"><span class="num">MÓDULO 2</span><h3>Conversa que abre porta</h3><p>As primeiras mensagens: como iniciar sem parecer vendedor chato e sem travar no "oi, tudo bem?".</p><ul><li>Roteiros de abordagem prontos</li><li>Perguntas que revelam a necessidade</li><li>O erro nº 1 de quem vende por chat</li></ul></div>
+      <div class="mod"><span class="num">MÓDULO 3</span><h3>Apresentação e preço sem medo</h3><p>Como apresentar valor antes do preço — e o que fazer quando o cliente diz "tá caro".</p><ul><li>A ordem certa: problema, solução, preço</li><li>Respostas pras 6 objeções mais comuns</li><li>Âncoras e comparações honestas</li></ul></div>
+      <div class="mod"><span class="num">MÓDULO 4</span><h3>Follow-up: onde a venda mora</h3><p>A sequência de retomadas que recupera quem sumiu — sem ser insistente e sem dar desconto à toa.</p><ul><li>Sequência de 5 retomadas (copiar e adaptar)</li><li>Quando parar e quando insistir</li><li>Reativação de clientes antigos</li></ul></div>
+      <div class="mod"><span class="num">MÓDULO 5</span><h3>Status e lista de transmissão</h3><p>Conteúdo de status que gera conversa (não curtida): a rotina semanal de quem vende todo dia.</p><ul><li>Calendário de status de 7 dias</li><li>Transmissão sem cair em spam</li><li>Prova social sem inventar nada</li></ul></div>
+      <div class="mod"><span class="num">MÓDULO 6</span><h3>Sua rotina de vendas diárias</h3><p>Tudo junto num plano de 40 minutos por dia: o que fazer de manhã, à tarde e no fim do dia.</p><ul><li>Planilha de controle simples</li><li>Metas semanais realistas</li><li>Revisão de sexta: o que repetir e o que cortar</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Bônus</p>
+    <h2 class="title">Entrando hoje, você ainda leva</h2>
+    <p class="sub">Ferramentas prontas pra não começar do zero em nenhuma etapa.</p>
+    <!-- EDITE AQUI: os bônus do seu curso e o valor de cada um -->
+    <div class="grid g3">
+      <div class="bonus"><h3>📋 40 roteiros prontos</h3><p>Mensagens de abordagem, apresentação, objeção e follow-up pra copiar, adaptar e enviar.</p><p class="val">Valor: R$ 97</p></div>
+      <div class="bonus"><h3>📊 Planilha de controle de vendas</h3><p>A planilha do método, já formatada: conversas, retomadas e vendas do mês num lugar só.</p><p class="val">Valor: R$ 47</p></div>
+      <div class="bonus"><h3>🎯 Desafio 7 dias de status</h3><p>Um roteiro dia a dia pra sua primeira semana de status que geram conversa de verdade.</p><p class="val">Valor: R$ 67</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#0d1020">
+  <div class="wrap">
+    <p class="kicker">Quem ensina</p>
+    <h2 class="title">Aprenda com quem vende assim todo dia</h2>
+    <div class="mentor" style="margin-top:30px">
+      <!-- EDITE AQUI: foto do professor/mentor. Para trocar, substitua o arquivo da pasta img mantendo EXATAMENTE o mesmo nome -->
+      <img class="sl" src="img/curso-mentor.jpg" alt="Retrato do mentor do curso">
+      <div class="sr">
+        <!-- EDITE AQUI: apresentação de quem ensina o curso -->
+        <p><b>Diego Ferraz</b> passou 9 anos vendendo serviços por indicação — até montar, na prática, a rotina que virou este método. Foram 3 anos testando abordagem, follow-up e status com a própria agenda de clientes.</p>
+        <p>Hoje ele atende uma carteira de clientes recorrentes e ensina o mesmo sistema pra outros profissionais e lojistas. Nada aqui é teoria de palco: cada roteiro do curso saiu de conversa real, com cliente real.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <!-- EDITE AQUI: depoimento de aluno (peça autorização antes de publicar) -->
+    <div class="depo sl">
+      <img src="img/curso-aluna.jpg" alt="Aluna atendendo clientes pelo celular na própria loja">
+      <div>
+        <div class="stars">★★★★★</div>
+        <p>"Eu tinha vergonha de abordar. Com os roteiros e a sequência de follow-up, fechei 11 vendas no primeiro mês só retomando conversa antiga que eu tinha dado como perdida."</p>
+        <span>Patrícia L. — lojista, aluna da turma de março</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="oferta" style="background:#0d1020">
+  <div class="wrap">
+    <p class="kicker">A oferta</p>
+    <h2 class="title">Tudo isso por menos que uma venda</h2>
+    <p class="sub">Se o método te ajudar a fechar uma única venda a mais, ele já se pagou.</p>
+    <!-- EDITE AQUI: preço, parcelamento e o que está incluído na oferta -->
+    <div class="oferta">
+      <p class="de">De <s>R$ 497</s> por apenas</p>
+      <p class="por">R$ 197</p>
+      <p class="parc">ou 12x de R$ 19,19 no cartão · pagamento único, sem mensalidade</p>
+      <ul>
+        <li>Curso completo: 6 módulos e 34 aulas</li>
+        <li>Bônus: 40 roteiros prontos (R$ 97)</li>
+        <li>Bônus: planilha de controle de vendas (R$ 47)</li>
+        <li>Bônus: desafio 7 dias de status (R$ 67)</li>
+        <li>Acesso imediato e pra sempre, com atualizações</li>
+        <li>Certificado de conclusão</li>
+      </ul>
+      <!-- EDITE AQUI: botão de compra. Troque o href="#" pelo link do seu checkout (Hotmart, Kiwify ou outro) e apague o trecho onclick="return false" -->
+      <a class="btn green" href="#" onclick="return false" style="display:block;max-width:380px;margin:0 auto">Quero garantir minha vaga</a>
+      <p class="cta-note">Compra protegida · Acesso enviado no seu e-mail em minutos</p>
+    </div>
+    <div class="garantia">
+      <div class="selo7">7 DIAS<br>DE GARANTIA</div>
+      <p><b>Risco zero, de verdade.</b> Entre, assista às aulas e aplique os roteiros por até 7 dias. Se não for pra você, peça o reembolso direto na plataforma, com um clique — devolvemos 100% do valor, sem perguntas e sem letra miúda.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Dúvidas frequentes</p>
+    <h2 class="title">Perguntas de quem está pensando</h2>
+    <p class="sub">Toque numa pergunta pra ver a resposta.</p>
+    <!-- EDITE AQUI: perguntas e respostas frequentes sobre o seu curso -->
+    <div class="faq">
+      <details><summary>Serve pra quem está começando do zero?</summary><p>Sim. O módulo 1 parte da organização do WhatsApp e os roteiros foram escritos pra quem nunca vendeu por chat. Quem já vende usa o curso pra estruturar o follow-up e a rotina.</p></details>
+      <details><summary>Preciso ter muitos seguidores ou investir em anúncio?</summary><p>Não. O método trabalha com os contatos que você já tem: clientes antigos, indicações e quem já chamou alguma vez. Anúncio é outro jogo — aqui é conversa.</p></details>
+      <details><summary>Por quanto tempo tenho acesso?</summary><p>Pra sempre. Pagamento único, acesso imediato após a confirmação e todas as atualizações futuras incluídas.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia incondicional: peça o reembolso na plataforma e receba 100% de volta.</p></details>
+      <details><summary>Recebo certificado?</summary><p>Sim, certificado digital de conclusão ao terminar os 6 módulos.</p></details>
+    </div>
+    <div class="cta-row" style="margin-top:34px">
+      <!-- EDITE AQUI: botão de compra final. Troque o href="#" pelo link do seu checkout e apague o trecho onclick="return false" -->
+      <a class="btn" href="#" onclick="return false">Começar agora por R$ 197</a>
+      <p class="cta-note">Garantia de 7 dias · Pagamento único · Acesso imediato</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <!-- EDITE AQUI: nome do curso/produtor, CNPJ e e-mail de suporte (rodapé) -->
+  <p><b>Método Vendas Diárias</b> · Produto digital educacional. Resultados variam de pessoa pra pessoa — este curso ensina o método, não promete faturamento.<br>
+  Suporte: contato@metodovendasdiarias.com.br</p>
+</footer>
+
+<script>
+(function(){
+  var els = document.querySelectorAll('.sl,.sr');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(el){ el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); }
+      else if(e.intersectionRatio === 0){ e.target.classList.remove('in'); }
+    });
+  }, {threshold:[0,0.2]});
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
