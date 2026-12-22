@@ -412,3 +412,14 @@ dialog.scanner::backdrop{background:#000}
 .fechamento .linha>span:first-child{flex:1 1 auto;min-width:0}
 .prod-venda .nome{flex:1 1 auto;min-width:0}
 .conta-card .linha-flex>div:first-child{flex:1 1 auto;min-width:0}
+
+/* Padrão Arkenesi: 16px entre a barra superior e o primeiro conteúdo de cada página.
+   O main já tem padding-top de 16px; esta regra zera a margem superior do primeiro
+   elemento de cada página para nada somar por cima dos 16px. */
+main>*:first-child,.view>*:first-child,#fluxo>*:first-child,#loginBox>*:first-child,#conteudoAluno>*:first-child{margin-top:0!important}
+
+/* Contas: com o alerta vazio, a primeira seção encosta nos mesmos 16px */
+#alertaContas:empty{display:none}
+#alertaContas:empty+.secao-head{margin-top:0}
+#alertaContas:empty+.secao-head .titulo-view{margin-top:0}
+#alertaContas:empty+.secao-head .btn{margin-top:0}
