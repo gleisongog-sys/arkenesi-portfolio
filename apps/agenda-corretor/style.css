@@ -1,0 +1,411 @@
+:root{--cor:#111827;--fundo:#f6f4fb;--card:#fff;--texto:#1d1830;--muted:#6f6884;--borda:#e6e1f2;--perigo:#c0392b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--fundo);color:var(--texto);padding-bottom:86px}
+.topo{position:sticky;top:0;z-index:10;background:var(--cor);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.marca{display:flex;gap:12px;align-items:center;min-width:0}
+.logo{width:46px;height:46px;border-radius:13px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;flex:none}
+.topo h1{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topo p{font-size:12px;opacity:.85}
+main{max-width:640px;margin:0 auto;padding:14px}
+.view{display:none}.view.ativa{display:block}
+.titulo-view{font-size:17px;margin:18px 2px 10px}
+.linha-controles{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.linha-controles input[type=date],.linha-controles input[type=search]{flex:1;min-width:140px}
+input,select,textarea{width:100%;padding:13px 12px;min-height:48px;border:1px solid var(--borda);border-radius:11px;font-size:16px;background:#fff;color:var(--texto)}
+input[type=color]{height:46px;padding:4px}
+.btn{background:var(--cor);color:#fff;border:0;border-radius:11px;padding:13px 16px;min-height:48px;font-size:16px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn.ghost{background:transparent;color:var(--cor);border:1.5px solid var(--cor)}
+.topo .btn.ghost{color:#fff;border-color:rgba(255,255,255,.7)}
+.btn.perigo{background:transparent;color:var(--perigo);border:1.5px solid var(--perigo)}
+.btn.bloco{width:100%;margin-top:10px}
+.seg{display:flex;background:#e9e4f7;border-radius:11px;padding:3px}
+.seg-btn{border:0;background:transparent;padding:8px 16px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg-btn.ativa{background:#fff;color:var(--cor);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.lista{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--borda);border-radius:15px;padding:13px 14px}
+.ag{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.ag .hora{font-weight:800;color:var(--cor);font-size:16px;min-width:52px}
+.ag .quem{font-weight:700}
+.ag .det{font-size:13px;color:var(--muted);margin-top:2px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2.5px 9px;border-radius:20px;margin-top:5px}
+.b-confirmado{background:#e2f5e5;color:#1d7a38}.b-pendente{background:#fdf0d3;color:#8a6100}.b-concluido{background:#e4e7ee;color:#4a5064}.b-cancelado{background:#fbe3e0;color:#a03024}
+.dia-titulo{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin:12px 2px 2px}
+.vazio{text-align:center;color:var(--muted);padding:26px 10px;font-size:14px}
+.retorno{background:#fff7e0;border:1px solid #f0dfa0;border-radius:15px;padding:12px 14px;margin-bottom:12px}
+.retorno h4{font-size:14px;margin-bottom:7px}
+.retorno .item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;font-size:14px}
+.retorno a{color:#1d7a38;font-weight:700;text-decoration:none;white-space:nowrap}
+.form{display:flex;flex-direction:column;gap:11px}
+.form label{font-size:13px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.acoes{display:flex;gap:9px;justify-content:flex-end;margin-top:4px}
+dialog{border:0;border-radius:18px;padding:20px;width:min(94vw,430px);margin:auto}
+dialog::backdrop{background:rgba(20,12,40,.5)}
+dialog h3{font-size:18px}
+.muted{color:var(--muted);font-size:14px}
+.filelabel{display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.swatches{display:flex;gap:8px}
+.swatches button{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #ccc;cursor:pointer}
+.tabbar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--borda);display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+.tabbar button{flex:1;background:none;border:0;padding:10px 2px 8px;min-height:58px;font-size:20px;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.tabbar button span{font-size:11px;font-weight:600}
+.tabbar button.ativa{color:var(--cor)}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(20px);background:#221a3d;color:#fff;padding:11px 18px;border-radius:30px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.cliente-card{cursor:pointer}
+.cliente-card .nome{font-weight:700}
+.cliente-card .sub{font-size:13px;color:var(--muted);margin-top:2px}
+.preco{font-weight:800;color:var(--cor)}
+.linha-flex{display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+/* ===== Ajustes: pilha limpa, sem sobreposicao (padrao 16px/12px) ===== */
+#view-ajustes .card{padding:16px}
+#view-ajustes .form{gap:12px}
+#view-ajustes .form .btn.bloco{margin-top:0}
+.stack{display:flex;flex-direction:column;gap:12px}
+.stack>.btn.bloco{margin-top:0}
+
+/* ============================================================
+   ARKENESI PREMIUM v2 — sistema de design + modo escuro
+   ============================================================ */
+:root{
+  --raio:18px; --raio-sm:13px;
+  --sombra:0 1px 2px rgba(23,16,48,.05),0 10px 26px -14px rgba(23,16,48,.22);
+  --sombra-btn:0 8px 18px -8px color-mix(in srgb,var(--cor) 75%,transparent);
+  --cor-ui:var(--cor);
+  --trilho:color-mix(in srgb,var(--cor) 13%,var(--card));
+}
+:root[data-tema="escuro"]{
+  --fundo:#12101a; --card:#1c1929; --texto:#f2f0fa; --muted:#a49cc4; --borda:#2e2a44;
+  --sombra:0 1px 2px rgba(0,0,0,.45),0 12px 28px -14px rgba(0,0,0,.6);
+  --cor-ui:color-mix(in srgb,var(--cor) 58%,#fff);
+  --perigo:#ff8a7a;
+}
+body{font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;transition:background-color .3s ease,color .3s ease}
+::selection{background:color-mix(in srgb,var(--cor) 30%,transparent)}
+/* --- Tipografia com hierarquia --- */
+.topo h1{font-size:20px;font-weight:800;letter-spacing:-.2px}
+.topo p{font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;opacity:.82;margin-top:1px}
+.titulo-view{font-size:15px;font-weight:800;letter-spacing:.1px}
+.form label,.campo{font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase}
+.form label.check{text-transform:none;letter-spacing:0}
+input,select,textarea{text-transform:none}
+/* --- Cabeçalho com presença de marca --- */
+.topo{background:linear-gradient(135deg,color-mix(in srgb,var(--cor) 84%,#000) 0%,var(--cor) 58%,color-mix(in srgb,var(--cor) 80%,#fff) 135%);box-shadow:0 10px 24px -12px color-mix(in srgb,var(--cor) 80%,transparent)}
+.logo{border-radius:14px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.38),0 6px 14px -6px rgba(0,0,0,.35);letter-spacing:.5px}
+.topo .btn.ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.55);box-shadow:none}
+/* --- Cartões --- */
+.card{border-radius:var(--raio);box-shadow:var(--sombra);transition:background-color .3s ease,border-color .3s ease,transform .15s ease}
+main{padding:16px 14px}
+/* --- Campos refinados --- */
+input,select,textarea{background:var(--card);border-radius:var(--raio-sm);border-width:1.5px;transition:border-color .2s ease,box-shadow .2s ease,background-color .3s ease}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cor-ui);box-shadow:0 0 0 3.5px color-mix(in srgb,var(--cor) 20%,transparent)}
+dialog{background:var(--card);color:var(--texto);border-radius:22px;box-shadow:0 24px 60px -18px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(10,8,20,.55)}
+option{background:var(--card);color:var(--texto)}
+/* --- Botões com profundidade --- */
+.btn{border-radius:var(--raio-sm);transition:transform .12s ease,box-shadow .2s ease,background-color .3s ease,color .3s ease,border-color .3s ease}
+.btn:not(.ghost):not(.perigo){background-image:linear-gradient(180deg,color-mix(in srgb,var(--cor) 88%,#fff),color-mix(in srgb,var(--cor) 94%,#000));box-shadow:var(--sombra-btn),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn:active{transform:translateY(1px) scale(.995)}
+.btn.ghost{border-color:var(--cor-ui);color:var(--cor-ui)}
+.topo .btn.ghost{color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.perigo{border-color:var(--perigo);color:var(--perigo)}
+:focus-visible{outline:2.5px solid var(--cor-ui);outline-offset:2px}
+/* --- Segmentado (Dia/Semana e tema) --- */
+.seg{display:flex;background:var(--trilho);border-radius:12px;padding:3px;gap:2px}
+.seg-btn{border:0;background:transparent;padding:9px 16px;min-height:44px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;flex:1;transition:background-color .2s ease,color .2s ease}
+.seg-btn.ativa{background:var(--card);color:var(--cor-ui);box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.seg-tema .seg-btn{padding:9px 6px;font-size:13.5px}
+/* --- Barra inferior com ícones SVG --- */
+.tabbar{background:var(--card);box-shadow:0 -8px 24px -14px rgba(0,0,0,.25);transition:background-color .3s ease}
+.tabbar button{position:relative;transition:color .2s ease}
+.tabbar button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tabbar button span{letter-spacing:.2px}
+.tabbar button.ativa{color:var(--cor-ui)}
+.tabbar button.ativa span{font-weight:800}
+.tabbar button.ativa::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:26px;height:3.5px;border-radius:0 0 4px 4px;background:var(--cor-ui)}
+/* --- Toast e swatches --- */
+#toast{box-shadow:0 12px 30px -10px rgba(0,0,0,.4);font-weight:600}
+:root[data-tema="escuro"] #toast{background:var(--card);color:var(--texto);border:1px solid var(--borda)}
+.swatches button{border:2px solid var(--card);box-shadow:0 0 0 1.5px var(--borda),0 3px 8px rgba(0,0,0,.18)}
+/* --- Toque em cartões clicáveis --- */
+.ag:active,.cliente-card:active,.card.clicavel:active,.gestao-card:active{transform:scale(.99)}
+
+/* --- Agenda: alertas e selos no escuro --- */
+:root[data-tema="escuro"] .b-confirmado{background:rgba(52,199,89,.16);color:#6fe08c}
+:root[data-tema="escuro"] .b-pendente{background:rgba(245,197,66,.15);color:#f5cf6b}
+:root[data-tema="escuro"] .b-concluido{background:rgba(148,156,180,.18);color:#b9c0d4}
+:root[data-tema="escuro"] .b-cancelado{background:rgba(255,110,90,.15);color:#ff9d8f}
+:root[data-tema="escuro"] .retorno{background:color-mix(in srgb,#f5c542 10%,var(--card));border-color:rgba(245,197,66,.35)}
+:root[data-tema="escuro"] .retorno a{color:#6fe08c}
+
+/* ============================================================
+   PRO — Solicitações, disponibilidade e agenda pública
+   ============================================================ */
+/* selo de pendentes na barra inferior */
+.badge-tab{position:absolute;top:4px;right:calc(50% - 24px);min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#d92d20;color:#fff;font-size:11px;font-weight:800;line-height:19px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+/* banner de pendentes na agenda */
+.alerta-pedidos{display:block;width:100%;text-align:left;font:inherit;font-size:14px;font-weight:700;color:var(--texto);background:color-mix(in srgb,#f5c542 16%,var(--card));border:1.5px solid rgba(214,164,32,.55);border-radius:var(--raio);padding:13px 14px;margin-bottom:12px;cursor:pointer;box-shadow:var(--sombra)}
+.alerta-pedidos:active{transform:scale(.99)}
+/* cartões de solicitação */
+.pedido-card .quem{font-weight:700}
+.pedido-card .det{font-size:13px;color:var(--muted);margin-top:3px}
+.pedido-card.pendente{border-color:rgba(214,164,32,.65);box-shadow:var(--sombra),0 0 0 1px rgba(214,164,32,.35)}
+.acoes-pedido{display:flex;gap:9px;margin-top:11px}
+.acoes-pedido .btn{flex:1}
+.pedido-card .btn.bloco{margin-top:11px}
+/* formulário de disponibilidade */
+.rotulo-campo{display:block;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.campo{font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+.campo input,.campo select{text-transform:none;letter-spacing:0}
+.dias-semana{display:flex;gap:6px;flex-wrap:wrap}
+.dias-semana button{flex:1;min-width:42px;min-height:48px;font:inherit;font-size:14px;font-weight:700;border-radius:12px;border:1.5px solid var(--borda);background:var(--card);color:var(--muted);cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.dias-semana button.ativa{background:var(--cor);border-color:var(--cor);color:#fff}
+/* --- agenda pública --- */
+.pub-intro{font-size:15px;color:var(--muted);margin:2px 2px 4px;line-height:1.45}
+.pub-servico{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:var(--texto);cursor:pointer}
+.pub-servico-nome{font-weight:700;flex:1}
+.pub-servico.sel{border-color:var(--cor);box-shadow:var(--sombra),0 0 0 1.5px var(--cor)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:inherit;font-size:15px;font-weight:600;min-height:48px;padding:10px 18px;border-radius:30px;border:1.5px solid var(--borda);background:var(--card);color:var(--texto);cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.chip.ativa{background:var(--cor);border-color:var(--cor);color:#fff}
+.dias-scroll{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.dia-chip{flex:0 0 auto;scroll-snap-align:start;width:64px;min-height:74px;font:inherit;border-radius:14px;border:1.5px solid var(--borda);background:var(--card);color:var(--texto);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:8px 2px}
+.dia-chip .dia-sem{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.dia-chip .dia-num{font-size:16px;font-weight:800}
+.dia-chip .dia-off{font-size:10px;font-weight:700;color:var(--perigo)}
+.dia-chip.ativa{border-color:var(--cor);box-shadow:0 0 0 1.5px var(--cor)}
+.dia-chip.ativa .dia-sem{color:var(--cor-ui)}
+.dia-chip:disabled{opacity:.45;cursor:not-allowed}
+.grade-horas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hora-chip{font:inherit;font-size:15px;font-weight:700;min-height:48px;border-radius:12px;border:1.5px solid var(--borda);background:var(--card);color:var(--texto);cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.hora-chip.ativa{background:var(--cor);border-color:var(--cor);color:#fff}
+.erro{color:var(--perigo);font-size:14px;font-weight:600}
+.resumo{background:var(--trilho);border-radius:var(--raio-sm);padding:11px 13px;font-size:14px;line-height:1.5;color:var(--texto)}
+.sucesso-card{text-align:center;padding:28px 18px}
+.sucesso-icone{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#1d7a38;color:#fff;font-size:32px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px -8px rgba(29,122,56,.55)}
+.sucesso-card h2{font-size:20px;margin-bottom:8px}
+.sucesso-card .muted{margin-top:8px;line-height:1.5}
+:root[data-tema="escuro"] .sucesso-icone{background:#2f9e4f}
+:root[data-tema="escuro"] .alerta-pedidos{border-color:rgba(245,197,66,.4)}
+
+/* ============================================================
+   PRO — Caixa: recebimento e fluxo de dinheiro
+   ============================================================ */
+/* botão de receber no cartão do agendamento */
+.btn-receber{margin-top:9px;min-height:44px;padding:9px 14px;font-size:14px}
+.pago-info{color:#1d7a38;font-weight:700}
+:root[data-tema="escuro"] .pago-info{color:#6fe08c}
+/* resumo do caixa */
+.acoes-caixa{display:flex;gap:9px;margin-bottom:12px}
+/* Padrão do Capitão: botão de adicionar no TOPO da lista (Serviços/Profissionais) */
+#view-servicos .btn.bloco{margin-top:0;margin-bottom:12px}
+.acoes-caixa .btn{flex:1}
+.caixa-resumo{margin-bottom:12px}
+.cx-topo{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.cx-topo>span{font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted)}
+.cx-saldo{font-size:26px;font-weight:800;color:var(--cor-ui);line-height:1.1}
+.cx-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.cx-item{background:var(--trilho);border-radius:var(--raio-sm);padding:10px 12px}
+.cx-item span{display:block;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.cx-item strong{font-size:17px}
+.valor-pos{color:#1d7a38}
+.valor-neg{color:var(--perigo)}
+:root[data-tema="escuro"] .valor-pos{color:#6fe08c}
+.cx-formas{margin-top:12px;border-top:1px solid var(--borda);padding-top:10px;display:flex;flex-direction:column;gap:5px}
+.cx-formas .linha{display:flex;justify-content:space-between;font-size:14px}
+.cx-formas .linha span{color:var(--muted)}
+/* lançamentos */
+.lanc-valor{font-weight:800;white-space:nowrap;font-size:15px}
+.lanc .det,.fechamento-salvo .det{font-size:13px}
+.fechamento-salvo{border-color:rgba(29,122,56,.55)}
+:root[data-tema="escuro"] .fechamento-salvo{border-color:rgba(111,224,140,.4)}
+.btn-mini{min-height:40px;padding:7px 12px;font-size:13.5px}
+
+/* ============================================================
+   PRO — Logomarca do estabelecimento (imagem do aparelho)
+   ============================================================ */
+/* cabeçalho: com logomarca, vira um selo claro que valoriza a imagem
+   sem brigar com o gradiente da marca — tamanho contido, layout intacto */
+.logo.tem-img{background:#fff;padding:5px;overflow:hidden}
+.logo-img{width:100%;height:100%;object-fit:contain;display:block;border-radius:9px}
+/* editor nos Ajustes */
+.logo-campo{display:flex;flex-direction:column;gap:8px}
+.logo-editor{display:flex;gap:12px;align-items:center}
+.logo-preview{background:var(--cor);color:#fff;flex:none}
+.logo-preview.tem-img{border:1px solid var(--borda)}
+.logo-acoes{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.logo-acoes .btn{min-height:44px;padding:9px 14px;font-size:14px}
+#formBiz .filelabel{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:0;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--cor-ui);cursor:pointer}
+
+/* ============================================================
+   PRO — Seção de introdução "Comece aqui" (padrão da plataforma)
+   ============================================================ */
+.passos{margin:0 0 0 20px;display:flex;flex-direction:column;gap:12px;line-height:1.5;font-size:15px}
+.dicas{margin:0 0 0 20px;display:flex;flex-direction:column;gap:10px;line-height:1.5;font-size:15px}
+/* com 7 abas, o rótulo longo da guia quebra em duas linhas centralizadas */
+
+/* ============================================================
+   LAPIDACAO 21/12/2026 — tres padroes novos da linha:
+   1) FADE DE TEXTO: linha de lista/tabela nao quebra — o texto
+      flexivel desvanesce no final (como os nomes das cartas na
+      Colecao do ArcDex); o valor se adapta ao conteudo, nunca
+      quebra e NUNCA leva fade.
+   2) COR ORGANIZACIONAL: degraus perceptiveis entre fundo,
+      cartao e borda; semantica fixa (verde=positivo, vermelho=
+      negativo/perigo, ambar=pendente/alerta, neutro=cinza).
+   3) SETAS DE SELECT a 18px da borda direita do campo.
+   ============================================================ */
+/* --- 1) Fade: textos flexiveis de uma linha --- */
+.ag .quem,.ag .det,
+.cliente-card .nome,
+#listaServicos .linha-flex>div>strong,
+.pedido-card .quem,
+.retorno .item>span:first-child,
+.cx-formas .linha>span:first-child,
+#listaCaixa .lanc strong,
+#listaCaixa .lanc .muted,
+.pub-servico-nome{white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%)}
+.ag>div,#listaServicos .linha-flex>div{min-width:0}
+.cliente-card .nome,.pedido-card .quem,.pub-servico-nome,
+.retorno .item>span:first-child,.cx-formas .linha>span:first-child{min-width:0}
+#listaServicos .linha-flex>div>strong,#listaCaixa .lanc strong{display:block}
+/* --- 1) Valores e acoes: espaco pelo conteudo, sem quebra, sem fade --- */
+.preco,.lanc-valor,
+.pedido-card .linha-flex>.badge,
+.cliente-card .linha-flex>a,
+.retorno .item>a,
+.cx-formas .linha>strong,
+.pub-servico .preco,.pub-servico .muted{flex:0 0 auto;white-space:nowrap}
+/* --- 2) Cor organizacional: degraus de superficie --- */
+:root{--borda:#d8cff0}
+:root[data-tema="escuro"]{--card:#221e36;--borda:#3d3763}
+/* --- Setas dos selects: 18px de respiro da borda direita (padrao da linha) ---
+   A seta nativa nao permite posicionamento; entra chevron proprio a 18px da
+   borda, com padding-right que mantem o texto longe da seta. */
+select{appearance:none;-webkit-appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%236a6284' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center;background-size:12px 8px}
+:root[data-tema="escuro"] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23b3abd0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+input[type="date"]{padding-right:18px}
+
+/* ============================================================
+   MENU SUPERIOR (☰) — 21/12/2026: gaveta lateral ESQUERDA
+   (drawer) com overlay escurecido e exatamente dois itens:
+   "Guia" e "Ajustes". Guia e Ajustes vivem no menu ☰; a barra
+   inferior guarda somente as abas de trabalho do app.
+   ============================================================ */
+.menu-wrap{flex:none}
+.btn-menu{width:48px;height:48px;min-width:48px;border-radius:13px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:#fff;font-size:21px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.btn-menu:active{transform:scale(.97)}
+.menu-overlay{position:fixed;inset:0;background:rgba(8,6,18,.56);opacity:0;z-index:60;transition:opacity .25s ease}
+.menu-overlay[hidden]{display:none}
+.menu-overlay.aberto{opacity:1}
+.menu-lateral{position:fixed;top:0;bottom:0;left:0;width:min(320px,84vw);background:var(--card);color:var(--texto);border-right:1px solid var(--borda);z-index:61;box-shadow:18px 0 42px rgba(0,0,0,.28);padding:18px 16px;display:flex;flex-direction:column;gap:18px;transform:translateX(-105%);transition:transform .25s ease;overflow-y:auto}
+.menu-lateral[hidden]{display:none}
+.menu-lateral.aberto{transform:translateX(0)}
+.menu-lateral-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:18px;font-weight:800}
+.menu-fechar{width:48px;height:48px;min-width:48px;border:1px solid var(--borda);border-radius:13px;background:transparent;color:var(--texto);font-size:28px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.menu-lateral-nav{display:flex;flex-direction:column;gap:8px}
+.menu-item{display:flex;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-radius:12px;padding:14px 12px;min-height:52px;font:inherit;font-size:17px;font-weight:700;color:var(--texto);cursor:pointer}
+.menu-item:active{background:var(--trilho)}
+body.menu-aberto{overflow:hidden}
+
+/* --- Espacamento entre cards: 12px (padrao da linha) ---
+   Listas e grades usam gap de 12px; cards irmaos fora de lista
+   ganham o mesmo respiro. O respiro das bordas (16px) nao muda. */
+.card+.card{margin-top:12px}
+.lista>.card+.card,.stack>.card+.card{margin-top:0}
+.card+.lista,.lista+.card{margin-top:12px}
+
+/* ============================================================
+   REFINO VISUAL — 21/12/2026 (ordem do Capitao, print do
+   Cardapio): escala mais leve e elegante em toda a linha.
+   1) BARRA SUPERIOR: ordem [☰] [logo] [titulo flexivel] [acao].
+      O ☰ mora a ESQUERDA, combinando com a gaveta que surge da
+      esquerda. O titulo NUNCA invade os botoes: bloco flexivel
+      com min-width:0, nome e subtitulo em UMA linha com o fade
+      padrao da casa; a acao e nowrap/flex:none, tipografia menor.
+   2) ESCALA REFINADA (regua unica no PADROES.md): titulos -2px
+      e um degrau a menos no peso (800->700, 700->600); cabecalho
+      mais baixo; logo menor; botoes, selos e icones contidos;
+      sombras e raios mais sutis. Alvos de toque de acao
+      principal seguem >= 44px — o refino e VISUAL (tipografia,
+      padding otico, sombra), nao da area de toque.
+   ============================================================ */
+:root{--raio:16px;--raio-sm:12px;
+  --sombra:0 1px 2px rgba(23,16,48,.04),0 8px 20px -14px rgba(23,16,48,.16);
+  --sombra-btn:0 6px 14px -8px color-mix(in srgb,var(--cor) 70%,transparent)}
+:root[data-tema="escuro"]{--sombra:0 1px 2px rgba(0,0,0,.4),0 10px 22px -14px rgba(0,0,0,.5)}
+/* --- Barra superior: ordem, respiro e titulo protegido --- */
+.topo{justify-content:flex-start;padding:10px 16px;gap:10px;box-shadow:0 8px 20px -12px color-mix(in srgb,var(--cor) 75%,transparent)}
+.marca{flex:1 1 auto;min-width:0;gap:10px}
+.marca-txt{flex:1;min-width:0}
+.logo{width:38px;height:38px;border-radius:11px;font-size:15px;font-weight:700;box-shadow:inset 0 0 0 1px rgba(255,255,255,.32),0 4px 10px -6px rgba(0,0,0,.3)}
+.topo h1{font-size:17px;font-weight:700;letter-spacing:-.1px;text-overflow:clip;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%)}
+.topo p{font-size:10px;font-weight:600;letter-spacing:1.2px;white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%)}
+.topo .btn{flex:none;white-space:nowrap;font-size:14px;font-weight:600;padding:9px 13px;min-height:44px;border-radius:11px}
+.btn-menu{width:44px;height:44px;min-width:44px;border-radius:11px;border-width:1px;background:rgba(255,255,255,.12);font-size:18px}
+/* --- Tipografia e componentes na escala refinada --- */
+.titulo-view{font-size:14px;font-weight:700}
+.btn{font-size:15px;padding:12px 15px}
+.badge{font-size:10.5px;font-weight:600;padding:2px 8px}
+.card{padding:12px 13px}
+#view-ajustes .card{padding:14px}
+dialog{border-radius:20px;padding:18px;box-shadow:0 20px 48px -18px rgba(0,0,0,.4)}
+dialog h3{font-size:16px;font-weight:700}
+input,select,textarea{padding-top:12px;padding-bottom:12px}
+.tabbar{box-shadow:0 -6px 18px -14px rgba(0,0,0,.22)}
+.tabbar button{min-height:56px}
+.tabbar button svg{width:22px;height:22px}
+.tabbar button.ativa span{font-weight:700}
+.tabbar button.ativa::before{width:24px;height:3px}
+.badge-tab{min-width:17px;height:17px;line-height:17px;font-size:10.5px}
+.swatches button{width:30px;height:30px}
+.menu-item{font-size:15px;font-weight:600;min-height:48px;padding:12px}
+.menu-lateral{box-shadow:14px 0 34px rgba(0,0,0,.22)}
+.menu-lateral-head{font-size:16px;font-weight:700}
+.menu-fechar{font-size:24px}
+.sucesso-card{padding:24px 16px}
+.sucesso-card h2{font-size:18px}
+.sucesso-icone{width:52px;height:52px;font-size:26px;font-weight:700}
+/* --- Agenda: horarios, caixa, chips da agenda publica --- */
+.ag .hora{font-size:15px;font-weight:700;min-width:48px}
+.dia-titulo{font-size:12px;font-weight:700}
+.preco{font-weight:700}
+.lanc-valor{font-weight:700}
+.cx-saldo{font-size:23px;font-weight:700}
+.cx-item strong{font-size:16px}
+.chip{font-size:14px;padding:9px 15px}
+.hora-chip{font-size:14px}
+.dia-chip{width:60px;min-height:68px}
+.dia-chip .dia-num{font-size:15px;font-weight:700}
+.alerta-pedidos{padding:12px 13px;font-weight:600}
+
+/* Divisória do menu lateral (21/12/2026): linha de 1px entre os itens, com recuo de 18px das laterais do modal */
+.menu-item{position:relative}
+.menu-item + .menu-item::before{content:"";position:absolute;top:0;left:2px;right:2px;height:1px;background:var(--borda);pointer-events:none}
+
+/* Fade por distância + tipografia de texto do ArcDex (21/12/2026):
+   fade só nos últimos 24px do texto (termina a 18px do ícone/ação nas linhas com gap de 18px);
+   nomes de card/lista em 16px peso 500; título da barra em 16px peso 500. */
+.ag .quem,.cliente-card .nome,.pedido-card .quem,#listaServicos .linha-flex>div>strong,#listaCaixa .lanc strong,.pub-servico-nome{font-size:16px;font-weight:500}
+.topo h1{font-size:16px;font-weight:500}
+.cliente-card .nome{flex:1 1 auto}
+.cliente-card .linha-flex{gap:18px}
+.retorno .item{gap:18px}
+
+/* Caixa do texto esticada até o fim do espaço útil (21/12/2026):
+   o fade só aparece quando o texto alcança o elemento da direita. */
+#listaServicos .linha-flex>div:first-child{flex:1 1 auto;min-width:0}
+.pedido-card .quem{flex:1 1 auto;min-width:0}
+#listaCaixa .lanc>div:first-child{flex:1 1 auto;min-width:0}
+.retorno .item>span:first-child{flex:1 1 auto;min-width:0}
+.cx-formas .linha>span:first-child{flex:1 1 auto;min-width:0}
+
+/* Padrão Arkenesi: 16px entre a barra superior e o primeiro conteúdo de cada página.
+   O main já tem padding-top de 16px; esta regra zera a margem superior do primeiro
+   elemento de cada página para nada somar por cima dos 16px. */
+main>*:first-child,.view>*:first-child,#fluxo>*:first-child,#loginBox>*:first-child,#conteudoAluno>*:first-child{margin-top:0!important}
+
+/* Padrão Arkenesi (22/12/2026): selo de status sempre em linha própria, acima das ações do card.
+   Selo e botão nunca dividem o mesmo fluxo inline, pois a posição passaria a depender da largura dos textos. */
+.ag .badge{display:block;width:fit-content}
