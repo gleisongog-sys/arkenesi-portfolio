@@ -117,7 +117,7 @@ $('#btnTimer').addEventListener('click', () => {
     renderContracoes();
   }
 });
-$('#btnLimparContracoes').addEventListener('click', () => { if (confirm('Apagar todos os registros de contrações?')) { db.contracoes = []; save(); renderContracoes(); toast('Registros apagados.'); } });
+$('#btnLimparContracoes').addEventListener('click', async () => { if (await confirmarAcao('Apagar todos os registros de contrações?', 'Apagar registros')) { db.contracoes = []; save(); renderContracoes(); toast('Registros apagados.'); } });
 
 /* ------- Biz / tema ------- */
 function aplicarBiz() {
@@ -156,7 +156,7 @@ $('#formConsulta').addEventListener('submit', e => {
   if (id) Object.assign(db.consultas.find(c => c.id === id), dados); else db.consultas.push({ id: uid(), ...dados });
   save(); $('#dlgConsulta').close(); renderTudo(); toast('Consulta salva.');
 });
-$('#btnExcluirConsulta').addEventListener('click', () => { db.consultas = db.consultas.filter(c => c.id !== $('#csId').value); save(); $('#dlgConsulta').close(); renderTudo(); toast('Consulta excluída.'); });
+$('#btnExcluirConsulta').addEventListener('click', async () => { if(!await confirmarAcao('Excluir esta consulta?', 'Excluir')) return; db.consultas = db.consultas.filter(c => c.id !== $('#csId').value); save(); $('#dlgConsulta').close(); renderTudo(); toast('Consulta excluída.'); });
 
 let fotoUs = '', fotoEx = '';
 function abrirUltrassom(id) {
@@ -181,7 +181,7 @@ $('#formUltrassom').addEventListener('submit', e => {
   if (id) Object.assign(db.ultrassons.find(u => u.id === id), dados); else db.ultrassons.push({ id: uid(), ...dados });
   save(); $('#dlgUltrassom').close(); renderTudo(); toast('Ultrassom guardado.');
 });
-$('#btnExcluirUltrassom').addEventListener('click', () => { db.ultrassons = db.ultrassons.filter(u => u.id !== $('#usId').value); save(); $('#dlgUltrassom').close(); renderTudo(); toast('Ultrassom excluído.'); });
+$('#btnExcluirUltrassom').addEventListener('click', async () => { if(!await confirmarAcao('Excluir este ultrassom?', 'Excluir')) return; db.ultrassons = db.ultrassons.filter(u => u.id !== $('#usId').value); save(); $('#dlgUltrassom').close(); renderTudo(); toast('Ultrassom excluído.'); });
 
 function abrirOrientacao(id) {
   const o = db.orientacoes.find(x => x.id === id);
@@ -198,7 +198,7 @@ $('#formOrientacao').addEventListener('submit', e => {
   if (id) Object.assign(db.orientacoes.find(o => o.id === id), dados); else db.orientacoes.push({ id: uid(), ...dados });
   save(); $('#dlgOrientacao').close(); renderTudo(); toast('Orientação salva.');
 });
-$('#btnExcluirOrientacao').addEventListener('click', () => { db.orientacoes = db.orientacoes.filter(o => o.id !== $('#orId').value); save(); $('#dlgOrientacao').close(); renderTudo(); toast('Orientação excluída.'); });
+$('#btnExcluirOrientacao').addEventListener('click', async () => { if(!await confirmarAcao('Excluir esta orientação?', 'Excluir')) return; db.orientacoes = db.orientacoes.filter(o => o.id !== $('#orId').value); save(); $('#dlgOrientacao').close(); renderTudo(); toast('Orientação excluída.'); });
 
 function abrirExame(id) {
   const x = db.exames.find(v => v.id === id);
@@ -220,7 +220,7 @@ $('#formExame').addEventListener('submit', e => {
   if (id) Object.assign(db.exames.find(x => x.id === id), dados); else db.exames.push({ id: uid(), ...dados });
   save(); $('#dlgExame').close(); renderTudo(); toast('Exame salvo.');
 });
-$('#btnExcluirExame').addEventListener('click', () => { db.exames = db.exames.filter(x => x.id !== $('#exId').value); save(); $('#dlgExame').close(); renderTudo(); toast('Exame excluído.'); });
+$('#btnExcluirExame').addEventListener('click', async () => { if(!await confirmarAcao('Excluir este exame?', 'Excluir')) return; db.exames = db.exames.filter(x => x.id !== $('#exId').value); save(); $('#dlgExame').close(); renderTudo(); toast('Exame excluído.'); });
 
 $('#btnRelatorio').addEventListener('click', () => { $('#relatorioPrint').innerHTML = LojaDB.montarRelatorio(db); window.print(); });
 
@@ -262,7 +262,7 @@ $('#swatches').querySelectorAll('button').forEach(b => b.addEventListener('click
 $('#formBiz').addEventListener('submit', e => { e.preventDefault(); db.biz.nome = $('#bizNomeInput').value.trim() || db.biz.nome; db.biz.cor = $('#bizCorInput').value; save(); aplicarBiz(); toast('Personalização salva.'); });
 $('#btnBackup').addEventListener('click', () => { const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'meu-pre-natal-backup.json'; a.click(); URL.revokeObjectURL(a.href); });
 $('#fileRestore').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { const novo = JSON.parse(t); if (!novo.perfil || !Array.isArray(novo.consultas)) throw 0; db = LojaDB.normalizar(novo); save(); renderTudo(); toast('Backup restaurado.'); } catch (_) { toast('Arquivo de backup inválido.'); } }); });
-$('#btnReset').addEventListener('click', () => { if (confirm('Apagar todos os dados e voltar à demonstração?')) { localStorage.removeItem(LojaDB.KEY); db = LojaDB.getDb(); renderTudo(); toast('Demonstração restaurada.'); } });
+$('#btnReset').addEventListener('click', async () => { if (await confirmarAcao('Apagar todos os dados e voltar à demonstração?', 'Apagar tudo')) { localStorage.removeItem(LojaDB.KEY); db = LojaDB.getDb(); renderTudo(); toast('Demonstração restaurada.'); } });
 
 /* ------- Tema ------- */
 function normalizarTema() { if (db && db.biz && !['auto', 'claro', 'escuro'].includes(db.biz.tema)) db.biz.tema = 'auto'; }
@@ -280,3 +280,28 @@ document.querySelectorAll('#segTema button').forEach(b => b.addEventListener('cl
 renderTudo();
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {}); }
 aplicarTema();
+
+/* ------- Confirmação de ação destrutiva (padrão da linha) ------- */
+function confirmarAcao(texto, rotulo) {
+  return new Promise(resolve => {
+    const dlg = document.getElementById('dlgConfirmarAcao');
+    if (!dlg) { resolve(window.confirm(texto)); return; }
+    document.getElementById('confTexto').textContent = texto;
+    const btnAcao = document.getElementById('confAcao');
+    const btnCancelar = document.getElementById('confCancelar');
+    btnAcao.textContent = rotulo || 'Excluir';
+    const limpar = valor => {
+      btnAcao.removeEventListener('click', ok);
+      btnCancelar.removeEventListener('click', nao);
+      dlg.removeEventListener('cancel', nao);
+      if (dlg.open) dlg.close();
+      resolve(valor);
+    };
+    const ok = () => limpar(true);
+    const nao = () => limpar(false);
+    btnAcao.addEventListener('click', ok);
+    btnCancelar.addEventListener('click', nao);
+    dlg.addEventListener('cancel', nao);
+    dlg.showModal();
+  });
+}
