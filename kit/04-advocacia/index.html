@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<!-- KIT ARKENESI — Template "Advocacia". Procure por EDITE AQUI neste arquivo para achar todos os pontos de personalização. Passo a passo completo no GUIA-DO-COMPRADOR.html. -->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- EDITE AQUI: nome do seu escritório no título da aba do navegador -->
+<title>Almeida &amp; Prado Advocacia | Consulta inicial pelo WhatsApp</title>
+<meta name="description" content="Escritório de advocacia: civil, trabalhista, família, empresarial e imobiliário. Entenda o seu caso antes de decidir — consulta inicial pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1220;--panel:#121b30;--panel2:#16223c;--ink:#edf1f8;--mut:#9aa7bf;--gold:#c9a24b;--gold2:#e6c87a;--line:#22304f}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;font-size:15.5px;line-height:1.55;overflow-x:clip;padding-bottom:86px}
+h1,h2{font-family:'Marcellus',serif;font-weight:400;line-height:1.15}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+section{padding:52px 0;overflow-x:clip}
+.kicker{color:var(--gold);text-transform:uppercase;letter-spacing:.24em;font-size:11.5px;font-weight:800;text-align:center}
+.kicker::after{content:"";display:block;width:54px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:10px auto 0}
+h2.title{font-size:29px;text-align:center;margin:14px 0 8px}
+.sub{color:var(--mut);text-align:center;max-width:560px;margin:0 auto 32px}
+@keyframes shine{from{left:-80%}to{left:130%}}
+@keyframes glowpulse{0%,100%{opacity:.5}50%{opacity:.95}}
+@keyframes risein{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-in{animation:risein .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-in.d1{animation-delay:.12s}.hero-in.d2{animation-delay:.26s}.hero-in.d3{animation-delay:.4s}
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bgfx::before,.bgfx::after{content:"";position:absolute;border-radius:50%;filter:blur(80px)}
+.bgfx::before{width:360px;height:360px;background:rgba(201,162,75,.10);top:-110px;right:-90px;animation:glowpulse 7s ease-in-out infinite}
+.bgfx::after{width:320px;height:320px;background:rgba(38,64,120,.20);bottom:-130px;left:-90px;animation:glowpulse 8s ease-in-out infinite reverse}
+.sl{transform:translateX(-70px);opacity:0}
+.sr{transform:translateX(70px);opacity:0}
+.sl,.sr{transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .8s ease}
+.sl.in,.sr.in{transform:translateX(0);opacity:1}
+.topbar{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(12,18,32,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-family:'Marcellus',serif;font-size:20px;color:var(--ink);text-decoration:none}
+.logo b{color:var(--gold);font-weight:400}
+.btn{position:relative;overflow:hidden;display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1c1503;font-weight:800;padding:13px 26px;border-radius:12px;text-decoration:none;font-size:15px;box-shadow:0 10px 26px rgba(201,162,75,.28);border:none;cursor:pointer}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
+.btn.mini{padding:8px 15px;font-size:13px}
+/* ---------- hero com imagem integrada ---------- */
+.hero{position:relative;padding:132px 0 64px;overflow:hidden;text-align:left}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,18,32,.96) 0%,rgba(12,18,32,.88) 42%,rgba(12,18,32,.42) 72%,rgba(12,18,32,.14) 100%),linear-gradient(to top,var(--bg) 0%,transparent 26%)}
+.hero .wrap{position:relative}
+.badge{display:inline-block;background:rgba(201,162,75,.14);border:1px solid rgba(201,162,75,.55);color:var(--gold2);font-weight:800;font-size:12px;letter-spacing:.05em;padding:6px 13px;border-radius:999px;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,6.4vw,45px);max-width:580px;margin:16px 0 0}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero p{color:#c3cede;max-width:470px;margin:15px 0 25px;font-size:16.5px}
+.cta-row{text-align:center}
+.selos{display:flex;gap:10px;justify-content:flex-start;flex-wrap:wrap;margin-top:26px}
+.selo{background:rgba(18,27,48,.88);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--ink)}
+.selo i{color:var(--gold);font-style:normal}
+.grid{display:grid;gap:14px}
+@media(min-width:760px){.grid.g2{grid-template-columns:repeat(2,1fr)}.grid.g3{grid-template-columns:repeat(3,1fr)}}
+.area{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:20px;cursor:pointer;transition:border-color .25s, box-shadow .25s;text-align:left;width:100%;font-family:inherit;color:var(--ink)}
+.area:hover{border-color:rgba(201,162,75,.6)}
+.area.sel{border-color:var(--gold);box-shadow:0 12px 30px rgba(201,162,75,.14)}
+.area h3{font-family:'Marcellus',serif;font-weight:400;font-size:19px;margin-bottom:5px;color:var(--gold2)}
+.area p{color:var(--mut);font-size:14px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.step .n{font-family:'Marcellus',serif;font-size:29px;color:var(--gold);display:block;margin-bottom:5px}
+.step p{color:var(--mut);font-size:14px}
+.sobre{display:grid;gap:26px;align-items:center}
+@media(min-width:820px){.sobre{grid-template-columns:1fr 1fr}}
+.sobre img{width:100%;height:320px;object-fit:cover;border-radius:18px;border:1px solid var(--line);display:block}
+.sobre p{color:var(--mut);margin-bottom:12px}
+.sobre p b{color:var(--ink)}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 10px;flex:1 1 0;min-width:100px;text-align:center}
+.stat b{display:block;font-family:'Marcellus',serif;font-size:23px;color:var(--gold2)}
+.stat span{font-size:12.5px;color:var(--mut)}
+.quote{background:linear-gradient(160deg,#16223c,#0e1628);color:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 26px;text-align:center}
+.quote .stars{color:var(--gold);letter-spacing:.3em;font-size:15px}
+.quote p{font-size:18.5px;font-family:'Marcellus',serif;line-height:1.45;max-width:560px;margin:12px auto}
+.quote span{color:#aebadd;font-size:13.5px;font-weight:700}
+.agenda{position:fixed;left:12px;right:12px;bottom:max(12px, env(safe-area-inset-bottom));z-index:70;background:#0a0f1c;color:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.agenda .txt{min-width:0}
+.agenda small{display:block;color:#93a3c4;font-size:12px}
+.agenda b{font-size:15px}
+.agenda a{background:#22c55e;color:#06280f;font-weight:800;padding:11px 18px;border-radius:11px;text-decoration:none;white-space:nowrap;font-size:14.5px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:34px 20px 10px}
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  section{padding:40px 0}
+  .hero{padding:104px 0 46px}
+  .hero-veil{background:linear-gradient(90deg,rgba(12,18,32,.97) 0%,rgba(12,18,32,.92) 55%,rgba(12,18,32,.6) 100%),linear-gradient(to top,var(--bg) 0%,transparent 22%)}
+  .hero h1{font-size:30px}
+  .hero p{font-size:15.5px}
+  .cta-row .btn{display:block;max-width:340px;margin:0 auto}
+  h2.title{font-size:24px}
+  .sl{transform:translateX(-34px)}
+  .sr{transform:translateX(34px)}
+  .agenda{padding:11px 13px}
+  .agenda b{font-size:14px}
+  .agenda a{padding:10px 14px;font-size:13.5px}
+  body{padding-bottom:118px}
+  .sobre img{height:240px}
+}
+/* feedback de toque: profundidade (inspirado no ArcDex) */
+.btn{transition:box-shadow .1s ease,filter .1s ease}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset -5px -5px 7px -5px rgba(60,40,0,.4);transition:box-shadow .1s ease;pointer-events:none}
+.btn:active{filter:brightness(.97)}
+.btn:active::before{box-shadow:inset 5px 5px 7px -5px rgba(60,40,0,.4)}
+.agenda a{position:relative;transition:filter .1s ease}
+.agenda a::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset -4px -4px 6px -4px rgba(0,60,20,.4);transition:box-shadow .1s ease;pointer-events:none}
+.agenda a:active{filter:brightness(.96)}
+.agenda a:active::before{box-shadow:inset 4px 4px 6px -4px rgba(0,60,20,.4)}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+
+<header class="topbar">
+  <div class="wrap">
+    <!-- EDITE AQUI: nome do seu escritório (cabeçalho da página) -->
+    <a class="logo" href="#">Almeida <b>&amp;</b> Prado</a>
+    <a class="btn mini" href="#consulta">Consulta inicial</a>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="hero-bg" src="img/advocacia-hero.jpg" alt="Sala principal do escritório Almeida & Prado">
+  <div class="hero-veil"></div>
+  <div class="wrap">
+    <span class="badge hero-in">Advocacia consultiva e contenciosa</span>
+    <!-- EDITE AQUI: frase principal e texto de abertura da página -->
+    <h1 class="hero-in d1">Seu caso explicado com clareza, <em>antes de qualquer decisão</em></h1>
+    <p class="hero-in d2">Você conta o que aconteceu, a gente analisa os documentos e devolve um caminho: o que dá pra fazer, quanto tempo leva e quanto custa. Sem juridiquês e sem compromisso de contratar.</p>
+    <div class="cta-row hero-in d3"><a class="btn" href="#consulta">Falar com um advogado</a></div>
+    <div class="selos hero-in d3">
+      <span class="selo"><i>✦</i> Sigilo garantido</span>
+      <span class="selo"><i>✦</i> Resposta em até 1 dia útil</span>
+      <span class="selo"><i>✦</i> Atendimento presencial e online</span>
+    </div>
+  </div>
+</section>
+
+<section id="areas">
+  <div class="wrap">
+    <p class="kicker">Áreas de atuação</p>
+    <h2 class="title">Toque na área do seu caso</h2>
+    <p class="sub">Selecione a área: a barra aqui embaixo já prepara a conversa com o tema escolhido.</p>
+    <!-- EDITE AQUI: áreas de atuação do seu escritório e a descrição de cada uma -->
+    <div class="grid g3">
+      <button class="area" data-t="Direito Civil"><h3>Direito Civil</h3><p>Contratos, cobranças, indenizações e disputas do dia a dia, resolvidas com estratégia.</p></button>
+      <button class="area" data-t="Direito Trabalhista"><h3>Trabalhista</h3><p>Verbas rescisórias, horas extras, assédio e acordos — para empregados e empresas.</p></button>
+      <button class="area" data-t="Família e Sucessões"><h3>Família e Sucessões</h3><p>Divórcio, guarda, pensão e inventário conduzidos com discrição e firmeza.</p></button>
+      <button class="area" data-t="Direito Empresarial"><h3>Empresarial</h3><p>Abertura de empresa, contratos comerciais e proteção do seu negócio desde o início.</p></button>
+      <button class="area" data-t="Direito Imobiliário"><h3>Imobiliário</h3><p>Compra e venda, locações, condomínios e regularização de imóveis sem dor de cabeça.</p></button>
+      <button class="area" data-t="Direito Previdenciário"><h3>Previdenciário</h3><p>Aposentadorias, benefícios negados pelo INSS e revisão de valores.</p></button>
+    </div>
+  </div>
+</section>
+
+<section style="background:#0a0f1d">
+  <div class="wrap">
+    <p class="kicker">O escritório</p>
+    <h2 class="title">Tradição de bairro, estrutura de escritório grande</h2>
+    <div class="sobre" style="margin-top:30px">
+      <!-- EDITE AQUI: fotos do escritório. Para trocar, substitua os arquivos da pasta img mantendo EXATAMENTE os mesmos nomes -->
+      <div class="sl" style="display:grid;gap:14px">
+        <img src="img/advocacia-reuniao.jpg" alt="Sala de reunião do escritório" style="height:200px">
+        <img src="img/advocacia-consulta.jpg" alt="Advogado em atendimento com cliente" style="height:200px">
+      </div>
+      <div class="sr">
+        <!-- EDITE AQUI: texto de apresentação do escritório e dos sócios -->
+        <p>Fundado por <b>Dra. Helena Almeida</b> e <b>Dr. Ricardo Prado</b>, o escritório nasceu com uma regra simples: cliente nenhum sai daqui sem entender o próprio caso.</p>
+        <p>São mais de uma década atendendo famílias, profissionais e empresas da região — do acordo rápido que evita processo à ação que precisa ser brigar até o fim.</p>
+        <div class="stats">
+          <div class="stat"><b>14</b><span>anos de atuação</span></div>
+          <div class="stat"><b>+900</b><span>casos conduzidos</span></div>
+          <div class="stat"><b>2</b><span>sócios à frente de cada caso</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="consulta">
+  <div class="wrap">
+    <p class="kicker">Como funciona</p>
+    <h2 class="title">A consulta inicial em 3 passos</h2>
+    <p class="sub">Você só decide contratar depois de saber exatamente onde está pisando.</p>
+    <div class="grid g3">
+      <div class="step"><span class="n">01</span><b>Conte o seu caso</b><p>Chame no WhatsApp e resuma o que aconteceu. Pode mandar documentos e fotos pelo próprio chat.</p></div>
+      <div class="step"><span class="n">02</span><b>Receba a análise</b><p>Em até 1 dia útil, devolvemos a leitura do caso: caminhos possíveis, prazos e riscos, em linguagem direta.</p></div>
+      <div class="step"><span class="n">03</span><b>Decida com calma</b><p>Com o valor fechado na mesa, você decide se seguimos juntos. Sem pressão e sem custo escondido.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <!-- EDITE AQUI: depoimentos dos seus clientes (peça autorização antes de publicar) -->
+    <div class="quote sl">
+      <div class="stars">★★★★★</div>
+      <p>"Eu tinha um inventário parado havia 3 anos. Em 8 meses eles destravaram tudo — e me explicaram cada etapa antes de acontecer."</p>
+      <span>Família M. — inventário e partilha</span>
+    </div>
+    <div class="quote sr" style="margin-top:14px">
+      <div class="stars">★★★★★</div>
+      <p>"A empresa recebeu uma cobrança indevida enorme. Eles anularam o débito e ainda organizaram nossos contratos pra não acontecer de novo."</p>
+      <span>Transportadora R. — cliente empresarial há 5 anos</span>
+    </div>
+  </div>
+</section>
+
+<footer id="contato">
+  <!-- EDITE AQUI: nome, endereço, OAB e horários do seu escritório (rodapé) -->
+  <p><b>Almeida &amp; Prado Advocacia</b> · OAB/SP 00.000<br>
+  Av. Central, 850 — Sala 1204 — Centro · Seg a Sex 9h–18h</p>
+</footer>
+
+<!-- EDITE AQUI: botão do WhatsApp. Troque o href="#" por https://wa.me/55DDDNUMERO (só dígitos: 55 do Brasil + seu DDD + número) e apague o trecho onclick="return false" -->
+<div class="agenda">
+  <div class="txt"><small>Você selecionou</small><b id="agenda-txt">Consulta inicial</b></div>
+  <a href="#" onclick="return false">Chamar no WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  var txt = document.getElementById('agenda-txt');
+  document.querySelectorAll('.area').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.area').forEach(function(x){ x.classList.remove('sel'); });
+      b.classList.add('sel');
+      txt.textContent = 'Consulta — ' + b.getAttribute('data-t');
+    });
+  });
+  var els = document.querySelectorAll('.sl,.sr');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(el){ el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); }
+      else if(e.intersectionRatio === 0){ e.target.classList.remove('in'); }
+    });
+  }, {threshold:[0,0.2]});
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
