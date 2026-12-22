@@ -360,3 +360,7 @@ main>*:first-child,.view>*:first-child,#fluxo>*:first-child,#loginBox>*:first-ch
 .marco-item .btn.mini{margin-top:9px}
 .erro{background:rgba(224,82,82,.12);border:1px solid rgba(224,82,82,.45);color:#c23333;border-radius:10px;padding:10px 12px;font-size:13.5px}
 :root[data-tema="escuro"] .erro{color:#ff9c9c}
+
+/* Confirmação de ação destrutiva (padrão da linha) */
+.confirmar-acoes{justify-content:space-between}
+#dlgConfirmarAcao p{margin:2px 0 6px}
