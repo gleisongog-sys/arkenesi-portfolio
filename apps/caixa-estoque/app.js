@@ -671,7 +671,6 @@ function irParaAjuda(){
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('ativa',v.id==='view-ajuda'));
   window.scrollTo({top:0});
 }
-$('#btnAjudaAjustes').addEventListener('click',irParaAjuda);
 $('#btnVoltarAjuda').addEventListener('click',()=>ativarView(viewAnterior));
 /* ------- Menu (☰): gaveta lateral esquerda com Guia e Ajustes ------- */
 const menuTopoEl=$('#menuTopo'),gavetaFundoEl=$('#gavetaFundo'),btnMenuEl=$('#btnMenuTopo');
