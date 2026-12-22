@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<!-- KIT ARKENESI — Template "Clínica Odontológica". Procure por EDITE AQUI neste arquivo para achar todos os pontos de personalização. Passo a passo completo no GUIA-DO-COMPRADOR.html. -->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- EDITE AQUI: nome do seu negócio no título da aba do navegador -->
+<title>OdontoPrime — Clínica Odontológica | Avaliação gratuita</title>
+<meta name="description" content="Clínica odontológica: limpeza, clareamento, implantes e ortodontia. Agende sua avaliação gratuita pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f8fb;--panel:#ffffff;--ink:#0f2a3d;--mut:#5b7285;--blue:#0284c7;--blue2:#38bdf8;--line:#dbe7f0;--gold:#e3b959}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;font-size:15.5px;line-height:1.55;overflow-x:clip;padding-bottom:86px}
+h1,h2{font-family:'Marcellus',serif;font-weight:400;line-height:1.15}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+section{padding:52px 0;overflow-x:clip}
+.kicker{color:var(--blue);text-transform:uppercase;letter-spacing:.22em;font-size:11.5px;font-weight:800;text-align:center}
+.kicker::after{content:"";display:block;width:54px;height:2px;background:linear-gradient(90deg,transparent,var(--blue),transparent);margin:10px auto 0}
+h2.title{font-size:29px;text-align:center;margin:14px 0 8px}
+.sub{color:var(--mut);text-align:center;max-width:540px;margin:0 auto 32px}
+@keyframes shine{from{left:-80%}to{left:130%}}
+@keyframes glowpulse{0%,100%{opacity:.5}50%{opacity:.95}}
+@keyframes risein{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-in{animation:risein .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-in.d1{animation-delay:.12s}.hero-in.d2{animation-delay:.26s}.hero-in.d3{animation-delay:.4s}
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bgfx::before,.bgfx::after{content:"";position:absolute;border-radius:50%;filter:blur(80px)}
+.bgfx::before{width:360px;height:360px;background:rgba(56,189,248,.20);top:-110px;right:-90px;animation:glowpulse 7s ease-in-out infinite}
+.bgfx::after{width:320px;height:320px;background:rgba(2,132,199,.13);bottom:-130px;left:-90px;animation:glowpulse 8s ease-in-out infinite reverse}
+.sl{transform:translateX(-70px);opacity:0}
+.sr{transform:translateX(70px);opacity:0}
+.sl,.sr{transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .8s ease}
+.sl.in,.sr.in{transform:translateX(0);opacity:1}
+.topbar{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(244,248,251,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-family:'Marcellus',serif;font-size:21px;color:var(--ink);text-decoration:none}
+.logo b{color:var(--blue);font-weight:400}
+.btn{position:relative;overflow:hidden;display:inline-block;background:linear-gradient(135deg,#0ea5e9,var(--blue));color:#fff;font-weight:800;padding:13px 26px;border-radius:12px;text-decoration:none;font-size:15px;box-shadow:0 10px 26px rgba(2,132,199,.30);border:none;cursor:pointer}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
+.btn.mini{padding:8px 15px;font-size:13px}
+/* ---------- hero com imagem integrada ---------- */
+.hero{position:relative;padding:132px 0 64px;overflow:hidden;text-align:left}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,248,251,.96) 0%,rgba(244,248,251,.88) 42%,rgba(244,248,251,.38) 72%,rgba(244,248,251,.08) 100%),linear-gradient(to top,var(--bg) 0%,transparent 26%)}
+.hero .wrap{position:relative}
+.badge{display:inline-block;background:#e0f2fe;color:#0369a1;font-weight:800;font-size:12px;letter-spacing:.05em;padding:6px 13px;border-radius:999px;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,6.4vw,45px);max-width:560px;margin:16px 0 0}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p{color:#3d5a70;max-width:460px;margin:15px 0 25px;font-size:16.5px}
+.cta-row{text-align:center}
+.selos{display:flex;gap:10px;justify-content:flex-start;flex-wrap:wrap;margin-top:26px}
+.selo{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--ink)}
+.selo i{color:var(--blue);font-style:normal}
+.grid{display:grid;gap:14px}
+@media(min-width:760px){.grid.g2{grid-template-columns:repeat(2,1fr)}.grid.g3{grid-template-columns:repeat(3,1fr)}}
+.treat{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:20px;cursor:pointer;transition:border-color .25s, box-shadow .25s;text-align:left;width:100%;font-family:inherit}
+.treat:hover{border-color:var(--blue2)}
+.treat.sel{border-color:var(--blue);box-shadow:0 12px 30px rgba(2,132,199,.16)}
+.treat h3{font-family:'Marcellus',serif;font-weight:400;font-size:19px;margin-bottom:5px}
+.treat p{color:var(--mut);font-size:14px}
+.treat .from{margin-top:10px;font-weight:800;color:var(--blue);font-size:14px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.step .n{font-family:'Marcellus',serif;font-size:29px;color:var(--blue);display:block;margin-bottom:5px}
+.step p{color:var(--mut);font-size:14px}
+.fotos{display:grid;gap:14px}
+@media(min-width:760px){.fotos{grid-template-columns:repeat(3,1fr)}}
+.fotos figure{border-radius:16px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.fotos img{width:100%;height:210px;object-fit:cover;display:block}
+.fotos figcaption{padding:11px 14px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.quote{background:linear-gradient(160deg,#0c4a6e,#0369a1);color:#fff;border-radius:20px;padding:30px 26px;text-align:center;box-shadow:0 22px 44px rgba(3,105,161,.30)}
+.quote .stars{color:var(--gold);letter-spacing:.3em;font-size:15px}
+.quote p{font-size:18.5px;font-family:'Marcellus',serif;line-height:1.45;max-width:560px;margin:12px auto}
+.quote span{color:#bae6fd;font-size:13.5px;font-weight:700}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+td,th{padding:13px 16px;text-align:left;font-size:14.5px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+td.v{text-align:right;font-weight:800;color:var(--blue);white-space:nowrap}
+.free{color:#059669!important}
+.faq{max-width:680px;margin:0 auto;display:grid;gap:10px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 18px}
+summary{cursor:pointer;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{color:var(--mut);margin-top:8px;font-size:14.5px}
+.agenda{position:fixed;left:12px;right:12px;bottom:max(12px, env(safe-area-inset-bottom));z-index:70;background:#0f2a3d;color:#fff;border-radius:16px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 18px 40px rgba(15,42,61,.4)}
+.agenda .txt{min-width:0}
+.agenda small{display:block;color:#9fc6de;font-size:12px}
+.agenda b{font-size:15px}
+.agenda a{background:#22c55e;color:#06280f;font-weight:800;padding:11px 18px;border-radius:11px;text-decoration:none;white-space:nowrap;font-size:14.5px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:34px 20px 10px}
+/* ---------- mobile ---------- */
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  section{padding:40px 0}
+  .hero{padding:104px 0 46px}
+  .hero-veil{background:linear-gradient(90deg,rgba(244,248,251,.97) 0%,rgba(244,248,251,.90) 55%,rgba(244,248,251,.55) 100%),linear-gradient(to top,var(--bg) 0%,transparent 22%)}
+  .hero h1{font-size:30px}
+  .hero p{font-size:15.5px}
+  .cta-row .btn{display:block;max-width:340px;margin:0 auto}
+  h2.title{font-size:24px}
+  td,th{padding:10px 12px;font-size:13.5px}
+  .sl{transform:translateX(-34px)}
+  .sr{transform:translateX(34px)}
+  .agenda{padding:11px 13px}
+  .agenda b{font-size:14px}
+  .agenda a{padding:10px 14px;font-size:13.5px}
+  body{padding-bottom:118px}
+  .fotos img{height:190px}
+}
+
+/* feedback de toque: profundidade (inspirado no ArcDex) */
+.btn{transition:box-shadow .1s ease,filter .1s ease}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset -5px -5px 7px -5px rgba(2,60,100,.38);transition:box-shadow .1s ease;pointer-events:none}
+.btn:active{filter:brightness(.97)}
+.btn:active::before{box-shadow:inset 5px 5px 7px -5px rgba(2,60,100,.38)}
+.agenda a{position:relative;transition:filter .1s ease}
+.agenda a::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset -4px -4px 6px -4px rgba(0,60,20,.4);transition:box-shadow .1s ease;pointer-events:none}
+.agenda a:active{filter:brightness(.96)}
+.agenda a:active::before{box-shadow:inset 4px 4px 6px -4px rgba(0,60,20,.4)}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+
+<header class="topbar">
+  <div class="wrap">
+    <!-- EDITE AQUI: nome do seu negócio (cabeçalho da página) -->
+    <a class="logo" href="#">Odonto<b>Prime</b></a>
+    <a class="btn mini" href="#agendar">Agendar avaliação</a>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="hero-bg" src="img/odonto-hero.jpg" alt="Interior moderno da clínica OdontoPrime">
+  <div class="hero-veil"></div>
+  <div class="wrap">
+    <span class="badge hero-in">Avaliação gratuita</span>
+    <h1 class="hero-in d1">Seu sorriso merece <em>esse cuidado</em></h1>
+    <p class="hero-in d2">Tratamentos modernos, sem dor e com parcelamento que cabe no bolso. Agende sua avaliação gratuita e saia com um plano completo pro seu sorriso.</p>
+    <div class="cta-row hero-in d3"><a class="btn" href="#agendar">Agendar pelo WhatsApp</a></div>
+    <div class="selos hero-in d3">
+      <span class="selo"><i>✦</i> Avaliação gratuita</span>
+      <span class="selo"><i>✦</i> Parcele em até 12x</span>
+      <span class="selo"><i>✦</i> Atendimento sem dor</span>
+    </div>
+  </div>
+</section>
+
+<section id="tratamentos">
+  <div class="wrap">
+    <p class="kicker">Tratamentos</p>
+    <h2 class="title">Toque num tratamento pra agendar</h2>
+    <p class="sub">Selecione o que você procura: a barra de agendamento aqui embaixo já se prepara com a sua escolha.</p>
+    <!-- EDITE AQUI: seus serviços e os preços "a partir de" de cada um -->
+    <div class="grid g2">
+      <button class="treat" data-t="Limpeza e prevenção"><h3>Limpeza e prevenção</h3><p>Remoção de tártaro e polimento completo pra manter o sorriso saudável o ano inteiro.</p><p class="from">a partir de R$ 150</p></button>
+      <button class="treat" data-t="Clareamento dental"><h3>Clareamento dental</h3><p>Dentes visivelmente mais brancos com técnica segura, sem sensibilidade exagerada.</p><p class="from">a partir de R$ 890</p></button>
+      <button class="treat" data-t="Implantes"><h3>Implantes</h3><p>Recupere a função e a confiança de mastigar e sorrir sem pensar duas vezes.</p><p class="from">avaliação define o plano</p></button>
+      <button class="treat" data-t="Ortodontia (aparelho)"><h3>Ortodontia</h3><p>Aparelhos fixos e alinhadores pra corrigir o sorriso com acompanhamento mensal.</p><p class="from">manutenção a partir de R$ 180/mês</p></button>
+    </div>
+  </div>
+</section>
+
+<section style="background:#eaf3f9">
+  <div class="wrap">
+    <p class="kicker">Como funciona</p>
+    <h2 class="title">Em 3 passos, sem complicação</h2>
+    <p class="sub">Da primeira mensagem ao tratamento, tudo explicado antes de você decidir.</p>
+    <div class="grid g3">
+      <div class="step"><span class="n">01</span><b>Agende a avaliação</b><p>Chame no WhatsApp e escolha o melhor horário. A avaliação é gratuita.</p></div>
+      <div class="step"><span class="n">02</span><b>Receba seu plano</b><p>Exame completo e plano de tratamento com valores fechados, sem surpresa.</p></div>
+      <div class="step"><span class="n">03</span><b>Trate no seu ritmo</b><p>Parcele e avance etapa por etapa, acompanhado pela mesma equipe.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Por dentro da clínica</p>
+    <h2 class="title">Um espaço pensado pra você relaxar</h2>
+    <p class="sub">Ambiente claro, equipamento moderno e uma equipe que te recebe pelo nome.</p>
+    <!-- EDITE AQUI: fotos da página. Para trocar, substitua os arquivos da pasta img mantendo EXATAMENTE os mesmos nomes -->
+    <div class="fotos">
+      <figure><img src="img/odonto-recepcao.jpg" alt="Recepção da clínica"><figcaption>Recepção acolhedora, sem cara de hospital</figcaption></figure>
+      <figure><img src="img/odonto-atendimento.jpg" alt="Dentista atendendo paciente"><figcaption>Atendimento cuidadoso, no seu ritmo</figcaption></figure>
+      <figure><img src="img/odonto-sorriso.jpg" alt="Sorriso de paciente após clareamento"><figcaption>O resultado que a gente busca: seu sorriso</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="quote sl">
+      <div class="stars">★★★★★</div>
+      <p>"Eu morria de medo de dentista. Aqui fiz limpeza e clareamento sem dor nenhuma — e ainda parcelei. Atendimento que trata a gente pelo nome."</p>
+      <span>Mariana S. — paciente de clareamento</span>
+    </div>
+  </div>
+</section>
+
+<section id="valores" style="background:#eaf3f9">
+  <div class="wrap">
+    <p class="kicker">Valores</p>
+    <h2 class="title">Preço claro, antes de começar</h2>
+    <p class="sub">Sem letra miúda: você sabe quanto custa antes de sentar na cadeira.</p>
+    <div class="sr" style="max-width:640px;margin:0 auto">
+      <!-- EDITE AQUI: tabela de preços dos seus serviços -->
+      <table>
+        <tr><td>Avaliação completa</td><td class="v free">GRATUITA</td></tr>
+        <tr><td>Limpeza e polimento</td><td class="v">R$ 150</td></tr>
+        <tr><td>Clareamento (sessão)</td><td class="v">R$ 890</td></tr>
+        <tr><td>Restauração</td><td class="v">a partir de R$ 220</td></tr>
+        <tr><td>Ortodontia (manutenção mensal)</td><td class="v">R$ 180</td></tr>
+        <tr><td>Implante (unidade)</td><td class="v">sob avaliação</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Dúvidas frequentes</p>
+    <h2 class="title">Perguntas de quem vai agendar</h2>
+    <p class="sub">Toque numa pergunta pra ver a resposta.</p>
+    <div class="faq">
+      <details><summary>A avaliação é realmente gratuita?</summary><p>Sim. Você faz o exame completo, recebe o plano de tratamento com valores e só decide depois, sem compromisso.</p></details>
+      <details><summary>Dá pra parcelar o tratamento?</summary><p>Sim, em até 12x no cartão. Tratamentos maiores têm condições especiais combinadas na avaliação.</p></details>
+      <details><summary>Vocês atendem em quais horários?</summary><p>De segunda a sexta, das 8h às 19h, e aos sábados das 8h às 12h — com horários de encaixe pra urgências.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer id="agendar">
+  <!-- EDITE AQUI: nome, endereço e horários do seu negócio (rodapé) -->
+  <p><b>OdontoPrime — Clínica Odontológica</b><br>
+  Rua das Flores, 123 — Centro · Seg a Sex 8h–19h · Sáb 8h–12h</p>
+</footer>
+
+<!-- EDITE AQUI: botão do WhatsApp. Troque o href="#" por https://wa.me/55DDDNUMERO (só dígitos: 55 do Brasil + seu DDD + número) e apague o trecho onclick="return false" -->
+<div class="agenda">
+  <div class="txt"><small>Você selecionou</small><b id="agenda-txt">Avaliação gratuita</b></div>
+  <a href="#" onclick="return false">Agendar agora</a>
+</div>
+
+<script>
+(function(){
+  var txt = document.getElementById('agenda-txt');
+  document.querySelectorAll('.treat').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.treat').forEach(function(x){ x.classList.remove('sel'); });
+      b.classList.add('sel');
+      txt.textContent = b.getAttribute('data-t');
+    });
+  });
+  var els = document.querySelectorAll('.sl,.sr');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(el){ el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); }
+      else if(e.intersectionRatio === 0){ e.target.classList.remove('in'); }
+    });
+  }, {threshold:[0,0.2]});
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
