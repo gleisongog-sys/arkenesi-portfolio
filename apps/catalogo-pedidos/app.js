@@ -369,7 +369,6 @@ btnFecharMenuEl.addEventListener('click',fecharMenu);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') fecharMenu(); });
 $('#menuGuia').addEventListener('click',()=>{ fecharMenu(); abrirGuia(); });
 $('#menuAjustes').addEventListener('click',()=>{ fecharMenu(); irPara('ajustes'); });
-$('#btnIrGuia').addEventListener('click',abrirGuia);
 $('#btnVoltarGuia').addEventListener('click',()=>irPara(viewAnterior));
 $('#buscaItem').addEventListener('input',renderCardapio);
 $('#pedTaxa').addEventListener('input',renderPedido);
