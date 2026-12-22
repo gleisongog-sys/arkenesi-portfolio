@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f86c6">
+<title>Meu Bebê · Primeiro Ano — Arkenesi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>try{var _d=JSON.parse(localStorage.getItem('arkenesi_meubebe_v1'));var _t=_d&&_d.biz&&_d.biz.tema;document.documentElement.setAttribute('data-tema',_t==='escuro'?'escuro':_t==='claro'?'claro':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'));}catch(_){}</script>
+</head>
+<body>
+<header class="topo">
+  <div class="menu-wrap">
+    <button type="button" class="btn-menu" id="btnMenuTopo" aria-label="Menu" aria-haspopup="dialog" aria-controls="menuTopo" aria-expanded="false">☰</button>
+  </div>
+  <div class="marca">
+    <div class="logo" id="logoBox">MB</div>
+    <div class="marca-txt">
+      <h1 id="bizName">Meu Bebê</h1>
+      <p id="nomeBebe">Alice Prado</p>
+    </div>
+  </div>
+  <button class="btn ghost" id="btnNovoRegistroTopo">+ Registro</button>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" hidden></div>
+<aside class="menu-lateral" id="menuTopo" hidden role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="menu-lateral-head">
+    <span>Menu</span>
+    <button type="button" class="menu-fechar" id="btnFecharMenu" aria-label="Fechar menu">×</button>
+  </div>
+  <nav class="menu-lateral-nav" aria-label="Menu principal">
+    <button type="button" class="menu-item" id="menuGuia">Guia</button>
+    <button type="button" class="menu-item" id="menuAjustes">Ajustes</button>
+  </nav>
+</aside>
+
+<main>
+  <!-- INÍCIO -->
+  <section class="view ativa" id="view-inicio">
+    <div class="card" id="inicioCabecalho"></div>
+    <div id="inicioMarcos"></div>
+    <h2 class="titulo-view">Hoje até agora</h2>
+    <div id="inicioHoje" class="lista"></div>
+  </section>
+
+  <!-- DIA A DIA -->
+  <section class="view" id="view-diaadia">
+    <h2 class="titulo-view">Registrar agora</h2>
+    <div class="card form">
+      <div class="seg seg-tema" id="segTipo" style="flex-wrap:wrap"></div>
+      <label>Detalhe (opcional) <input id="regDetalhe" placeholder="Ex.: 120 ml, soneca de 40 min, fralda com cocô"></label>
+      <button class="btn bloco" id="btnRegistrar">Registrar com o horário de agora</button>
+    </div>
+    <h2 class="titulo-view">Registros</h2>
+    <div id="listaRegistros" class="lista"></div>
+  </section>
+
+  <!-- CONSULTAS E MEDIDAS -->
+  <section class="view" id="view-consultas">
+    <h2 class="titulo-view">Medidas</h2>
+    <button class="btn bloco" id="btnNovaMedida" style="margin:0 0 12px">+ Nova medida</button>
+    <div id="listaMedidas" class="lista"></div>
+    <h2 class="titulo-view">Consultas ao pediatra</h2>
+    <button class="btn bloco" id="btnNovaConsulta" style="margin:0 0 12px">+ Nova consulta</button>
+    <div id="listaConsultas" class="lista"></div>
+  </section>
+
+  <!-- MOMENTOS -->
+  <section class="view" id="view-momentos">
+    <button class="btn bloco" id="btnNovoMomento" style="margin:0 0 12px">+ Novo momento</button>
+    <div id="listaMomentos" class="lista"></div>
+  </section>
+
+  <!-- MARCOS -->
+  <section class="view" id="view-marcos">
+    <h2 class="titulo-view">Marcos do primeiro ano</h2>
+    <div id="listaMarcos" class="lista"></div>
+    <button class="btn bloco" id="btnRelatorio" style="margin-top:12px">Imprimir o resumo do primeiro ano</button>
+  </section>
+
+  <!-- GUIA -->
+  <section class="view" id="view-guia">
+    <button class="btn ghost" type="button" id="btnVoltarGuia">‹ Voltar</button>
+    <h2 class="titulo-view" style="margin-top:14px">Guia</h2>
+    <div class="card">
+      <p><strong>Este é o diário do primeiro ano do seu bebê, feito para você.</strong> Ele guarda, num só lugar e só neste aparelho, a rotina do dia a dia, as medidas, as consultas, os momentos com foto e os marcos de cada fase: vacinas e desenvolvimento.</p>
+      <p style="margin-top:10px">A idade do bebê é calculada sozinha a partir da data de nascimento, que você informa nos Ajustes.</p>
+    </div>
+
+    <h2 class="titulo-view">Como usar</h2>
+    <div class="card">
+      <ol class="passos">
+        <li><strong>Preencha o perfil</strong>: em Ajustes → Perfil do bebê, coloque nome, nascimento, peso e altura de quando nasceu, pediatra e convênio.</li>
+        <li><strong>Registre o dia a dia com um toque</strong>: mamada, mamadeira, soneca, fralda, banho ou remédio entram com o horário de agora na aba Dia a dia. É o que salva nas madrugadas.</li>
+        <li><strong>Anote as medidas</strong>: pesou ou mediu em casa ou na consulta, registre na aba Consultas. O crescimento fica em ordem.</li>
+        <li><strong>Guarde as consultas</strong>: as orientações do pediatra ficam escritas, sem depender da memória, junto da data da próxima consulta.</li>
+        <li><strong>Salve os momentos</strong>: primeiro sorriso, primeiro dentinho, primeira palavrinha, com foto e data, na aba Momentos.</li>
+        <li><strong>Acompanhe os marcos</strong>: vacinas e desenvolvimento aparecem na aba Marcos com a janela de meses certa. Fez, é só marcar.</li>
+        <li><strong>Leve o resumo impresso</strong>: na aba Marcos, o botão de imprimir monta uma folha com medidas e consultas para a próxima visita ao pediatra.</li>
+      </ol>
+    </div>
+
+    <h2 class="titulo-view">Dicas práticas</h2>
+    <div class="card">
+      <ul class="dicas">
+        <li>Faça backup de tempos em tempos em Ajustes → Dados e guarde o arquivo: ele traz de volta tudo, inclusive as fotos dos momentos.</li>
+        <li>O registro rápido do Dia a dia usa o horário do toque: se foi há pouco, anote o detalhe no campo de texto.</li>
+        <li>Este app não substitui o pediatra: qualquer sinal diferente no bebê, fale com ele.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- AJUSTES -->
+  <section class="view" id="view-ajustes">
+    <h2 class="titulo-view">Perfil do bebê</h2>
+    <form id="formPerfil" class="card form">
+      <label>Seu nome (mãe ou responsável) <input id="pfMae"></label>
+      <label>Nome do bebê <input id="pfBebe" required></label>
+      <div class="grid2">
+        <label>Nascimento <input type="date" id="pfNasc" required></label>
+        <label>Hora do nascimento <input type="time" id="pfHora"></label>
+      </div>
+      <div class="grid2">
+        <label>Peso ao nascer (kg) <input type="number" id="pfPesoNasc" step="0.01" min="0"></label>
+        <label>Altura ao nascer (cm) <input type="number" id="pfAltNasc" step="0.5" min="0"></label>
+      </div>
+      <div class="grid2">
+        <label>Perímetro ao nascer (cm) <input type="number" id="pfPerNasc" step="0.1" min="0"></label>
+        <label>Tipo sanguíneo <input id="pfSangue" placeholder="Ex.: O+"></label>
+      </div>
+      <label>Pediatra <input id="pfPediatra"></label>
+      <label>Convênio <input id="pfConvenio"></label>
+      <label>Observações <textarea id="pfObs" rows="2"></textarea></label>
+      <button class="btn bloco" type="submit">Salvar perfil</button>
+    </form>
+
+    <h2 class="titulo-view">Personalizar o app</h2>
+    <form id="formBiz" class="card form">
+      <label>Nome do app <input id="bizNomeInput" required></label>
+      <label>Cor principal <input type="color" id="bizCorInput"></label>
+      <div class="swatches" id="swatches"></div>
+      <button class="btn bloco" type="submit">Salvar personalização</button>
+    </form>
+
+    <h2 class="titulo-view">Aparência</h2>
+    <div class="card">
+      <div class="seg seg-tema" id="segTema">
+        <button type="button" class="seg-btn" data-tema="auto">Automático</button>
+        <button type="button" class="seg-btn" data-tema="claro">Claro</button>
+        <button type="button" class="seg-btn" data-tema="escuro">Escuro</button>
+      </div>
+      <p class="muted" style="margin-top:10px">No modo automático, o app acompanha a aparência do aparelho.</p>
+    </div>
+
+    <h2 class="titulo-view">Dados</h2>
+    <div class="card stack">
+      <p class="muted">Tudo fica salvo neste aparelho. Faça backup para trocar de celular sem perder nada.</p>
+      <button class="btn bloco" id="btnBackup">Baixar backup (JSON)</button>
+      <label class="btn bloco ghost filelabel">Restaurar backup <input type="file" id="fileRestore" accept=".json" hidden></label>
+      <button class="btn bloco perigo" id="btnReset">Apagar tudo e voltar à demonstração</button>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <button data-view="inicio" class="ativa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 17 3.5 13.6 3.5 9.9A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.9c0 3.7-2.9 7.1-8.5 10.8z"/></svg><span>Início</span></button>
+  <button data-view="diaadia"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Dia a dia</span></button>
+  <button data-view="consultas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5h15"/><path d="M16.9 4.1a1.9 1.9 0 0 1 2.7 2.7L8.2 18.2l-3.4.9.9-3.4z"/></svg><span>Consultas</span></button>
+  <button data-view="momentos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m5 17.5 4.5-4 3 2.6 2.7-2.3 3.8 3.7"/></svg><span>Momentos</span></button>
+  <button data-view="marcos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v15.5a.5.5 0 0 0 .5.5H20"/><path d="m5.5 15 4.2-4.5 3 2.8 5.6-5.8"/><path d="M14.6 7.3h3.7v3.7"/></svg><span>Marcos</span></button>
+</nav>
+
+<!-- MODAL MEDIDA -->
+<dialog id="dlgMedida">
+  <form method="dialog" class="form" id="formMedida">
+    <h3 id="dlgMedidaTitulo">Nova medida</h3>
+    <input type="hidden" id="mdId">
+    <label>Data <input type="date" id="mdData" required></label>
+    <div class="grid2">
+      <label>Peso (kg) <input type="number" id="mdPeso" step="0.01" min="0"></label>
+      <label>Altura (cm) <input type="number" id="mdAltura" step="0.1" min="0"></label>
+    </div>
+    <label>Perímetro da cabeça (cm) <input type="number" id="mdPerimetro" step="0.1" min="0"></label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirMedida" hidden>Excluir medida</button>
+  </form>
+</dialog>
+
+<!-- MODAL CONSULTA -->
+<dialog id="dlgConsulta">
+  <form method="dialog" class="form" id="formConsulta">
+    <h3 id="dlgConsultaTitulo">Nova consulta</h3>
+    <input type="hidden" id="csId">
+    <label>Data <input type="date" id="csData" required></label>
+    <label>Orientações e notas <textarea id="csObs" rows="3"></textarea></label>
+    <label>Próxima consulta <input type="date" id="csProxima"></label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirConsulta" hidden>Excluir consulta</button>
+  </form>
+</dialog>
+
+<!-- MODAL MOMENTO -->
+<dialog id="dlgMomento">
+  <form method="dialog" class="form" id="formMomento">
+    <h3 id="dlgMomentoTitulo">Novo momento</h3>
+    <input type="hidden" id="moId">
+    <div>
+      <span class="rotulo-campo">Foto do momento</span>
+      <div class="logo-edit">
+        <img id="moFotoPreview" class="foto-prev" alt="" hidden>
+        <div class="logo-edit-acoes">
+          <label class="btn ghost mini filelabel">Escolher da galeria <input type="file" id="fileFotoMo" accept="image/*" hidden></label>
+          <button class="btn perigo mini" type="button" id="btnRemoverFotoMo" hidden>Remover foto</button>
+        </div>
+      </div>
+    </div>
+    <label>Título do momento <input id="moTitulo" required placeholder="Ex.: Primeiro sorriso"></label>
+    <label>Data <input type="date" id="moData" required></label>
+    <label>O que aconteceu <textarea id="moObs" rows="3"></textarea></label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirMomento" hidden>Excluir momento</button>
+  </form>
+</dialog>
+
+<div id="relatorioPrint"></div>
+<div id="toast"></div>
+<script src="licenca.js"></script>
+<script src="loja.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
