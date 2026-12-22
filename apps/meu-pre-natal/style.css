@@ -214,7 +214,7 @@ option{background:var(--card);color:var(--texto)}
 .atraso-linha .nome,.atraso-linha .sub,
 #evoLista .linha-flex>span:first-child,
 #alPontos .linha-flex>span:first-child,
-#alMetricas .nome,#alMetricas .sub{white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%)}
+#alMetricas .nome,#alMetricas .sub{white-space:nowrap;overflow:hidden;}
 #listaRegistros .linha-flex>div,.atraso-linha>div,
 #alMetricas .linha-flex>div:first-child{min-width:0}
 #listaMetas .linha-flex>.nome,#alMetas .linha-flex>.nome,
@@ -287,8 +287,8 @@ body.menu-aberto{overflow:hidden}
 .marca{flex:1 1 auto;min-width:0;gap:10px}
 .marca-txt{flex:1;min-width:0}
 .logo{width:38px;height:38px;border-radius:11px;font-size:15px;font-weight:700;box-shadow:inset 0 0 0 1px rgba(255,255,255,.32),0 4px 10px -6px rgba(0,0,0,.3)}
-.topo h1{font-size:17px;font-weight:700;letter-spacing:-.1px;text-overflow:clip;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%)}
-.topo p{font-size:10px;font-weight:600;letter-spacing:1.2px;white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%)}
+.topo h1{font-size:17px;font-weight:700;letter-spacing:-.1px;text-overflow:ellipsis;}
+.topo p{font-size:10px;font-weight:600;letter-spacing:1.2px;white-space:nowrap;overflow:hidden;}
 .topo .btn{flex:none;white-space:nowrap;font-size:14px;font-weight:600;padding:9px 13px;min-height:44px;border-radius:11px}
 .btn-menu{width:44px;height:44px;min-width:44px;border-radius:11px;border-width:1px;background:rgba(255,255,255,.12);font-size:18px}
 /* --- Tipografia e componentes na escala refinada --- */
