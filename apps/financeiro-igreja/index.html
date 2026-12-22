@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b45309">
+<title>Igreja e Comunidade — Arkenesi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>try{var _d=JSON.parse(localStorage.getItem('arkenesi_igreja_v1'));var _t=_d&&_d.biz&&_d.biz.tema;document.documentElement.setAttribute('data-tema',_t==='escuro'?'escuro':_t==='claro'?'claro':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'));}catch(_){}</script>
+</head>
+<body>
+<header class="topo">
+  <button type="button" class="btn-menu" id="btnMenuTopo" aria-label="Menu" aria-haspopup="true" aria-expanded="false">☰</button>
+  <div class="marca">
+    <div class="logo" id="logoBox">TC</div>
+    <div class="marca-txt">
+      <h1 id="bizName">Tesouraria da Comunidade</h1>
+      <p>Igrejas e comunidades</p>
+    </div>
+  </div>
+  <button class="btn ghost" id="btnNovoTopo">+ Lançar</button>
+</header>
+
+<!-- MENU LATERAL (gaveta da esquerda): Guia e Ajustes -->
+<div class="gaveta-fundo" id="gavetaFundo"></div>
+<aside class="gaveta" id="menuTopo" aria-label="Menu">
+  <div class="gaveta-cab">
+    <strong>Menu</strong>
+    <button type="button" class="gaveta-fechar" id="btnFecharMenu" aria-label="Fechar menu">✕</button>
+  </div>
+  <button type="button" class="menu-item" id="menuGuia"><span class="menu-ico" aria-hidden="true">📖</span>Guia</button>
+  <button type="button" class="menu-item" id="menuAjustes"><span class="menu-ico" aria-hidden="true">⚙️</span>Ajustes</button>
+</aside>
+
+<main>
+  <!-- RESUMO -->
+  <section class="view ativa" id="view-resumo">
+    <div class="mes-nav">
+      <button class="btn ghost mes-btn" id="btnMesAnt" aria-label="Mês anterior">‹</button>
+      <strong id="mesLabel">Mês</strong>
+      <button class="btn ghost mes-btn" id="btnMesProx" aria-label="Próximo mês">›</button>
+    </div>
+    <div class="card saldo-card">
+      <div class="muted">Saldo do mês</div>
+      <div class="saldo-valor" id="resumoSaldo">R$ 0,00</div>
+      <div class="grid2" style="margin-top:10px">
+        <div><div class="muted">Receitas</div><div class="valor-pos" id="resumoReceitas">R$ 0,00</div></div>
+        <div><div class="muted">Despesas</div><div class="valor-neg" id="resumoDespesas">R$ 0,00</div></div>
+      </div>
+    </div>
+    <div class="card intro-card">
+      <strong>Comece aqui</strong>
+      <p class="muted" style="margin:4px 0 2px">Novo no app? Em poucos minutos você aprende a lançar, acompanhar e planejar seu dinheiro.</p>
+      <button class="btn bloco" id="btnAjudaResumo">Como usar o app</button>
+    </div>
+
+    <h2 class="titulo-view">Fluxo projetado — próximos 30 dias</h2>
+    <div class="card" id="fluxoCard">
+      <div class="grid2">
+        <div><div class="muted">Saldo atual</div><div class="valor-pos" id="fluxoSaldoAtual" style="color:inherit">R$ 0,00</div></div>
+        <div><div class="muted">Saldo projetado</div><div id="fluxoProjetado" style="font-size:18px;font-weight:800">R$ 0,00</div></div>
+        <div><div class="muted">A receber (30 dias)</div><div class="valor-pos" id="fluxoReceber">R$ 0,00</div></div>
+        <div><div class="muted">A pagar (30 dias)</div><div class="valor-neg" id="fluxoPagar">R$ 0,00</div></div>
+      </div>
+      <div id="fluxoAlerta"></div>
+      <div id="fluxoItens"></div>
+    </div>
+
+    <div id="resumoRecorrencias"></div>
+    <div id="resumoVencidas"></div>
+
+    <h2 class="titulo-view">Despesas por categoria</h2>
+    <div class="card" id="graficoCategorias"></div>
+
+    <h2 class="titulo-view">Orçamento por categoria</h2>
+    <button class="btn bloco" id="btnNovoOrcamento" style="margin-top:0">+ Definir limite</button>
+    <div id="orcamentoLista" class="lista" style="margin-top:10px"></div>
+
+    <h2 class="titulo-view">Últimos 6 meses</h2>
+    <div class="card" id="comparativoLista"></div>
+
+    <h2 class="titulo-view">Próximos vencimentos (7 dias)</h2>
+    <div id="resumoProximos" class="lista"></div>
+  </section>
+
+  <!-- LANÇAMENTOS -->
+  <section class="view" id="view-lancamentos">
+    <div class="linha-controles">
+      <input type="search" id="filtroBusca" placeholder="Buscar por descrição…" aria-label="Buscar lançamentos">
+    </div>
+    <div class="linha-controles">
+      <input type="month" id="filtroMes">
+      <select id="filtroTipo">
+        <option value="todos">Todos</option>
+        <option value="receita">Receitas</option>
+        <option value="despesa">Despesas</option>
+      </select>
+      <select id="filtroCategoria">
+        <option value="todas">Categorias</option>
+      </select>
+      <button class="btn" id="btnNovoLanc">+ Novo</button>
+    </div>
+    <div class="linha-controles">
+      <button class="btn ghost bloco" id="btnExportarCSV" style="margin-top:0">⬇ Exportar CSV do período</button>
+    </div>
+    <div class="card" id="totaisFiltro"></div>
+    <div id="listaLancamentos" class="lista" style="margin-top:10px"></div>
+  </section>
+
+  <!-- CONTAS -->
+  <section class="view" id="view-contas">
+    <div class="linha-controles">
+      <button class="btn bloco" id="btnNovaConta" style="margin-top:0">+ Nova conta</button>
+    </div>
+    <div id="listaContas" class="lista"></div>
+  </section>
+
+  <!-- METAS -->
+  <section class="view" id="view-metas">
+    <div class="linha-controles">
+      <button class="btn bloco" id="btnNovaMeta" style="margin-top:0">+ Nova meta</button>
+    </div>
+    <div id="listaMetas" class="lista"></div>
+  </section>
+
+  <!-- AJUSTES -->
+  <section class="view" id="view-ajustes">
+    <h2 class="titulo-view">Personalizar o app</h2>
+    <form id="formBiz" class="card form">
+      <div class="logo-edit">
+        <div class="logo-preview" id="logoPreview">TC</div>
+        <div class="logo-acoes">
+          <label class="btn ghost mini filelabel">Escolher foto da galeria <input type="file" id="fileLogo" accept="image/*" hidden></label>
+          <button type="button" class="btn ghost mini" id="btnRemoverLogo" hidden>Remover logomarca</button>
+        </div>
+      </div>
+      <p class="muted">A logomarca aparece no cabeçalho do app. A foto é escolhida do armazenamento do aparelho e reduzida automaticamente.</p>
+      <label>Nome exibido <input id="bizNomeInput" required></label>
+      <label>Iniciais da logo (1-2 letras) <input id="bizLogoInput" maxlength="2"></label>
+      <label>Cor principal <input type="color" id="bizCorInput"></label>
+      <div class="swatches" id="swatches"></div>
+      <button class="btn bloco" type="submit">Salvar personalização</button>
+    </form>
+    <h2 class="titulo-view">Aparência</h2>
+    <div class="card">
+      <div class="seg seg-tema" id="segTema">
+        <button type="button" class="seg-btn" data-tema="auto">Automático</button>
+        <button type="button" class="seg-btn" data-tema="claro">Claro</button>
+        <button type="button" class="seg-btn" data-tema="escuro">Escuro</button>
+      </div>
+      <p class="muted" style="margin-top:10px">No modo automático, o app acompanha a aparência do aparelho.</p>
+    </div>
+    <h2 class="titulo-view">Dados</h2>
+    <div class="card stack">
+      <p class="muted">Os dados ficam salvos neste aparelho. Faça backup para trocar de celular sem perder nada.</p>
+      <button class="btn bloco" id="btnBackup">Baixar backup (JSON)</button>
+      <label class="btn bloco ghost filelabel">Restaurar backup <input type="file" id="fileRestore" accept=".json" hidden></label>
+      <button class="btn bloco perigo" id="btnReset">Apagar tudo e voltar à demonstração</button>
+    </div>
+  </section>
+
+  <!-- COMO USAR -->
+  <section class="view" id="view-ajuda">
+    <button class="btn ghost" id="btnVoltarAjuda">‹ Voltar</button>
+    <h2 class="titulo-view" style="margin-top:14px">Como usar o Financeiro</h2>
+    <div class="card">
+      <p>Este app é o seu caderno de dinheiro, pessoal ou do seu MEI: ele organiza o que entra, o que sai, o que você tem a pagar e a receber, e quanto falta para as suas metas. Tudo fica salvo no seu aparelho e funciona sem internet.</p>
+    </div>
+
+    <h2 class="titulo-view">Primeiros passos</h2>
+    <div class="card">
+      <ol class="ajuda-passos">
+        <li><strong>Deixe o app com a sua cara:</strong> em Ajustes, coloque seu nome ou o do seu negócio, escolha uma cor e, se quiser, adicione sua logomarca.</li>
+        <li><strong>Lance o que entrou e o que saiu:</strong> toque em "+ Lançar" e registre receitas e despesas do dia a dia.</li>
+        <li><strong>Cadastre suas contas fixas:</strong> na aba Contas, anote aluguel, internet, energia e o que mais se repete — e marque "Todo mês" nas contas recorrentes.</li>
+        <li><strong>Defina limites de gasto:</strong> no Resumo, em "Orçamento por categoria", coloque um teto para Mercado, Transporte e outras categorias.</li>
+        <li><strong>Crie uma meta:</strong> na aba Metas, defina um objetivo e vá fazendo aportes quando sobrar.</li>
+      </ol>
+    </div>
+
+    <h2 class="titulo-view">Cada área do app</h2>
+    <div class="card">
+      <div class="ajuda-area"><strong>Resumo</strong><span class="muted">A foto do seu mês: saldo, receitas e despesas, despesas por categoria, contas vencidas e os vencimentos dos próximos dias.</span></div>
+      <div class="ajuda-area"><strong>Lançamentos</strong><span class="muted">Tudo que entrou e saiu, mês a mês. Use a busca e os filtros para achar qualquer valor, e exporte em CSV para abrir numa planilha ou mandar para o contador.</span></div>
+      <div class="ajuda-area"><strong>Contas</strong><span class="muted">O que você tem a pagar e a receber, com data de vencimento. Quando pagar ou receber, toque em "Marcar paga": o valor entra automaticamente nos lançamentos.</span></div>
+      <div class="ajuda-area"><strong>Recorrências</strong><span class="muted">Salário, aluguel, assinaturas: cadastre uma vez escolhendo "Todo mês" ou "Toda semana". Quando a data chegar, o app mostra o aviso no Resumo e você lança com 1 toque — sem precisar digitar tudo de novo.</span></div>
+      <div class="ajuda-area"><strong>Fluxo projetado</strong><span class="muted">No Resumo, ele mostra quanto você deve ter daqui a 30 dias, somando o saldo de hoje com tudo que vai entrar e sair. Se a conta não fechar, aparece um alerta em vermelho.</span></div>
+      <div class="ajuda-area"><strong>Orçamentos</strong><span class="muted">Um limite mensal para cada categoria de despesa, com uma barrinha de uso. Passou de 85%, ele avisa; estourou, fica vermelho.</span></div>
+      <div class="ajuda-area"><strong>Metas</strong><span class="muted">Seus objetivos com valor alvo: viagem, reserva, equipamento. Registre aportes e acompanhe a barrinha até completar.</span></div>
+      <div class="ajuda-area"><strong>Ajustes</strong><span class="muted">Personalização (nome, cor e logomarca), aparência clara ou escura e o backup dos seus dados.</span></div>
+    </div>
+
+    <h2 class="titulo-view">Dicas práticas</h2>
+    <div class="card">
+      <div class="ajuda-area"><strong>Marque "Pendente" no que ainda não caiu.</strong><span class="muted"> No fluxo projetado, o saldo atual só conta o que já foi pago ou recebido — assim a previsão não mente.</span></div>
+      <div class="ajuda-area"><strong>Faça backup de vez em quando.</strong><span class="muted"> Em Ajustes → Dados, baixe o arquivo e guarde num lugar seguro. Se trocar de celular, é ele que traz tudo de volta.</span></div>
+      <div class="ajuda-area"><strong>Confira o Resumo toda semana.</strong><span class="muted"> Dois minutos olhando vencidas, orçamentos e a projeção evitam a surpresa no fim do mês.</span></div>
+      <div class="ajuda-area"><strong>Prefere tela escura?</strong><span class="muted"> Em Ajustes → Aparência, escolha o modo escuro ou deixe no automático, seguindo o aparelho.</span></div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <button data-view="resumo" class="ativa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5V19a1 1 0 0 0 1 1h15.5"/><path d="M8.5 16.5v-4.5M12.5 16.5V8M16.5 16.5v-6.5"/></svg><span>Resumo</span></button>
+  <button data-view="lancamentos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v17.2l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3L6 20.2z"/><path d="M9.2 8h5.6M9.2 12h5.6"/></svg><span>Lançamentos</span></button>
+  <button data-view="contas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h4.5"/><path d="M9 13h6M9 16.8h6"/></svg><span>Contas</span></button>
+  <button data-view="metas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.9"/><circle cx="12" cy="12" r="1.1"/></svg><span>Metas</span></button>
+</nav>
+
+<!-- MODAL LANÇAMENTO -->
+<dialog id="dlgLancamento">
+  <form method="dialog" class="form" id="formLancamento">
+    <h3 id="dlgLancTitulo">Novo lançamento</h3>
+    <input type="hidden" id="lcId">
+    <label>Tipo
+      <select id="lcTipo">
+        <option value="receita">Receita</option>
+        <option value="despesa">Despesa</option>
+      </select>
+    </label>
+    <label>Descrição <input id="lcDescricao" required></label>
+    <label>Categoria
+      <select id="lcCategoria"></select>
+    </label>
+    <div class="grid2">
+      <label>Valor (R$) <input type="number" id="lcValor" min="0" step="0.01" required></label>
+      <label>Data <input type="date" id="lcData" required></label>
+    </div>
+    <label>Status
+      <select id="lcPago">
+        <option value="true">Pago / Recebido</option>
+        <option value="false">Pendente</option>
+      </select>
+    </label>
+    <label>Repetir
+      <select id="lcRecorrencia">
+        <option value="nao">Não se repete</option>
+        <option value="mensal">Todo mês</option>
+        <option value="semanal">Toda semana</option>
+      </select>
+    </label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirLc" hidden>Excluir lançamento</button>
+  </form>
+</dialog>
+
+<!-- MODAL CONTA -->
+<dialog id="dlgConta">
+  <form method="dialog" class="form" id="formConta">
+    <h3 id="dlgContaTitulo">Nova conta</h3>
+    <input type="hidden" id="ctId">
+    <label>Tipo
+      <select id="ctTipo">
+        <option value="pagar">A pagar</option>
+        <option value="receber">A receber</option>
+      </select>
+    </label>
+    <label>Descrição <input id="ctDescricao" required></label>
+    <div class="grid2">
+      <label>Valor (R$) <input type="number" id="ctValor" min="0" step="0.01" required></label>
+      <label>Vencimento <input type="date" id="ctData" required></label>
+    </div>
+    <label>Recorrência
+      <select id="ctRecorrente">
+        <option value="nao">Não se repete</option>
+        <option value="mensal">Todo mês</option>
+        <option value="semanal">Toda semana</option>
+      </select>
+    </label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirCt" hidden>Excluir conta</button>
+  </form>
+</dialog>
+
+<!-- MODAL META -->
+<dialog id="dlgMeta">
+  <form method="dialog" class="form" id="formMeta">
+    <h3 id="dlgMetaTitulo">Nova meta</h3>
+    <input type="hidden" id="mtId">
+    <label>Nome <input id="mtNome" required></label>
+    <div class="grid2">
+      <label>Valor alvo (R$) <input type="number" id="mtAlvo" min="0" step="0.01" required></label>
+      <label>Já guardado (R$) <input type="number" id="mtGuardado" min="0" step="0.01" value="0"></label>
+    </div>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirMt" hidden>Excluir meta</button>
+  </form>
+</dialog>
+
+<!-- MODAL ORÇAMENTO -->
+<dialog id="dlgOrcamento">
+  <form method="dialog" class="form" id="formOrcamento">
+    <h3 id="dlgOrcTitulo">Definir limite</h3>
+    <input type="hidden" id="orcId">
+    <label>Categoria
+      <select id="orcCategoria"></select>
+    </label>
+    <label>Limite mensal (R$) <input type="number" id="orcLimite" min="0" step="0.01" required></label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirOrc" hidden>Excluir limite</button>
+  </form>
+</dialog>
+
+<div id="toast"></div>
+<script src="licenca.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
