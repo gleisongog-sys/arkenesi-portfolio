@@ -423,3 +423,7 @@ main>*:first-child,.view>*:first-child,#fluxo>*:first-child,#loginBox>*:first-ch
 #alertaContas:empty+.secao-head{margin-top:0}
 #alertaContas:empty+.secao-head .titulo-view{margin-top:0}
 #alertaContas:empty+.secao-head .btn{margin-top:0}
+
+/* Confirmação de ação destrutiva (padrão da linha) */
+.confirmar-acoes{justify-content:space-between}
+#dlgConfirmarAcao p{margin:2px 0 6px}
