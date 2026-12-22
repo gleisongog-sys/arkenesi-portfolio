@@ -427,7 +427,6 @@ btnFecharMenuEl.addEventListener('click',fecharMenu);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') fecharMenu(); });
 $('#menuGuia').addEventListener('click',()=>{ fecharMenu(); abrirGuia(); });
 $('#menuAjustes').addEventListener('click',()=>{ fecharMenu(); ativarView('ajustes'); });
-$('#btnIrGuia').addEventListener('click',abrirGuia);
 $('#btnVoltarGuia').addEventListener('click',()=>ativarView(viewAnterior));
 $('#btnNovoCliente').addEventListener('click',()=>abrirCliente(null));
 $('#btnNovoServico').addEventListener('click',()=>abrirSimples('servico',null));
