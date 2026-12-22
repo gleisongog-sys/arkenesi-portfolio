@@ -337,3 +337,7 @@ input,select,textarea{padding-top:12px;padding-bottom:12px}
 .atraso-linha>div:first-child{flex:1 1 auto;min-width:0}
 #listaRegistros .linha-flex>div:first-child,#listaMetas .linha-flex>div:first-child,#alMetas .linha-flex>div:first-child{flex:1 1 auto;min-width:0}
 #evoLista .linha-flex>span:first-child,#alPontos .linha-flex>span:first-child{flex:1 1 auto;min-width:0}
+
+/* Auditoria do fade (21/12/2026): spans internos esticam até o fim do espaço. */
+#listaPessoas .pessoa-id .nome{flex:1 1 auto;min-width:0}
+#listaMetas .linha-flex>.nome,#alMetas .linha-flex>.nome{flex:1 1 auto;min-width:0}
