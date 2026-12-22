@@ -250,7 +250,7 @@ $('#formAgendamento').addEventListener('submit',e=>{
   if(id){ Object.assign(db.appointments.find(a=>a.id===id),dados); } else { db.appointments.push({id:uid(),...dados}); }
   save(); $('#dlgAgendamento').close(); $('#dataAgenda').value=dados.data; renderAgenda(); toast('Agendamento salvo.');
 });
-$('#btnExcluirAg').addEventListener('click',()=>{ db.appointments=db.appointments.filter(a=>a.id!==$('#agId').value); save(); $('#dlgAgendamento').close(); renderAgenda(); toast('Agendamento excluído.'); });
+$('#btnExcluirAg').addEventListener('click',async ()=>{ if(!await confirmarAcao('Excluir este agendamento?', 'Excluir')) return; db.appointments=db.appointments.filter(a=>a.id!==$('#agId').value); save(); $('#dlgAgendamento').close(); renderAgenda(); toast('Agendamento excluído.'); });
 $('#btnReceberDlg').addEventListener('click',()=>{ const id=$('#agId').value; $('#dlgAgendamento').close(); abrirReceber(id); });
 
 /* ------- Recebimento: concluir o atendimento e lançar no caixa ------- */
@@ -381,7 +381,7 @@ $('#formAluno').addEventListener('submit',e=>{
   if(id) Object.assign(db.clients.find(c=>c.id===id),dados); else db.clients.push({id:uid(),...dados});
   save(); $('#dlgAluno').close(); renderAlunos(); renderAgenda(); toast('Aluno salvo.');
 });
-$('#btnExcluirCl').addEventListener('click',()=>{ db.clients=db.clients.filter(c=>c.id!==$('#clId').value); save(); $('#dlgAluno').close(); renderAlunos(); toast('Aluno excluído.'); });
+$('#btnExcluirCl').addEventListener('click',async ()=>{ if(!await confirmarAcao('Excluir este aluno?', 'Excluir')) return; db.clients=db.clients.filter(c=>c.id!==$('#clId').value); save(); $('#dlgAluno').close(); renderAlunos(); toast('Aluno excluído.'); });
 
 /* ------- Serviço / Profissional ------- */
 function abrirSimples(tipo,id){
@@ -400,7 +400,7 @@ $('#formSimples').addEventListener('submit',e=>{
     if(id) Object.assign(db.pros.find(p=>p.id===id),dados); else db.pros.push({id:uid(),...dados}); }
   save(); $('#dlgSimples').close(); renderServicos(); toast('Salvo.');
 });
-$('#btnExcluirSm').addEventListener('click',()=>{
+$('#btnExcluirSm').addEventListener('click',async ()=>{ if(!await confirmarAcao('Excluir este registro?', 'Excluir')) return;
   const tipo=$('#smTipo').value, id=$('#smId').value;
   if(tipo==='servico') db.services=db.services.filter(s=>s.id!==id); else db.pros=db.pros.filter(p=>p.id!==id);
   save(); $('#dlgSimples').close(); renderServicos(); toast('Excluído.');
@@ -505,7 +505,7 @@ $('#fileRestore').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
   f.text().then(t=>{ try{ const bruto=JSON.parse(t); const novo=bruto.agenda||bruto; if(!novo.biz||!Array.isArray(novo.clients)) throw 0; db=novo; normalizarCaixa(); save(); if(bruto.loja&&bruto.loja.disponibilidade) LojaDB.saveLoja(bruto.loja); renderTudo(); toast('Backup restaurado.'); }catch(_){ toast('Arquivo de backup inválido.'); } });
 });
-$('#btnReset').addEventListener('click',()=>{ if(confirm('Apagar todos os dados e voltar à demonstração?')){ logoTemp=undefined; localStorage.removeItem(KEY); LojaDB.resetLoja(); load(); $('#dataAgenda').value=hoje(); renderTudo(); toast('Demonstração restaurada.'); } });
+$('#btnReset').addEventListener('click',async ()=>{ if(await confirmarAcao('Apagar todos os dados e voltar à demonstração?', 'Apagar tudo')){ logoTemp=undefined; localStorage.removeItem(KEY); LojaDB.resetLoja(); load(); $('#dataAgenda').value=hoje(); renderTudo(); toast('Demonstração restaurada.'); } });
 
 /* ------- Início ------- */
 load();
@@ -526,3 +526,28 @@ function aplicarTema(){
 if(window.matchMedia){ const mqT=window.matchMedia('(prefers-color-scheme: dark)'); if(mqT.addEventListener) mqT.addEventListener('change',()=>{ if(db&&db.biz&&(db.biz.tema||'auto')==='auto') aplicarTema(); }); }
 document.querySelectorAll('#segTema button').forEach(b=>b.addEventListener('click',()=>{ db.biz.tema=b.dataset.tema; save(); aplicarTema(); toast('Aparência atualizada.'); }));
 aplicarTema();
+
+/* ------- Confirmação de ação destrutiva (padrão da linha) ------- */
+function confirmarAcao(texto, rotulo) {
+  return new Promise(resolve => {
+    const dlg = document.getElementById('dlgConfirmarAcao');
+    if (!dlg) { resolve(window.confirm(texto)); return; }
+    document.getElementById('confTexto').textContent = texto;
+    const btnAcao = document.getElementById('confAcao');
+    const btnCancelar = document.getElementById('confCancelar');
+    btnAcao.textContent = rotulo || 'Excluir';
+    const limpar = valor => {
+      btnAcao.removeEventListener('click', ok);
+      btnCancelar.removeEventListener('click', nao);
+      dlg.removeEventListener('cancel', nao);
+      if (dlg.open) dlg.close();
+      resolve(valor);
+    };
+    const ok = () => limpar(true);
+    const nao = () => limpar(false);
+    btnAcao.addEventListener('click', ok);
+    btnCancelar.addEventListener('click', nao);
+    dlg.addEventListener('cancel', nao);
+    dlg.showModal();
+  });
+}

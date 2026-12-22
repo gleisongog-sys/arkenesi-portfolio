@@ -409,3 +409,7 @@ main>*:first-child,.view>*:first-child,#fluxo>*:first-child,#loginBox>*:first-ch
 /* Padrão Arkenesi (22/12/2026): selo de status sempre em linha própria, acima das ações do card.
    Selo e botão nunca dividem o mesmo fluxo inline, pois a posição passaria a depender da largura dos textos. */
 .ag .badge{display:block;width:fit-content}
+
+/* Confirmação de ação destrutiva (padrão da linha) */
+.confirmar-acoes{justify-content:space-between}
+#dlgConfirmarAcao p{margin:2px 0 6px}
