@@ -10,14 +10,14 @@ function seed(){
   return {
     biz:{nome:'Marmitas da Casa',logo:'MC',logoImg:'',cor:'#059669',whatsapp:'5588999991000',taxa:5,tema:'auto'},
     items:[
-      {id:uid(),nome:'Pizza Margherita',categoria:'Pizzas',desc:'Molho de tomate, mussarela, manjericão fresco e azeite.',preco:38,disponivel:true},
-      {id:uid(),nome:'Pizza Calabresa',categoria:'Pizzas',desc:'Calabresa fatiada, cebola roxa, mussarela e orégano.',preco:42,disponivel:true},
-      {id:uid(),nome:'Pizza Portuguesa',categoria:'Pizzas',desc:'Presunto, ovo, cebola, ervilha, mussarela e azeitonas.',preco:45,disponivel:true},
-      {id:uid(),nome:'Pizza Quatro Queijos',categoria:'Pizzas',desc:'Mussarela, gorgonzola, parmesão e catupiry.',preco:48,disponivel:true},
+      {id:uid(),nome:'Marmita de Frango Grelhado',categoria:'Marmitas',desc:'Frango grelhado, arroz integral, feijão e legumes do dia. 450g.',preco:22,disponivel:true},
+      {id:uid(),nome:'Marmita de Carne Moída',categoria:'Marmitas',desc:'Carne moída, arroz branco, feijão carioca e salada. 450g.',preco:20,disponivel:true},
+      {id:uid(),nome:'Marmita Feijoada Leve',categoria:'Marmitas',desc:'Feijoada leve com couve e laranja. 500g.',preco:24,disponivel:true},
+      {id:uid(),nome:'Marmita Vegetariana',categoria:'Marmitas',desc:'Grão-de-bico, legumes assados e arroz integral. 450g.',preco:21,disponivel:true},
       {id:uid(),nome:'Refrigerante Lata 350ml',categoria:'Bebidas',desc:'Coca-Cola, Guaraná ou laranja — gelado.',preco:6,disponivel:true},
       {id:uid(),nome:'Suco Natural 500ml',categoria:'Bebidas',desc:'Laranja, maracujá ou limão, feito na hora.',preco:9,disponivel:true},
-      {id:uid(),nome:'Pudim de Leite',categoria:'Sobremesas',desc:'Fatia generosa com calda de caramelo.',preco:12,disponivel:true},
-      {id:uid(),nome:'Brownie de Chocolate',categoria:'Sobremesas',desc:'Brownie artesanal com castanhas, 120g.',preco:14,disponivel:true}
+      {id:uid(),nome:'Marmita Low Carb',categoria:'Marmitas',desc:'Omelete de forno, frango desfiado e vegetais. 400g.',preco:23,disponivel:true},
+      {id:uid(),nome:'Marmita Fitness de Tilápia',categoria:'Marmitas',desc:'Tilápia grelhada, batata-doce e brócolis. 450g.',preco:26,disponivel:true},
     ],
     orders:[],
     cart:{}
