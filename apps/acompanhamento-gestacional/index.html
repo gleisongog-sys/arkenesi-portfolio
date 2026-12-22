@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c14b7e">
+<title>Acompanhamento Gestacional — Arkenesi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>try{var _d=JSON.parse(localStorage.getItem('arkenesi_gestacional_v1'));var _t=_d&&_d.biz&&_d.biz.tema;document.documentElement.setAttribute('data-tema',_t==='escuro'?'escuro':_t==='claro'?'claro':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'));}catch(_){}</script>
+</head>
+<body>
+<header class="topo">
+  <div class="menu-wrap">
+    <button type="button" class="btn-menu" id="btnMenuTopo" aria-label="Menu" aria-haspopup="dialog" aria-controls="menuTopo" aria-expanded="false">☰</button>
+  </div>
+  <div class="marca">
+    <div class="logo" id="logoBox">EM</div>
+    <div class="marca-txt">
+      <h1 id="bizName">Essência Materna</h1>
+      <p>Acompanhamento Gestacional</p>
+    </div>
+  </div>
+  <button class="btn ghost" id="btnNovoTopo">+ Consulta</button>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" hidden></div>
+<aside class="menu-lateral" id="menuTopo" hidden role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="menu-lateral-head">
+    <span>Menu</span>
+    <button type="button" class="menu-fechar" id="btnFecharMenu" aria-label="Fechar menu">×</button>
+  </div>
+  <nav class="menu-lateral-nav" aria-label="Menu principal">
+    <button type="button" class="menu-item" id="menuGuia">Guia</button>
+    <button type="button" class="menu-item" id="menuAjustes">Ajustes</button>
+  </nav>
+</aside>
+
+<main>
+  <!-- GESTANTES -->
+  <section class="view ativa" id="view-gestantes">
+    <div class="linha-controles">
+      <input type="search" id="buscaGestante" placeholder="Buscar gestante...">
+      <button class="btn" id="btnNovaGestante">+ Gestante</button>
+    </div>
+    <div id="alertaGestantes"></div>
+    <div id="listaGestantes" class="lista"></div>
+  </section>
+
+  <!-- CONSULTAS -->
+  <section class="view" id="view-consultas">
+    <div class="linha-controles">
+      <select id="filtroGestante" aria-label="Filtrar por gestante"></select>
+    </div>
+    <button class="btn bloco" id="btnNovaConsulta" style="margin:0 0 12px">+ Nova consulta</button>
+    <div id="listaConsultas" class="lista"></div>
+  </section>
+
+  <!-- FICHA -->
+  <section class="view" id="view-ficha">
+    <h2 class="titulo-view">Ficha da gestante</h2>
+    <div class="linha-controles">
+      <select id="fichaGestante" aria-label="Gestante"></select>
+    </div>
+    <div class="card" id="fichaCabecalho"></div>
+    <h2 class="titulo-view">Evolução do peso</h2>
+    <div class="card grafico-card" id="fichaGrafico"></div>
+    <h2 class="titulo-view">Marcos do pré-natal</h2>
+    <div id="listaMarcos" class="lista"></div>
+    <h2 class="titulo-view">Histórico de consultas</h2>
+    <div id="fichaHistorico" class="lista"></div>
+    <button class="btn bloco" id="btnRelatorio">Imprimir ficha da gestante</button>
+  </section>
+
+  <!-- GUIA -->
+  <section class="view" id="view-guia">
+    <button class="btn ghost" type="button" id="btnVoltarGuia">‹ Voltar</button>
+    <h2 class="titulo-view" style="margin-top:14px">Guia</h2>
+    <div class="card">
+      <p><strong>Este app acompanha o pré-natal das suas gestantes semana a semana.</strong> Você cadastra a gestante com a data da última menstruação (DUM) e o app calcula sozinho a idade gestacional e a data provável do parto (DPP), registra cada consulta (peso, pressão, altura uterina e batimentos do bebê), cuida dos marcos de exames e vacinas nas janelas certas e avisa quando alguém fica muito tempo sem consulta ou entra na reta final.</p>
+      <p style="margin-top:10px">Cada gestante ainda ganha uma <strong>página só dela</strong>, onde acompanha a própria gestação: semana atual, DPP, marcos e o histórico das consultas, sem ver nada de mais ninguém.</p>
+    </div>
+
+    <h2 class="titulo-view">Primeiros passos</h2>
+    <div class="card">
+      <ol class="passos">
+        <li><strong>Cadastre a gestante</strong>: na aba Gestantes, toque em "+ Gestante". O dado mais importante é a DUM: é dela que saem a idade gestacional e a DPP.</li>
+        <li><strong>Defina o código de acesso dela</strong>: no mesmo cadastro, crie um código de 4 dígitos (se deixar vazio, o app gera um) e passe para a gestante. É com ele que ela entra na página dela.</li>
+        <li><strong>Registre cada consulta</strong>: toque em "+ Consulta" no topo da tela e lance peso, pressão, altura uterina e BCF. A semana da consulta é calculada automaticamente.</li>
+        <li><strong>Acompanhe os marcos</strong>: na aba Ficha, os exames e vacinas aparecem com a janela de semanas de cada um. Fez, é só marcar como feito.</li>
+        <li><strong>Escreva as orientações</strong>: no cadastro da gestante, o campo "Orientações" guarda o que ela deve seguir em casa. Ela lê na página dela.</li>
+      </ol>
+    </div>
+
+    <h2 class="titulo-view">Cada área do app</h2>
+    <div class="card stack">
+      <p><strong>Gestantes</strong>: a lista de quem você acompanha, com a semana atual e a DPP de cada uma em destaque. No topo aparece o painel de <strong>alertas</strong>: gestante sem consulta há muito tempo (com botão de WhatsApp), marcos na janela ou vencidos e quem entrou na reta final.</p>
+      <p><strong>Consultas</strong>: todas as consultas lançadas, com filtro por gestante. Toque numa consulta para corrigir ou excluir.</p>
+      <p><strong>Ficha</strong>: o retrato completo de uma gestante: semana atual, DPP, gráfico de peso, marcos do pré-natal, histórico de consultas e o botão de <strong>imprimir a ficha</strong> para entregar a ela.</p>
+      <p><strong>Ajustes</strong>: nome, cor e logomarca do seu negócio, modo claro/escuro, o prazo do alerta de consulta atrasada e o backup dos dados.</p>
+    </div>
+
+    <h2 class="titulo-view">A página da gestante</h2>
+    <div class="card stack">
+      <p>Cada gestante acessa a página dela pelo endereço do app com <strong>gestante</strong> no final (nos Ajustes, em "Página da gestante", tem o botão para abrir). Ela digita o próprio nome e o código de 4 dígitos e vê somente a gestação dela: semana atual, DPP, marcos e consultas.</p>
+      <p><strong>Dica:</strong> mande o endereço da página para a gestante pelo WhatsApp e peça para ela salvar o atalho na tela inicial do celular: vira um app para ela também.</p>
+      <a class="btn bloco ghost" href="gestante.html" target="_blank" rel="noopener">Abrir a página da gestante</a>
+    </div>
+
+    <h2 class="titulo-view">Dicas práticas</h2>
+    <div class="card">
+      <ul class="dicas">
+        <li>Confira a DUM com a gestante no cadastro: um dia errado muda a DPP e todas as janelas dos marcos.</li>
+        <li>Registre a consulta na hora, no próprio app. Anotação em papel se perde.</li>
+        <li>Quando o alerta de consulta atrasada aparecer, use o botão de WhatsApp: a mensagem já vai pronta.</li>
+        <li>De tempos em tempos, baixe o backup em Ajustes → Dados e guarde o arquivo. Ele traz de volta gestantes, consultas, marcos, fotos e a logomarca.</li>
+        <li>Deixe o app com a sua cara em Ajustes: nome do negócio, sua cor e sua logomarca aparecem também na página da gestante e na ficha impressa.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- AJUSTES -->
+  <section class="view" id="view-ajustes">
+    <h2 class="titulo-view">Personalizar o app</h2>
+    <form id="formBiz" class="card form">
+      <label>Nome do negócio <input id="bizNomeInput" required></label>
+      <div>
+        <span class="rotulo-campo">Logomarca do negócio</span>
+        <div class="logo-edit">
+          <div class="logo logo-prev" id="logoPreview">EM</div>
+          <div class="logo-edit-acoes">
+            <label class="btn ghost mini filelabel">Escolher da galeria <input type="file" id="fileLogo" accept="image/*" hidden></label>
+            <button class="btn perigo mini" type="button" id="btnRemoverLogo" hidden>Remover logo</button>
+          </div>
+        </div>
+        <p class="muted" style="margin-top:6px">A imagem é escolhida do aparelho, reduzida automaticamente e aparece no app, na página da gestante e na ficha impressa.</p>
+      </div>
+      <label>Iniciais (usadas se não houver logomarca) <input id="bizLogoInput" maxlength="2"></label>
+      <label>Cor principal <input type="color" id="bizCorInput"></label>
+      <div class="swatches" id="swatches"></div>
+      <button class="btn bloco" type="submit">Salvar personalização</button>
+    </form>
+
+    <h2 class="titulo-view">Página da gestante</h2>
+    <div class="card stack">
+      <p class="muted">Cada gestante acessa a própria gestação numa página só dela, com nome + código de acesso de 4 dígitos (definido no cadastro da gestante).</p>
+      <a class="btn bloco ghost" href="gestante.html" target="_blank" rel="noopener">Abrir a página da gestante</a>
+    </div>
+
+    <h2 class="titulo-view">Lembrete de consulta</h2>
+    <form id="formAlerta" class="card form">
+      <label>Alertar quando a gestante ficar sem consulta por (dias) <input type="number" id="diasAlertaInput" min="1" max="365" step="1"></label>
+      <button class="btn bloco" type="submit">Salvar lembrete</button>
+    </form>
+    <h2 class="titulo-view">Aparência</h2>
+    <div class="card">
+      <div class="seg seg-tema" id="segTema">
+        <button type="button" class="seg-btn" data-tema="auto">Automático</button>
+        <button type="button" class="seg-btn" data-tema="claro">Claro</button>
+        <button type="button" class="seg-btn" data-tema="escuro">Escuro</button>
+      </div>
+      <p class="muted" style="margin-top:10px">No modo automático, o app acompanha a aparência do aparelho.</p>
+    </div>
+
+    <h2 class="titulo-view">Dados</h2>
+    <div class="card stack">
+      <p class="muted">Os dados ficam salvos neste aparelho. Faça backup para trocar de celular sem perder nada.</p>
+      <button class="btn bloco" id="btnBackup">Baixar backup (JSON)</button>
+      <label class="btn bloco ghost filelabel">Restaurar backup <input type="file" id="fileRestore" accept=".json" hidden></label>
+      <button class="btn bloco perigo" id="btnReset">Apagar tudo e voltar à demonstração</button>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <button data-view="gestantes" class="ativa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3.6 19.6c.7-3.1 2.8-4.7 5.4-4.7s4.7 1.6 5.4 4.7"/><path d="M15.8 5.2a3.4 3.4 0 0 1 0 5.9"/><path d="M17.9 15.4c1.3.8 2.2 2.2 2.5 4.2"/></svg><span>Gestantes</span></button>
+  <button data-view="consultas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5h15"/><path d="M16.9 4.1a1.9 1.9 0 0 1 2.7 2.7L8.2 18.2l-3.4.9.9-3.4z"/></svg><span>Consultas</span></button>
+  <button data-view="ficha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v15.5a.5.5 0 0 0 .5.5H20"/><path d="m5.5 15 4.2-4.5 3 2.8 5.6-5.8"/><path d="M14.6 7.3h3.7v3.7"/></svg><span>Ficha</span></button>
+</nav>
+
+<!-- MODAL GESTANTE -->
+<dialog id="dlgGestante">
+  <form method="dialog" class="form" id="formGestante">
+    <h3 id="dlgGestanteTitulo">Nova gestante</h3>
+    <input type="hidden" id="geId">
+    <div>
+      <span class="rotulo-campo">Foto da gestante</span>
+      <div class="logo-edit">
+        <img id="geFotoPreview" class="foto-prev" alt="" hidden>
+        <div class="aluno-avatar" id="geFotoAvatar">?</div>
+        <div class="logo-edit-acoes">
+          <label class="btn ghost mini filelabel">Escolher da galeria <input type="file" id="fileFotoGestante" accept="image/*" hidden></label>
+          <button class="btn perigo mini" type="button" id="btnRemoverFoto" hidden>Remover foto</button>
+        </div>
+      </div>
+    </div>
+    <label>Nome <input id="geNome" required></label>
+    <label>WhatsApp (com DDD) <input id="geFone" inputmode="tel" placeholder="Ex.: 88 99999-0000"></label>
+    <label>Código de acesso dela (4 dígitos) <input id="geCodigo" inputmode="numeric" maxlength="4" placeholder="Gerado se ficar vazio"></label>
+    <label>Data da última menstruação (DUM) <input type="date" id="geDum" required></label>
+    <div class="grid2">
+      <label>Tipo sanguíneo <input id="geSangue" placeholder="Ex.: O+"></label>
+      <label>Convênio <input id="geConvenio" placeholder="Ex.: Particular"></label>
+    </div>
+    <label>Profissional responsável <input id="geMedico" placeholder="Ex.: Dra. Paula Nunes"></label>
+    <label>Orientações para casa (uma por linha) <textarea id="geOrientacoes" rows="4" placeholder="Ex.: Caminhar 20 minutos por dia&#10;Tomar o polivitamínico após o almoço"></textarea></label>
+    <label>Observações <textarea id="geObs" rows="2"></textarea></label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirGestante" hidden>Excluir gestante</button>
+  </form>
+</dialog>
+
+<!-- MODAL CONSULTA -->
+<dialog id="dlgConsulta">
+  <form method="dialog" class="form" id="formConsulta">
+    <h3 id="dlgConsultaTitulo">Nova consulta</h3>
+    <input type="hidden" id="csId">
+    <label>Gestante
+      <select id="csGestante" required></select>
+    </label>
+    <div class="grid2">
+      <label>Data <input type="date" id="csData" required></label>
+      <label>Peso (kg) <input type="number" id="csPeso" step="0.1" min="0"></label>
+    </div>
+    <div class="grid2">
+      <label>Pressão sistólica <input type="number" id="csPaSys" min="0" placeholder="Ex.: 120"></label>
+      <label>Pressão diastólica <input type="number" id="csPaDia" min="0" placeholder="Ex.: 80"></label>
+    </div>
+    <div class="grid2">
+      <label>Altura uterina (cm) <input type="number" id="csAltura" step="0.5" min="0"></label>
+      <label>BCF (bpm) <input type="number" id="csBcf" min="0" placeholder="Ex.: 140"></label>
+    </div>
+    <label>Edema
+      <select id="csEdema">
+        <option value="não">Não</option>
+        <option value="leve">Leve</option>
+        <option value="moderado">Moderado</option>
+        <option value="intenso">Intenso</option>
+      </select>
+    </label>
+    <label>Observação <textarea id="csObs" rows="2"></textarea></label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirConsulta" hidden>Excluir consulta</button>
+  </form>
+</dialog>
+
+<div id="relatorioPrint"></div>
+<div id="toast"></div>
+<script src="licenca.js"></script>
+<script src="loja.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
