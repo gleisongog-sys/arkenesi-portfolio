@@ -86,7 +86,7 @@
     <button class="btn ghost" type="button" id="btnVoltarGuia">‹ Voltar</button>
     <h2 class="titulo-view" style="margin-top:14px">Guia</h2>
     <div class="card">
-      <p><strong>Este é o diário do primeiro ano do seu bebê, feito para você.</strong> Ele guarda, num só lugar e só neste aparelho, a rotina do dia a dia, as medidas, as consultas, os momentos com foto e os marcos de cada fase: vacinas e desenvolvimento.</p>
+      <p><strong>Este é o diário do primeiro ano do seu bebê, feito para você.</strong> Ele guarda a rotina do dia a dia, as medidas, as consultas, os momentos com foto e os marcos de cada fase: vacinas e desenvolvimento.</p>
       <p style="margin-top:10px">A idade do bebê é calculada sozinha a partir da data de nascimento, que você informa nos Ajustes.</p>
     </div>
 
@@ -157,7 +157,7 @@
 
     <h2 class="titulo-view">Dados</h2>
     <div class="card stack">
-      <p class="muted">Tudo fica salvo neste aparelho. Faça backup para trocar de celular sem perder nada.</p>
+      <p class="muted">Faça backup para trocar de celular sem perder nada.</p>
       <button class="btn bloco" id="btnBackup">Baixar backup (JSON)</button>
       <label class="btn bloco ghost filelabel">Restaurar backup <input type="file" id="fileRestore" accept=".json" hidden></label>
       <button class="btn bloco perigo" id="btnReset">Apagar tudo e voltar à demonstração</button>
@@ -235,6 +235,16 @@
 </dialog>
 
 <div id="relatorioPrint"></div>
+<dialog id="dlgConfirmarAcao">
+  <form method="dialog" class="form">
+    <h3>Confirmar</h3>
+    <p id="confTexto" class="muted"></p>
+    <div class="acoes confirmar-acoes">
+      <button type="button" class="btn ghost" id="confCancelar">Cancelar</button>
+      <button type="button" class="btn perigo" id="confAcao">Excluir</button>
+    </div>
+  </form>
+</dialog>
 <div id="toast"></div>
 <script src="licenca.js"></script>
 <script src="loja.js"></script>

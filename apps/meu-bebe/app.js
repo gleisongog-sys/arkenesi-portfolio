@@ -37,7 +37,7 @@ function cardRegistro(r) {
   <button type="button" class="btn perigo mini" data-excluir-reg="${r.id}" style="margin-top:8px">Excluir</button></div>`;
 }
 function ligarExclusoes(raiz) {
-  raiz.querySelectorAll('[data-excluir-reg]').forEach(b => b.addEventListener('click', () => {
+  raiz.querySelectorAll('[data-excluir-reg]').forEach(b => b.addEventListener('click', async () => { if(!await confirmarAcao('Excluir este registro?', 'Excluir')) return;
     db.registros = db.registros.filter(r => r.id !== b.dataset.excluirReg);
     save(); renderInicio(); renderDiaADia(); toast('Registro excluído.');
   }));
@@ -142,7 +142,7 @@ $('#formMedida').addEventListener('submit', e => {
   if (id) Object.assign(db.medidas.find(m => m.id === id), dados); else db.medidas.push({ id: uid(), ...dados });
   save(); $('#dlgMedida').close(); renderTudo(); toast('Medida salva.');
 });
-$('#btnExcluirMedida').addEventListener('click', () => { db.medidas = db.medidas.filter(m => m.id !== $('#mdId').value); save(); $('#dlgMedida').close(); renderTudo(); toast('Medida excluída.'); });
+$('#btnExcluirMedida').addEventListener('click', async () => { if(!await confirmarAcao('Excluir esta medida?', 'Excluir')) return; db.medidas = db.medidas.filter(m => m.id !== $('#mdId').value); save(); $('#dlgMedida').close(); renderTudo(); toast('Medida excluída.'); });
 
 function abrirConsulta(id) {
   const c = db.consultas.find(x => x.id === id);
@@ -159,7 +159,7 @@ $('#formConsulta').addEventListener('submit', e => {
   if (id) Object.assign(db.consultas.find(c => c.id === id), dados); else db.consultas.push({ id: uid(), ...dados });
   save(); $('#dlgConsulta').close(); renderTudo(); toast('Consulta salva.');
 });
-$('#btnExcluirConsulta').addEventListener('click', () => { db.consultas = db.consultas.filter(c => c.id !== $('#csId').value); save(); $('#dlgConsulta').close(); renderTudo(); toast('Consulta excluída.'); });
+$('#btnExcluirConsulta').addEventListener('click', async () => { if(!await confirmarAcao('Excluir esta consulta?', 'Excluir')) return; db.consultas = db.consultas.filter(c => c.id !== $('#csId').value); save(); $('#dlgConsulta').close(); renderTudo(); toast('Consulta excluída.'); });
 
 let fotoMo = '';
 function abrirMomento(id) {
@@ -182,7 +182,7 @@ $('#formMomento').addEventListener('submit', e => {
   if (id) Object.assign(db.momentos.find(m => m.id === id), dados); else db.momentos.push({ id: uid(), ...dados });
   save(); $('#dlgMomento').close(); renderTudo(); toast('Momento guardado.');
 });
-$('#btnExcluirMomento').addEventListener('click', () => { db.momentos = db.momentos.filter(m => m.id !== $('#moId').value); save(); $('#dlgMomento').close(); renderTudo(); toast('Momento excluído.'); });
+$('#btnExcluirMomento').addEventListener('click', async () => { if(!await confirmarAcao('Excluir este momento?', 'Excluir')) return; db.momentos = db.momentos.filter(m => m.id !== $('#moId').value); save(); $('#dlgMomento').close(); renderTudo(); toast('Momento excluído.'); });
 
 $('#btnRelatorio').addEventListener('click', () => { $('#relatorioPrint').innerHTML = LojaDB.montarRelatorio(db); window.print(); });
 
@@ -221,7 +221,7 @@ $('#swatches').querySelectorAll('button').forEach(b => b.addEventListener('click
 $('#formBiz').addEventListener('submit', e => { e.preventDefault(); db.biz.nome = $('#bizNomeInput').value.trim() || db.biz.nome; db.biz.cor = $('#bizCorInput').value; save(); aplicarBiz(); toast('Personalização salva.'); });
 $('#btnBackup').addEventListener('click', () => { const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'meu-bebe-backup.json'; a.click(); URL.revokeObjectURL(a.href); });
 $('#fileRestore').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { const novo = JSON.parse(t); if (!novo.perfil || !Array.isArray(novo.marcos)) throw 0; db = LojaDB.normalizar(novo); save(); renderTudo(); toast('Backup restaurado.'); } catch (_) { toast('Arquivo de backup inválido.'); } }); });
-$('#btnReset').addEventListener('click', () => { if (confirm('Apagar todos os dados e voltar à demonstração?')) { localStorage.removeItem(LojaDB.KEY); db = LojaDB.getDb(); renderTudo(); toast('Demonstração restaurada.'); } });
+$('#btnReset').addEventListener('click', async () => { if (await confirmarAcao('Apagar todos os dados e voltar à demonstração?', 'Apagar tudo')) { localStorage.removeItem(LojaDB.KEY); db = LojaDB.getDb(); renderTudo(); toast('Demonstração restaurada.'); } });
 
 /* ------- Tema ------- */
 function normalizarTema() { if (db && db.biz && !['auto', 'claro', 'escuro'].includes(db.biz.tema)) db.biz.tema = 'auto'; }
@@ -239,3 +239,28 @@ document.querySelectorAll('#segTema button').forEach(b => b.addEventListener('cl
 renderTudo();
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {}); }
 aplicarTema();
+
+/* ------- Confirmação de ação destrutiva (padrão da linha) ------- */
+function confirmarAcao(texto, rotulo) {
+  return new Promise(resolve => {
+    const dlg = document.getElementById('dlgConfirmarAcao');
+    if (!dlg) { resolve(window.confirm(texto)); return; }
+    document.getElementById('confTexto').textContent = texto;
+    const btnAcao = document.getElementById('confAcao');
+    const btnCancelar = document.getElementById('confCancelar');
+    btnAcao.textContent = rotulo || 'Excluir';
+    const limpar = valor => {
+      btnAcao.removeEventListener('click', ok);
+      btnCancelar.removeEventListener('click', nao);
+      dlg.removeEventListener('cancel', nao);
+      if (dlg.open) dlg.close();
+      resolve(valor);
+    };
+    const ok = () => limpar(true);
+    const nao = () => limpar(false);
+    btnAcao.addEventListener('click', ok);
+    btnCancelar.addEventListener('click', nao);
+    dlg.addEventListener('cancel', nao);
+    dlg.showModal();
+  });
+}
