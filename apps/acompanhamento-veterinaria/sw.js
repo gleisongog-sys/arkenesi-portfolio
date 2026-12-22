@@ -1,4 +1,4 @@
-const CACHE='acompanhamento-veterinaria-v3';
+const CACHE='acompanhamento-veterinaria-v4';
 const ARQUIVOS=['./','./index.html','./style.css','./app.js','./licenca.js','./loja.js','./paciente.html','./paciente.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQUIVOS)).then(()=>self.skipWaiting()));
