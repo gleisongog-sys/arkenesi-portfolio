@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<!-- KIT ARKENESI — Template "Restaurante / Pizzaria". Procure por EDITE AQUI neste arquivo para achar todos os pontos de personalização. Passo a passo completo no GUIA-DO-COMPRADOR.html. -->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- EDITE AQUI: nome do seu negócio no título da aba do navegador -->
+<title>Forno & Lenha — Pizzaria | Peça pelo WhatsApp</title>
+<meta name="description" content="Pizza de forno a lenha, massa de 48 horas e entrega em 35 minutos. Monte seu pedido na página e envie pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0a08;--panel:#171210;--panel2:#1f1813;--ink:#f5efe6;--mut:#b8a894;--gold:#e3b959;--gold2:#f3d27a;--fire:#e2571e;--line:#2c231b}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;font-size:15.5px;line-height:1.55;overflow-x:clip;padding-bottom:92px}
+h1,h2{font-family:'Playfair Display',serif;font-weight:600;line-height:1.15}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+section{padding:52px 0;overflow-x:clip}
+.kicker{color:var(--gold);text-transform:uppercase;letter-spacing:.22em;font-size:11.5px;font-weight:800;text-align:center}
+.kicker::after{content:"";display:block;width:54px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:10px auto 0}
+h2.title{font-size:29px;text-align:center;margin:14px 0 8px}
+.sub{color:var(--mut);text-align:center;max-width:540px;margin:0 auto 32px}
+@keyframes shine{from{left:-80%}to{left:130%}}
+@keyframes glowpulse{0%,100%{opacity:.5}50%{opacity:.95}}
+@keyframes risein{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.hero-in{animation:risein .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-in.d1{animation-delay:.12s}.hero-in.d2{animation-delay:.26s}.hero-in.d3{animation-delay:.4s}
+#brasas{position:fixed;inset:0;z-index:0;pointer-events:none}
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg)}
+.bgfx::before,.bgfx::after{content:"";position:absolute;border-radius:50%;filter:blur(80px)}
+.bgfx::before{width:360px;height:360px;background:rgba(226,87,30,.16);top:-110px;left:-90px;animation:glowpulse 7s ease-in-out infinite}
+.bgfx::after{width:320px;height:320px;background:rgba(227,185,89,.12);bottom:-130px;right:-90px;animation:glowpulse 8s ease-in-out infinite reverse}
+main{position:relative;z-index:1}
+.sl{transform:translateX(-70px);opacity:0}
+.sr{transform:translateX(70px);opacity:0}
+.sl,.sr{transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .8s ease}
+.sl.in,.sr.in{transform:translateX(0);opacity:1}
+.topbar{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(13,10,8,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-family:'Marcellus',serif;font-size:20px;color:var(--ink);text-decoration:none}
+.logo b{color:var(--gold);font-weight:400}
+.btn{position:relative;overflow:hidden;display:inline-block;background:linear-gradient(135deg,var(--gold),#c99b3f);color:#191203;font-weight:800;padding:13px 26px;border-radius:12px;text-decoration:none;font-size:15px;box-shadow:0 10px 26px rgba(227,185,89,.25);border:none;cursor:pointer}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
+.btn.mini{padding:8px 15px;font-size:13px}
+/* ---------- hero com imagem integrada ---------- */
+.hero{position:relative;padding:0;text-align:left;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,10,8,.95) 0%,rgba(13,10,8,.82) 44%,rgba(13,10,8,.30) 74%,rgba(13,10,8,.10) 100%),linear-gradient(to top,var(--bg) 0%,transparent 24%)}
+.hero .wrap{position:relative;padding-top:132px;padding-bottom:56px}
+.hero h1{font-size:clamp(32px,7vw,50px);max-width:600px}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.hero p{color:#d8cbb6;max-width:470px;margin:15px 0 25px;font-size:16.5px}
+.cta-row{text-align:center}
+.nums{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.num{background:rgba(23,18,16,.85);border:1px solid var(--line);border-radius:14px;padding:13px 20px;min-width:128px;backdrop-filter:blur(4px)}
+.num b{display:block;font-family:'Marcellus',serif;font-weight:400;font-size:21px;color:var(--gold2)}
+.num span{font-size:12.5px;color:var(--mut)}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#120d0a;overflow:hidden;padding:11px 0;position:relative;z-index:1}
+.marquee .track{display:flex;width:max-content;animation:marquee 24s linear infinite}
+.marquee span{white-space:nowrap;padding:0 18px;color:var(--gold2);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.marquee i{color:var(--fire);font-style:normal}
+.feature{background:linear-gradient(150deg,#2a1608,#171210 60%);border:1px solid rgba(227,185,89,.4);border-radius:20px;padding:28px 24px;display:grid;gap:18px;align-items:center}
+@media(min-width:760px){.feature{grid-template-columns:1.2fr .8fr}}
+.feature h3{font-family:'Playfair Display',serif;font-size:26px;margin-bottom:8px}
+.feature p{color:var(--mut);font-size:14.5px}
+.feature .preco{text-align:center}
+.feature .preco .selo{display:inline-block;background:var(--fire);color:#fff;font-weight:800;border-radius:50%;width:110px;height:110px;line-height:1.15;padding-top:30px;transform:rotate(-8deg);box-shadow:0 14px 30px rgba(226,87,30,.4)}
+.feature .preco .selo b{font-size:21px;display:block}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.tab{background:var(--panel);border:1px solid var(--line);color:var(--ink);font-family:inherit;font-weight:700;font-size:14px;padding:9px 18px;border-radius:999px;cursor:pointer}
+.tab.on{background:linear-gradient(135deg,var(--gold),#c99b3f);color:#191203;border-color:transparent}
+.menu{display:grid;gap:12px;max-width:720px;margin:0 auto}
+.pizza{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+.pizza .info{flex:1}
+.pizza h3{font-family:'Marcellus',serif;font-weight:400;font-size:17.5px}
+.pizza p{color:var(--mut);font-size:13.5px}
+.pizza .pr{font-weight:800;color:var(--gold2);white-space:nowrap}
+.qty{display:flex;align-items:center;gap:9px}
+.qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-size:17px;font-weight:800;cursor:pointer;line-height:1}
+.qty b{min-width:16px;text-align:center}
+.fotos{display:grid;gap:14px}
+@media(min-width:760px){.fotos{grid-template-columns:repeat(3,1fr)}}
+.fotos figure{border-radius:16px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.fotos img{width:100%;height:210px;object-fit:cover;display:block}
+.fotos figcaption{padding:11px 14px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.chat{max-width:560px;margin:0 auto;display:grid;gap:10px}
+.msg{background:#122b1d;border:1px solid #1e4630;border-radius:14px 14px 14px 4px;padding:12px 15px;font-size:14.5px;max-width:88%}
+.msg small{display:block;color:#7fb98f;margin-top:5px;font-size:12px}
+.msg.me{margin-left:auto;background:#1d1a12;border-color:#3a3220;border-radius:14px 14px 4px 14px}
+.msg.me small{color:var(--gold)}
+.cart{position:fixed;left:12px;right:12px;bottom:max(12px, env(safe-area-inset-bottom));z-index:70;background:#1d1508;border:1px solid rgba(227,185,89,.55);color:#fff;border-radius:16px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.cart small{display:block;color:var(--gold2);font-size:12px}
+.cart b{font-size:16.5px}
+.cart a{background:#22c55e;color:#06280f;font-weight:800;padding:11px 17px;border-radius:11px;text-decoration:none;white-space:nowrap;font-size:14.5px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:34px 20px 10px;position:relative;z-index:1}
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  section{padding:40px 0}
+  .hero .wrap{padding-top:106px;padding-bottom:44px}
+  .hero-veil{background:linear-gradient(90deg,rgba(13,10,8,.96) 0%,rgba(13,10,8,.88) 58%,rgba(13,10,8,.45) 100%),linear-gradient(to top,var(--bg) 0%,transparent 20%)}
+  .hero h1{font-size:31px}
+  .hero p{font-size:15.5px}
+  h2.title{font-size:24px}
+  .sl{transform:translateX(-34px)}
+  .sr{transform:translateX(34px)}
+  .fotos img{height:190px}
+  .num{min-width:0;flex:1 1 30%;padding:11px 8px;text-align:center}
+}
+
+/* feedback de toque: profundidade (inspirado no ArcDex) */
+.btn{transition:box-shadow .1s ease,filter .1s ease}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset -5px -5px 7px -5px rgba(0,0,0,.42);transition:box-shadow .1s ease;pointer-events:none}
+.btn:active{filter:brightness(.96)}
+.btn:active::before{box-shadow:inset 5px 5px 7px -5px rgba(0,0,0,.42)}
+.cart a{position:relative;transition:filter .1s ease}
+.cart a::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset -4px -4px 6px -4px rgba(0,60,20,.4);transition:box-shadow .1s ease;pointer-events:none}
+.cart a:active{filter:brightness(.96)}
+.cart a:active::before{box-shadow:inset 4px 4px 6px -4px rgba(0,60,20,.4)}
+.tab{transition:box-shadow .1s ease,filter .1s ease;position:relative}
+.tab::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset -4px -4px 6px -4px rgba(0,0,0,.45);transition:box-shadow .1s ease;pointer-events:none}
+.tab:active::before{box-shadow:inset 4px 4px 6px -4px rgba(0,0,0,.45)}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+<canvas id="brasas"></canvas>
+
+<header class="topbar">
+  <div class="wrap">
+    <!-- EDITE AQUI: nome do seu negócio (cabeçalho da página) -->
+    <a class="logo" href="#">Forno <b>&</b> Lenha</a>
+    <a class="btn mini" href="#cardapio">Ver cardápio</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <img class="hero-bg" src="img/pizza-hero.jpg" alt="Pizza assando no forno a lenha">
+  <div class="hero-veil"></div>
+  <div class="wrap">
+    <h1 class="hero-in">Pizza de verdade, <em>do forno a lenha</em> pra sua mesa</h1>
+    <p class="hero-in d1">Massa fermentada por 48 horas, ingredientes selecionados e o sabor defumado que só a lenha faz. Monte seu pedido aqui e envie direto pro nosso WhatsApp.</p>
+    <div class="cta-row hero-in d2"><a class="btn" href="#cardapio">Montar meu pedido</a></div>
+    <div class="nums hero-in d3">
+      <div class="num"><b>450 °C</b><span>temperatura do forno</span></div>
+      <div class="num"><b>48h</b><span>de fermentação da massa</span></div>
+      <div class="num"><b>35 min</b><span>tempo médio de entrega</span></div>
+    </div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Forno a lenha <i>✦</i></span><span>Massa de 48h <i>✦</i></span><span>Entrega em 35 min <i>✦</i></span><span>Ingredientes frescos <i>✦</i></span>
+    <span>Forno a lenha <i>✦</i></span><span>Massa de 48h <i>✦</i></span><span>Entrega em 35 min <i>✦</i></span><span>Ingredientes frescos <i>✦</i></span>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <!-- EDITE AQUI: prato em destaque da casa e o preço dele -->
+      <div class="feature sl">
+      <div>
+        <p class="kicker" style="text-align:left">A queridinha da casa</p>
+        <h3>Margherita da Lenha</h3>
+        <p>Molho de tomate pelado, muçarela de búfala, manjericão fresco e o toque defumado do forno. A pizza que fez nosso nome na cidade — simples, perfeita, inesquecível.</p>
+      </div>
+      <div class="preco"><span class="selo">só<b>R$ 54</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="cardapio" style="padding-top:6px">
+  <div class="wrap">
+    <p class="kicker">Cardápio</p>
+    <h2 class="title">Monte seu pedido tocando nos itens</h2>
+    <p class="sub">Use o + e o − pra montar. A barra aqui embaixo soma tudo em tempo real — no fim, é só enviar.</p>
+    <div class="tabs">
+      <button class="tab on" data-cat="classicas">Clássicas</button>
+      <button class="tab" data-cat="especiais">Especiais</button>
+      <button class="tab" data-cat="doces">Doces</button>
+    </div>
+    <div class="menu" id="menu"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Da nossa cozinha</p>
+    <h2 class="title">Feita à mão, todos os dias</h2>
+    <p class="sub">Do fogo à massa, tudo preparado na hora, como manda a tradição.</p>
+    <!-- EDITE AQUI: fotos da página. Para trocar, substitua os arquivos da pasta img mantendo EXATAMENTE os mesmos nomes -->
+    <div class="fotos">
+      <figure><img src="img/pizza-forno.jpg" alt="Forno a lenha em chamas"><figcaption>O coração da casa: nosso forno a lenha</figcaption></figure>
+      <figure><img src="img/pizza-massa.jpg" alt="Pizzaiolo abrindo a massa à mão"><figcaption>Massa aberta à mão, uma por uma</figcaption></figure>
+      <figure><img src="img/pizza-ingredientes.jpg" alt="Ingredientes frescos: tomate, manjericão e muçarela"><figcaption>Ingredientes frescos, selecionados todo dia</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Quem pediu, conta</p>
+    <h2 class="title">Direto das conversas</h2>
+    <p class="sub">Depoimentos reais de clientes, no formato que a gente mais recebe: o WhatsApp.</p>
+    <div class="chat">
+      <div class="msg">A margherita de vocês acabou com todas as outras pizzas pra mim. A borda então… surreal de boa 😍<small>Juliana M. — pediu 14x</small></div>
+      <div class="msg me">Chegou em 30 minutos, quentinha, com a borda crocante. Virou o programa oficial de sexta aqui em casa.<small>Carlos E. — cliente fiel</small></div>
+      <div class="msg">Pedi a de banana com canela de sobremesa e o pessoal do trabalho já quer repetir amanhã.<small>Fernanda R. — primeira compra</small></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <!-- EDITE AQUI: nome, endereço e horários do seu negócio (rodapé) -->
+  <p><b>Forno & Lenha — Pizzaria</b><br>
+  Av. Central, 456 — Centro · Ter a Dom, 18h às 23h · Entrega num raio de 6 km</p>
+</footer>
+
+<!-- EDITE AQUI: botão do WhatsApp. Troque o href="#" por https://wa.me/55DDDNUMERO (só dígitos: 55 do Brasil + seu DDD + número) e apague o trecho onclick="return false" -->
+<div class="cart">
+  <div><small id="cart-itens">Nenhum item ainda</small><b id="cart-total">R$ 0,00</b></div>
+  <a href="#" onclick="return false">Enviar pedido</a>
+</div>
+
+<script>
+(function(){
+  /* ---------- brasas: 10 partículas, velocidade lenta (medida oficial) ---------- */
+  var cv = document.getElementById('brasas'), cx = cv.getContext('2d'), W, H, ps = [], N = 10;
+  function rs(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
+  addEventListener('resize', rs); rs();
+  function nova(ya){ return { x: Math.random()*W, y: ya ? Math.random()*H : H+6, r: .8+Math.random()*1.9, v: .08+Math.random()*.22, f: Math.random()*6.28, b: .2+Math.random()*.6, a: .25+Math.random()*.55 }; }
+  for (var i = 0; i < N; i++) ps.push(nova(true));
+  var on = true;
+  document.addEventListener('visibilitychange', function(){ on = !document.hidden; if (on) requestAnimationFrame(loop); });
+  function loop(){
+    if (!on) return;
+    cx.clearRect(0,0,W,H);
+    for (var i = 0; i < ps.length; i++){
+      var p = ps[i]; p.y -= p.v; p.f += .008;
+      var x = p.x + Math.sin(p.f)*14*p.b;
+      if (p.y < -8) ps[i] = p = nova(false);
+      var g = cx.createRadialGradient(x,p.y,0,x,p.y,p.r*4);
+      g.addColorStop(0,'rgba(255,190,90,'+p.a+')'); g.addColorStop(.4,'rgba(226,87,30,'+(p.a*.55)+')'); g.addColorStop(1,'rgba(226,87,30,0)');
+      cx.fillStyle = g; cx.beginPath(); cx.arc(x,p.y,p.r*4,0,6.29); cx.fill();
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  /* ---------- cardápio interativo ---------- */
+  /* EDITE AQUI: cardápio — nomes, descrições e preços (p:) de cada item */
+  var ITENS = {
+    classicas: [
+      { n:'Margherita da Lenha', d:'Tomate pelado, muçarela de búfala e manjericão fresco.', p:54 },
+      { n:'Calabresa Artesanal', d:'Calabresa defumada, cebola roxa e azeitonas pretas.', p:58 },
+      { n:'Portuguesa', d:'Presunto, ovo, cebola, ervilha e muçarela.', p:56 }
+    ],
+    especiais: [
+      { n:'Quatro Queijos Premium', d:'Muçarela, gorgonzola, parmesão e catupiry original.', p:68 },
+      { n:'Bacon & Mel', d:'Bacon crocante, muçarela e fio de mel — o contraste perfeito.', p:66 },
+      { n:'Frango Defumado', d:'Frango defumado na casa, catupiry e crispy de alho-poró.', p:64 }
+    ],
+    doces: [
+      { n:'Banana com Canela', d:'Banana caramelizada, canela e leite condensado.', p:44 },
+      { n:'Chocolate com Morango', d:'Chocolate meio amargo e morangos frescos.', p:48 }
+    ]
+  };
+  var pedido = {}, menu = document.getElementById('menu');
+  function fmt(v){ return 'R$ ' + v.toFixed(2).replace('.', ','); }
+  function render(cat){
+    menu.innerHTML = '';
+    ITENS[cat].forEach(function(it){
+      var q = pedido[it.n] || 0;
+      var row = document.createElement('div'); row.className = 'pizza';
+      row.innerHTML = '<div class="info"><h3></h3><p></p></div><span class="pr"></span>' +
+        '<div class="qty"><button aria-label="Diminuir">−</button><b>' + q + '</b><button aria-label="Adicionar">+</button></div>';
+      row.querySelector('h3').textContent = it.n;
+      row.querySelector('p').textContent = it.d;
+      row.querySelector('.pr').textContent = fmt(it.p);
+      var btns = row.querySelectorAll('.qty button'), b = row.querySelector('.qty b');
+      btns[0].addEventListener('click', function(){ q = Math.max(0, q-1); pedido[it.n] = q; b.textContent = q; total(); });
+      btns[1].addEventListener('click', function(){ q++; pedido[it.n] = q; b.textContent = q; total(); });
+      menu.appendChild(row);
+    });
+  }
+  function total(){
+    var soma = 0, qtd = 0;
+    Object.keys(ITENS).forEach(function(c){ ITENS[c].forEach(function(it){ var q = pedido[it.n] || 0; soma += q * it.p; qtd += q; }); });
+    document.getElementById('cart-total').textContent = fmt(soma);
+    document.getElementById('cart-itens').textContent = qtd === 0 ? 'Nenhum item ainda' : (qtd + (qtd === 1 ? ' item no pedido' : ' itens no pedido'));
+  }
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('on'); });
+      t.classList.add('on'); render(t.getAttribute('data-cat'));
+    });
+  });
+  render('classicas'); total();
+
+  /* ---------- deslize por gatilho (só destaques) ---------- */
+  var els = document.querySelectorAll('.sl,.sr');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(el){ el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); }
+      else if(e.intersectionRatio === 0){ e.target.classList.remove('in'); }
+    });
+  }, {threshold:[0,0.2]});
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
