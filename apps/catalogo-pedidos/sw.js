@@ -1,5 +1,5 @@
-const CACHE='catalogo-pedidos-v16';
-const ARQUIVOS=['./','./index.html','./style.css','./app.js','./loja.js','./cardapio-publico.html','./publico.js','./manifest.webmanifest','./icon.svg'];
+const CACHE='catalogo-pedidos-v17';
+const ARQUIVOS=['./','./index.html','./style.css','./app.js','./licenca.js','./loja.js','./cardapio-publico.html','./publico.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQUIVOS)).then(()=>self.skipWaiting()));
 });
