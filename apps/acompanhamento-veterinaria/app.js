@@ -209,8 +209,8 @@ function renderMetricas(){
     const total=db.records.filter(r=>r.metricId===m.id).length;
     return `<div class="card linha-flex"><div><strong>${esc(m.nome)}</strong><div class="sub">${m.unidade?'Unidade: '+esc(m.unidade)+' · ':''}${total} registro${total===1?'':'s'}</div></div><button type="button" class="btn perigo mini" data-delmet="${m.id}">Remover</button></div>`;
   }).join('') : `<div class="card vazio">Nenhuma métrica cadastrada.</div>`;
-  box.querySelectorAll('[data-delmet]').forEach(b=>b.addEventListener('click',()=>{
-    if(confirm('Remover esta métrica? Os registros dela ficam guardados, sem métrica.')){ db.metrics=db.metrics.filter(m=>m.id!==b.dataset.delmet); save(); renderTudo(); toast('Métrica removida.'); }
+  box.querySelectorAll('[data-delmet]').forEach(b=>b.addEventListener('click',async ()=>{
+    if(await confirmarAcao('Remover esta métrica? Os registros dela ficam guardados, sem métrica.', 'Remover')){ db.metrics=db.metrics.filter(m=>m.id!==b.dataset.delmet); save(); renderTudo(); toast('Métrica removida.'); }
   }));
 }
 
@@ -266,9 +266,9 @@ $('#formPaciente').addEventListener('submit',e=>{
   if(id) Object.assign(db.people.find(p=>p.id===id),dados); else db.people.push({id:uid(),...dados});
   save(); $('#dlgPaciente').close(); renderTudo(); toast('Paciente salva. Código do paciente: '+codigo);
 });
-$('#btnExcluirPaciente').addEventListener('click',()=>{
+$('#btnExcluirPaciente').addEventListener('click',async ()=>{
   const id=$('#peId').value;
-  if(!confirm('Excluir esta paciente e todos os registros dela?')) return;
+  if(!await confirmarAcao('Excluir esta paciente e todos os registros dela?', 'Excluir')) return;
   db.people=db.people.filter(p=>p.id!==id); db.records=db.records.filter(r=>r.personId!==id); db.goals=(db.goals||[]).filter(g=>g.personId!==id);
   save(); $('#dlgPaciente').close(); renderTudo(); toast('Paciente excluída.');
 });
@@ -284,7 +284,7 @@ $('#formMeta').addEventListener('submit',e=>{
   if(id) Object.assign(db.goals.find(g=>g.id===id),dados); else db.goals.push({id:uid(),...dados});
   save(); $('#dlgMeta').close(); renderTudo(); toast('Meta salva.');
 });
-$('#btnExcluirMeta').addEventListener('click',()=>{
+$('#btnExcluirMeta').addEventListener('click',async ()=>{ if(!await confirmarAcao('Excluir esta meta?', 'Excluir')) return;
   db.goals=(db.goals||[]).filter(g=>g.id!==$('#mtId').value);
   save(); $('#dlgMeta').close(); renderTudo(); toast('Meta excluída.');
 });
@@ -326,7 +326,7 @@ $('#formRegistro').addEventListener('submit',e=>{
   if(id) Object.assign(db.records.find(r=>r.id===id),dados); else db.records.push({id:uid(),...dados});
   save(); $('#dlgRegistro').close(); renderTudo(); toast('Registro salvo.');
 });
-$('#btnExcluirRegistro').addEventListener('click',()=>{
+$('#btnExcluirRegistro').addEventListener('click',async ()=>{ if(!await confirmarAcao('Excluir este registro?', 'Excluir')) return;
   db.records=db.records.filter(r=>r.id!==$('#rgId').value);
   save(); $('#dlgRegistro').close(); renderTudo(); toast('Registro excluído.');
 });
@@ -400,7 +400,7 @@ $('#fileRestore').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
   f.text().then(t=>{ try{ const novo=JSON.parse(t); if(!novo.biz||!Array.isArray(novo.people)||!Array.isArray(novo.records)||!Array.isArray(novo.metrics)) throw 0; db=novo; normalizarDb(); save(); renderTudo(); toast('Backup restaurado.'); }catch(_){ toast('Arquivo de backup inválido.'); } });
 });
-$('#btnReset').addEventListener('click',()=>{ if(confirm('Apagar todos os dados e voltar à demonstração?')){ localStorage.removeItem(KEY); load(); renderTudo(); toast('Demonstração restaurada.'); } });
+$('#btnReset').addEventListener('click',async ()=>{ if(await confirmarAcao('Apagar todos os dados e voltar à demonstração?', 'Apagar tudo')){ localStorage.removeItem(KEY); load(); renderTudo(); toast('Demonstração restaurada.'); } });
 
 /* ------- Início ------- */
 load();
@@ -419,3 +419,28 @@ function aplicarTema(){
 if(window.matchMedia){ const mqT=window.matchMedia('(prefers-color-scheme: dark)'); if(mqT.addEventListener) mqT.addEventListener('change',()=>{ if(db&&db.biz&&(db.biz.tema||'auto')==='auto') aplicarTema(); }); }
 document.querySelectorAll('#segTema button').forEach(b=>b.addEventListener('click',()=>{ db.biz.tema=b.dataset.tema; save(); aplicarTema(); toast('Aparência atualizada.'); }));
 aplicarTema();
+
+/* ------- Confirmação de ação destrutiva (padrão da linha) ------- */
+function confirmarAcao(texto, rotulo) {
+  return new Promise(resolve => {
+    const dlg = document.getElementById('dlgConfirmarAcao');
+    if (!dlg) { resolve(window.confirm(texto)); return; }
+    document.getElementById('confTexto').textContent = texto;
+    const btnAcao = document.getElementById('confAcao');
+    const btnCancelar = document.getElementById('confCancelar');
+    btnAcao.textContent = rotulo || 'Excluir';
+    const limpar = valor => {
+      btnAcao.removeEventListener('click', ok);
+      btnCancelar.removeEventListener('click', nao);
+      dlg.removeEventListener('cancel', nao);
+      if (dlg.open) dlg.close();
+      resolve(valor);
+    };
+    const ok = () => limpar(true);
+    const nao = () => limpar(false);
+    btnAcao.addEventListener('click', ok);
+    btnCancelar.addEventListener('click', nao);
+    dlg.addEventListener('cancel', nao);
+    dlg.showModal();
+  });
+}
