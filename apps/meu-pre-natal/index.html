@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ad5389">
+<title>Meu Pré-Natal — Arkenesi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>try{var _d=JSON.parse(localStorage.getItem('arkenesi_meuprenatal_v1'));var _t=_d&&_d.biz&&_d.biz.tema;document.documentElement.setAttribute('data-tema',_t==='escuro'?'escuro':_t==='claro'?'claro':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'));}catch(_){}</script>
+</head>
+<body>
+<header class="topo">
+  <div class="menu-wrap">
+    <button type="button" class="btn-menu" id="btnMenuTopo" aria-label="Menu" aria-haspopup="dialog" aria-controls="menuTopo" aria-expanded="false">☰</button>
+  </div>
+  <div class="marca">
+    <div class="logo" id="logoBox">MP</div>
+    <div class="marca-txt">
+      <h1 id="bizName">Meu Pré-Natal</h1>
+      <p id="nomeGestante">Marina Duarte</p>
+    </div>
+  </div>
+  <button class="btn ghost" id="btnNovaConsultaTopo">+ Consulta</button>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" hidden></div>
+<aside class="menu-lateral" id="menuTopo" hidden role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="menu-lateral-head">
+    <span>Menu</span>
+    <button type="button" class="menu-fechar" id="btnFecharMenu" aria-label="Fechar menu">×</button>
+  </div>
+  <nav class="menu-lateral-nav" aria-label="Menu principal">
+    <button type="button" class="menu-item" id="menuGuia">Guia</button>
+    <button type="button" class="menu-item" id="menuAjustes">Ajustes</button>
+  </nav>
+</aside>
+
+<main>
+  <!-- INÍCIO -->
+  <section class="view ativa" id="view-inicio">
+    <div class="card" id="inicioCabecalho"></div>
+    <div id="inicioMarcos"></div>
+    <h2 class="titulo-view">Contrações</h2>
+    <div class="card stack">
+      <p class="muted">Na reta final, o timer registra cada contração, a duração e o intervalo entre elas. A lista fica salva aqui para você mostrar na maternidade.</p>
+      <button class="btn bloco" id="btnAbrirContracoes">Abrir o timer de contrações</button>
+    </div>
+    <h2 class="titulo-view">Últimas orientações</h2>
+    <div id="inicioOrientacoes" class="lista"></div>
+  </section>
+
+  <!-- CONSULTAS -->
+  <section class="view" id="view-consultas">
+    <button class="btn bloco" id="btnNovaConsulta" style="margin:0 0 12px">+ Nova consulta</button>
+    <div id="listaConsultas" class="lista"></div>
+  </section>
+
+  <!-- ULTRASSONS -->
+  <section class="view" id="view-ultrassons">
+    <button class="btn bloco" id="btnNovoUltrassom" style="margin:0 0 12px">+ Novo ultrassom</button>
+    <div id="listaUltrassons" class="lista"></div>
+  </section>
+
+  <!-- REGISTROS -->
+  <section class="view" id="view-registros">
+    <h2 class="titulo-view">Orientações que recebi</h2>
+    <button class="btn bloco" id="btnNovaOrientacao" style="margin:0 0 12px">+ Nova orientação</button>
+    <div id="listaOrientacoes" class="lista"></div>
+    <h2 class="titulo-view">Meus exames</h2>
+    <button class="btn bloco" id="btnNovoExame" style="margin:0 0 12px">+ Novo exame</button>
+    <div id="listaExames" class="lista"></div>
+  </section>
+
+  <!-- MARCOS -->
+  <section class="view" id="view-marcos">
+    <h2 class="titulo-view">Marcos do pré-natal</h2>
+    <div id="listaMarcos" class="lista"></div>
+    <button class="btn bloco" id="btnRelatorio" style="margin-top:12px">Imprimir o resumo do meu pré-natal</button>
+  </section>
+
+  <!-- CONTRAÇÕES -->
+  <section class="view" id="view-contracoes">
+    <button class="btn ghost" type="button" id="btnVoltarContracoes">‹ Voltar</button>
+    <h2 class="titulo-view" style="margin-top:14px">Timer de contrações</h2>
+    <div class="card" style="text-align:center">
+      <div class="ig-grande" id="timerVisor">00:00</div>
+      <p class="muted" id="timerEstado">Toque em iniciar quando a contração começar.</p>
+      <button class="btn bloco" id="btnTimer" style="margin-top:10px">Iniciar contração</button>
+    </div>
+    <div id="listaContracoes" class="lista" style="margin-top:12px"></div>
+    <button class="btn bloco perigo" id="btnLimparContracoes" hidden>Apagar os registros de contrações</button>
+  </section>
+
+  <!-- GUIA -->
+  <section class="view" id="view-guia">
+    <button class="btn ghost" type="button" id="btnVoltarGuia">‹ Voltar</button>
+    <h2 class="titulo-view" style="margin-top:14px">Guia</h2>
+    <div class="card">
+      <p><strong>Este é o seu diário de pré-natal.</strong> Ele guarda, num só lugar e só neste aparelho, o que importa da sua gestação: as orientações que você recebe, as imagens e as medidas dos ultrassons, as suas consultas, os exames e os marcos de cada fase.</p>
+      <p style="margin-top:10px">A idade gestacional e a data provável do parto são calculadas sozinhas a partir da data da sua última menstruação, que você informa nos Ajustes.</p>
+    </div>
+
+    <h2 class="titulo-view">Como usar</h2>
+    <div class="card">
+      <ol class="passos">
+        <li><strong>Preencha o seu perfil</strong>: em Ajustes → Meu perfil, coloque seu nome, a data da última menstruação, tipo sanguíneo, convênio, médico e maternidade. É a base de todos os cálculos.</li>
+        <li><strong>Registre cada consulta</strong>: peso, pressão, o que foi dito e a data da próxima. Na tela inicial, a próxima consulta aparece em destaque.</li>
+        <li><strong>Guarde os ultrassons</strong>: foto da imagem, medidas e o que você sentiu. Eles ficam na aba Ultrassons, em ordem.</li>
+        <li><strong>Anote as orientações na hora</strong>: saiu da consulta, registre na aba Registros o que o médico orientou, para não depender da memória.</li>
+        <li><strong>Acompanhe os marcos</strong>: exames e vacinas de cada fase aparecem na aba Marcos com a janela de semanas certa. Fez, é só marcar.</li>
+        <li><strong>Na reta final, use o timer de contrações</strong>: ele registra duração e intervalo, e a lista fica salva para mostrar na maternidade.</li>
+        <li><strong>Leve o resumo impresso</strong>: na aba Marcos, o botão de imprimir monta uma folha com a sua gestação, consultas e ultrassons.</li>
+      </ol>
+    </div>
+
+    <h2 class="titulo-view">Dicas práticas</h2>
+    <div class="card">
+      <ul class="dicas">
+        <li>Faça backup de tempos em tempos em Ajustes → Dados e guarde o arquivo: ele traz de volta tudo, inclusive as fotos dos ultrassons.</li>
+        <li>Fotografe o laudo dos exames na hora de registrar: fica junto do resultado.</li>
+        <li>Este app não substitui o seu médico: qualquer sintoma diferente, fale com ele ou com a maternidade.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- AJUSTES -->
+  <section class="view" id="view-ajustes">
+    <h2 class="titulo-view">Meu perfil</h2>
+    <form id="formPerfil" class="card form">
+      <label>Meu nome <input id="pfNome" required></label>
+      <label>Data da última menstruação (DUM) <input type="date" id="pfDum" required></label>
+      <div class="grid2">
+        <label>Tipo sanguíneo <input id="pfSangue" placeholder="Ex.: O+"></label>
+        <label>Convênio <input id="pfConvenio" placeholder="Ex.: Particular"></label>
+      </div>
+      <label>Médico(a) <input id="pfMedico"></label>
+      <label>Maternidade <input id="pfMaternidade"></label>
+      <label>Alergias <input id="pfAlergias"></label>
+      <label>Observações <textarea id="pfObs" rows="2"></textarea></label>
+      <button class="btn bloco" type="submit">Salvar perfil</button>
+    </form>
+
+    <h2 class="titulo-view">Personalizar o app</h2>
+    <form id="formBiz" class="card form">
+      <label>Nome do app <input id="bizNomeInput" required></label>
+      <label>Cor principal <input type="color" id="bizCorInput"></label>
+      <div class="swatches" id="swatches"></div>
+      <button class="btn bloco" type="submit">Salvar personalização</button>
+    </form>
+
+    <h2 class="titulo-view">Aparência</h2>
+    <div class="card">
+      <div class="seg seg-tema" id="segTema">
+        <button type="button" class="seg-btn" data-tema="auto">Automático</button>
+        <button type="button" class="seg-btn" data-tema="claro">Claro</button>
+        <button type="button" class="seg-btn" data-tema="escuro">Escuro</button>
+      </div>
+      <p class="muted" style="margin-top:10px">No modo automático, o app acompanha a aparência do aparelho.</p>
+    </div>
+
+    <h2 class="titulo-view">Dados</h2>
+    <div class="card stack">
+      <p class="muted">Tudo fica salvo neste aparelho. Faça backup para trocar de celular sem perder nada.</p>
+      <button class="btn bloco" id="btnBackup">Baixar backup (JSON)</button>
+      <label class="btn bloco ghost filelabel">Restaurar backup <input type="file" id="fileRestore" accept=".json" hidden></label>
+      <button class="btn bloco perigo" id="btnReset">Apagar tudo e voltar à demonstração</button>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <button data-view="inicio" class="ativa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 17 3.5 13.6 3.5 9.9A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.9c0 3.7-2.9 7.1-8.5 10.8z"/></svg><span>Início</span></button>
+  <button data-view="consultas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5h15"/><path d="M16.9 4.1a1.9 1.9 0 0 1 2.7 2.7L8.2 18.2l-3.4.9.9-3.4z"/></svg><span>Consultas</span></button>
+  <button data-view="ultrassons"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m5 17.5 4.5-4 3 2.6 2.7-2.3 3.8 3.7"/></svg><span>Ultrassons</span></button>
+  <button data-view="registros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9L19.5 8v12.5h-13.5z"/><path d="M14.5 3.5v5h5"/><path d="M9 12.5h6M9 16h6"/></svg><span>Registros</span></button>
+  <button data-view="marcos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v15.5a.5.5 0 0 0 .5.5H20"/><path d="m5.5 15 4.2-4.5 3 2.8 5.6-5.8"/><path d="M14.6 7.3h3.7v3.7"/></svg><span>Marcos</span></button>
+</nav>
+
+<!-- MODAL CONSULTA -->
+<dialog id="dlgConsulta">
+  <form method="dialog" class="form" id="formConsulta">
+    <h3 id="dlgConsultaTitulo">Nova consulta</h3>
+    <input type="hidden" id="csId">
+    <div class="grid2">
+      <label>Data <input type="date" id="csData" required></label>
+      <label>Peso (kg) <input type="number" id="csPeso" step="0.1" min="0"></label>
+    </div>
+    <div class="grid2">
+      <label>Pressão: sistólica <input type="number" id="csPaSys" min="0" placeholder="Ex.: 110"></label>
+      <label>Pressão: diastólica <input type="number" id="csPaDia" min="0" placeholder="Ex.: 70"></label>
+    </div>
+    <label>O que foi dito e feito <textarea id="csObs" rows="3"></textarea></label>
+    <label>Próxima consulta <input type="date" id="csProxima"></label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirConsulta" hidden>Excluir consulta</button>
+  </form>
+</dialog>
+
+<!-- MODAL ULTRASSOM -->
+<dialog id="dlgUltrassom">
+  <form method="dialog" class="form" id="formUltrassom">
+    <h3 id="dlgUltrassomTitulo">Novo ultrassom</h3>
+    <input type="hidden" id="usId">
+    <div>
+      <span class="rotulo-campo">Imagem do ultrassom</span>
+      <div class="logo-edit">
+        <img id="usFotoPreview" class="foto-prev" alt="" hidden>
+        <div class="logo-edit-acoes">
+          <label class="btn ghost mini filelabel">Escolher da galeria <input type="file" id="fileFotoUs" accept="image/*" hidden></label>
+          <button class="btn perigo mini" type="button" id="btnRemoverFotoUs" hidden>Remover foto</button>
+        </div>
+      </div>
+    </div>
+    <label>Nome do exame <input id="usTitulo" required placeholder="Ex.: Ultrassom morfológico"></label>
+    <label>Data <input type="date" id="usData" required></label>
+    <div class="grid2">
+      <label>Peso estimado (g) <input type="number" id="usPeso" step="1" min="0"></label>
+      <label>Comprimento (cm) <input type="number" id="usComp" step="0.1" min="0"></label>
+    </div>
+    <label>O que eu senti e o que foi dito <textarea id="usObs" rows="3"></textarea></label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirUltrassom" hidden>Excluir ultrassom</button>
+  </form>
+</dialog>
+
+<!-- MODAL ORIENTAÇÃO -->
+<dialog id="dlgOrientacao">
+  <form method="dialog" class="form" id="formOrientacao">
+    <h3 id="dlgOrientacaoTitulo">Nova orientação</h3>
+    <input type="hidden" id="orId">
+    <div class="grid2">
+      <label>Data <input type="date" id="orData" required></label>
+      <label>Quem orientou <input id="orOrigem" placeholder="Ex.: Dra. Paula, consulta"></label>
+    </div>
+    <label>Orientação <textarea id="orTexto" rows="4" required></textarea></label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirOrientacao" hidden>Excluir orientação</button>
+  </form>
+</dialog>
+
+<!-- MODAL EXAME -->
+<dialog id="dlgExame">
+  <form method="dialog" class="form" id="formExame">
+    <h3 id="dlgExameTitulo">Novo exame</h3>
+    <input type="hidden" id="exId">
+    <div>
+      <span class="rotulo-campo">Foto do laudo (opcional)</span>
+      <div class="logo-edit">
+        <img id="exFotoPreview" class="foto-prev" alt="" hidden>
+        <div class="logo-edit-acoes">
+          <label class="btn ghost mini filelabel">Escolher da galeria <input type="file" id="fileFotoEx" accept="image/*" hidden></label>
+          <button class="btn perigo mini" type="button" id="btnRemoverFotoEx" hidden>Remover foto</button>
+        </div>
+      </div>
+    </div>
+    <label>Nome do exame <input id="exNome" required></label>
+    <label>Data <input type="date" id="exData" required></label>
+    <label>Resultado <textarea id="exResultado" rows="3"></textarea></label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirExame" hidden>Excluir exame</button>
+  </form>
+</dialog>
+
+<div id="relatorioPrint"></div>
+<div id="toast"></div>
+<script src="licenca.js"></script>
+<script src="loja.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
