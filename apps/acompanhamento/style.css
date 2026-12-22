@@ -341,3 +341,8 @@ input,select,textarea{padding-top:12px;padding-bottom:12px}
 /* Auditoria do fade (21/12/2026): spans internos esticam até o fim do espaço. */
 #listaPessoas .pessoa-id .nome{flex:1 1 auto;min-width:0}
 #listaMetas .linha-flex>.nome,#alMetas .linha-flex>.nome{flex:1 1 auto;min-width:0}
+
+/* Padrão Arkenesi: 16px entre a barra superior e o primeiro conteúdo de cada página.
+   O main já tem padding-top de 16px; esta regra zera a margem superior do primeiro
+   elemento de cada página para nada somar por cima dos 16px. */
+main>*:first-child,.view>*:first-child,#fluxo>*:first-child,#loginBox>*:first-child,#conteudoAluno>*:first-child{margin-top:0!important}
