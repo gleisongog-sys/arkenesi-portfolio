@@ -489,7 +489,6 @@ function fecharAjuda(){
   window.scrollTo({top:0});
 }
 $('#btnAjudaResumo').addEventListener('click',abrirAjuda);
-$('#btnAjudaAjustes').addEventListener('click',abrirAjuda);
 $('#btnVoltarAjuda').addEventListener('click',fecharAjuda);
 
 $('#btnNovoTopo').addEventListener('click',()=>abrirLancamento(null));
