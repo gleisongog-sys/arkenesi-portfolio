@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#65a30d">
+<title>Feira e Produção — Arkenesi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>try{var _d=JSON.parse(localStorage.getItem('arkenesi_feira_v1'));var _t=_d&&_d.biz&&_d.biz.tema;document.documentElement.setAttribute('data-tema',_t==='escuro'?'escuro':_t==='claro'?'claro':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'));}catch(_){}</script>
+</head>
+<body>
+<header class="topo">
+  <button type="button" class="btn-menu" id="btnMenuTopo" aria-label="Menu" aria-haspopup="true" aria-expanded="false">☰</button>
+  <div class="marca">
+    <div class="logo" id="logoBox">PS</div>
+    <div class="marca-txt">
+      <h1 id="bizName">Produtos do Sítio</h1>
+      <p>Feira e produção</p>
+    </div>
+  </div>
+  <div class="topo-acoes">
+    <button class="btn ghost" id="btnNovoProdutoTopo">+ Produto</button>
+  </div>
+</header>
+
+<!-- MENU LATERAL (gaveta da esquerda): Guia e Ajustes -->
+<div class="gaveta-fundo" id="gavetaFundo"></div>
+<aside class="gaveta" id="menuTopo" aria-label="Menu">
+  <div class="gaveta-cab">
+    <strong>Menu</strong>
+    <button type="button" class="gaveta-fechar" id="btnFecharMenu" aria-label="Fechar menu">✕</button>
+  </div>
+  <button type="button" class="menu-item" id="menuGuia"><span class="menu-ico" aria-hidden="true">📖</span>Guia</button>
+  <button type="button" class="menu-item" id="menuAjustes"><span class="menu-ico" aria-hidden="true">⚙️</span>Ajustes</button>
+</aside>
+
+<main>
+  <!-- VENDER (PDV) -->
+  <section class="view ativa" id="view-vender">
+    <div class="linha-controles">
+      <input type="search" id="buscaVenda" placeholder="Buscar produto ou código...">
+      <button class="btn" id="btnEscanearVenda">📷 Escanear</button>
+    </div>
+    <div id="gradeProdutos" class="grade"></div>
+
+    <div class="card venda-box">
+      <h2 class="titulo-view" style="margin-top:0">Venda atual</h2>
+      <div id="listaCarrinho"></div>
+      <div class="linha-flex total-linha"><span>Total</span><span class="total" id="totalVenda">R$ 0,00</span></div>
+      <label class="campo">Forma de pagamento
+        <select id="formaPag">
+          <option value="dinheiro">Dinheiro</option>
+          <option value="pix">Pix</option>
+          <option value="cartao">Cartão</option>
+          <option value="prazo">A prazo / Fiado</option>
+        </select>
+      </label>
+      <button class="btn bloco" id="btnFinalizar">Finalizar venda</button>
+      <button class="btn bloco ghost" id="btnLimparCarrinho">Limpar venda</button>
+    </div>
+  </section>
+
+  <!-- PRODUTOS -->
+  <section class="view" id="view-produtos">
+    <div id="avisosEstoque"></div>
+    <div class="linha-controles">
+      <input type="search" id="buscaProduto" placeholder="Buscar produto ou código...">
+      <button class="btn" id="btnNovoProduto">+ Produto</button>
+    </div>
+    <div id="listaProdutos" class="lista"></div>
+  </section>
+
+  <!-- CAIXA -->
+  <section class="view" id="view-caixa">
+    <div class="linha-controles">
+      <input type="date" id="dataCaixa">
+      <button class="btn" id="btnNovoLanc">+ Lançamento</button>
+    </div>
+    <div class="resumo">
+      <div class="card resumo-item"><span>Entradas</span><strong class="verde" id="resEntradas">R$ 0,00</strong></div>
+      <div class="card resumo-item"><span>Saídas</span><strong class="vermelho" id="resSaidas">R$ 0,00</strong></div>
+      <div class="card resumo-item"><span>Saldo do dia</span><strong id="resSaldo">R$ 0,00</strong></div>
+    </div>
+    <h2 class="titulo-view">Fechamento do dia</h2>
+    <div id="fechamentoBox"></div>
+    <h2 class="titulo-view">Lançamentos do dia</h2>
+    <div id="listaCaixa" class="lista"></div>
+  </section>
+
+  <!-- CONTAS -->
+  <section class="view" id="view-contas">
+    <div id="alertaContas"></div>
+
+    <div class="secao-head">
+      <h2 class="titulo-view">Contas a receber — fiado de clientes</h2>
+    </div>
+    <div id="listaReceber" class="lista"></div>
+
+    <div class="secao-head">
+      <h2 class="titulo-view">Contas a pagar</h2>
+    </div>
+    <div id="listaPagar" class="lista"></div>
+
+    <div class="secao-head">
+      <h2 class="titulo-view">Compras de mercadoria</h2>
+      <button class="btn" id="btnNovaCompra">+ Nova compra</button>
+    </div>
+    <div id="listaCompras" class="lista"></div>
+
+    <div class="secao-head">
+      <h2 class="titulo-view">Fornecedores</h2>
+      <button class="btn" id="btnNovoFornecedor">+ Novo fornecedor</button>
+    </div>
+    <div id="listaFornecedores" class="lista"></div>
+  </section>
+
+  <!-- RELATÓRIOS -->
+  <section class="view" id="view-relatorios">
+    <div class="linha-controles">
+      <input type="date" id="dataRel">
+      <div class="seg" id="segPeriodo">
+        <button type="button" class="seg-btn" data-per="dia">Dia</button>
+        <button type="button" class="seg-btn" data-per="semana">Semana</button>
+        <button type="button" class="seg-btn ativa" data-per="mes">Mês</button>
+      </div>
+    </div>
+    <div id="relBox"></div>
+  </section>
+
+  <!-- COMO USAR -->
+  <section class="view" id="view-ajuda">
+    <div class="secao-head">
+      <h2 class="titulo-view">Como usar o app</h2>
+      <button class="btn ghost mini" id="btnVoltarAjuda">← Voltar</button>
+    </div>
+    <div class="card guia">
+      <h3>O que este app faz</h3>
+      <p>Ele cuida da rotina da sua loja num só lugar: você vende no balcão, controla o estoque, acompanha o dinheiro que entra e sai, registra as compras dos fornecedores, organiza as contas a pagar e o fiado dos clientes — e ainda vê relatórios simples para saber como o negócio está indo. Tudo fica salvo neste aparelho.</p>
+    </div>
+    <div class="card guia">
+      <h3>Primeiros passos</h3>
+      <ol class="passos">
+        <li><strong>Deixe o app com a cara da sua loja.</strong> Nos Ajustes, coloque o nome do negócio, a logomarca e a cor que você preferir.</li>
+        <li><strong>Confira seus produtos.</strong> Na aba Produtos, ajuste preço e estoque do que você já vende e cadastre o que faltar pelo botão + Produto, no topo da tela. Se quiser, coloque a foto de cada produto escolhendo da galeria do celular.</li>
+        <li><strong>Cadastre seus fornecedores.</strong> Na aba Contas, em Fornecedores, toque em + Novo fornecedor e anote nome e telefone.</li>
+        <li><strong>Faça sua primeira venda.</strong> Na aba Vender, toque nos produtos, confira o total, escolha como o cliente pagou e finalize. O estoque baixa sozinho e o valor cai no caixa.</li>
+        <li><strong>Proteja seus dados.</strong> De tempos em tempos, vá em Ajustes → Dados → Baixar backup e guarde o arquivo. Se trocar de celular, é ele que traz tudo de volta.</li>
+      </ol>
+    </div>
+    <div class="card guia">
+      <h3>Cada área, em poucas palavras</h3>
+      <p><strong>Vender</strong> — é o caixa do balcão. Toque nos produtos para montar a venda, ou toque em 📷 Escanear e monte a venda lendo o código de barras de cada embalagem com a câmera. Se o cliente for pagar depois, escolha "A prazo / Fiado": a venda baixa o estoque e vira uma conta a receber dele.</p>
+      <p><strong>Produtos</strong> — sua lista de mercadorias, com custo, preço, estoque atual e estoque mínimo. Cada produto pode guardar o código de barras da embalagem, que é o que o leitor da tela de venda reconhece. Quando algo chega, use "+ Entrada de estoque" ou registre a compra na aba Contas.</p>
+      <p><strong>Caixa</strong> — o dinheiro do dia: quanto entrou, quanto saiu e o fechamento com os totais por forma de pagamento. Despesas e outros movimentos entram pelo botão + Lançamento, no topo.</p>
+      <p><strong>Contas</strong> — tudo que você tem a receber e a pagar. O fiado dos clientes aparece em "Contas a receber"; quando uma conta vence, ela ganha destaque e, no fiado, aparece o botão para cobrar pelo WhatsApp. As compras de mercadoria ficam registradas aqui e geram a conta a pagar do fornecedor automaticamente. O selo vermelho na aba Contas avisa quantas contas estão vencidas.</p>
+      <p><strong>Relatórios</strong> — o raio-x do negócio: vendas do dia, da semana ou do mês, produtos mais vendidos, quanto vale seu estoque e o resultado simples do período (vendas menos compras menos despesas), além do fluxo de caixa completo.</p>
+      <p><strong>Ajustes</strong> — nome, logomarca e cor da loja, aparência clara ou escura e o backup dos seus dados.</p>
+    </div>
+    <div class="card guia">
+      <h3>Vender com o leitor de código de barras</h3>
+      <p>Na aba Vender, o botão <strong>📷 Escanear</strong> abre a câmera do aparelho como leitor: é só apontar para o código de barras da embalagem que o produto entra na venda na hora, com um bip de confirmação. Pode escanear um produto atrás do outro, sem fechar a câmera — toque em Concluir quando terminar.</p>
+      <p>Para o leitor reconhecer um produto, ele precisa ter o código cadastrado. Faça isso <strong>uma única vez por produto</strong>: na aba Produtos, abra o produto (ou cadastre um novo), toque em 📷 Escanear ao lado do campo "Código de barras" e aponte para a embalagem — o código real do produto fica gravado. Se preferir, digite os números do código no campo. Depois disso, a busca das telas Vender e Produtos também encontra o produto digitando o código.</p>
+      <p>No primeiro uso, o aparelho pede <strong>permissão para usar a câmera</strong> — é só aceitar. Se a câmera não estiver disponível, o app avisa e você pode digitar o código na mesma tela do leitor.</p>
+    </div>
+    <div class="card guia">
+      <h3>Dicas práticas</h3>
+      <ul class="dicas">
+        <li>Quando vender fiado, anote nome e WhatsApp do cliente: é com esses dados que você cobra depois, em um toque.</li>
+        <li>Registre a compra no mesmo dia em que a mercadoria chegar. O estoque sobe e a conta a pagar nasce junto — nada fica esquecido.</li>
+        <li>Olhe o selo vermelho da aba Contas toda manhã: ele mostra as contas vencidas que pedem atenção.</li>
+        <li>No fim do dia, confira o fechamento na aba Caixa antes de fechar a loja.</li>
+        <li>Produto com foto vende mais rápido no balcão: a equipe reconhece o item de relance na tela de venda.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- AJUSTES -->
+  <section class="view" id="view-ajustes">
+    <h2 class="titulo-view">Personalizar o app</h2>
+    <form id="formBiz" class="card form">
+      <label>Nome do negócio <input id="bizNomeInput" required></label>
+      <div class="campo-foto">
+        <span class="rotulo-foto">Logomarca do negócio</span>
+        <div class="foto-linha">
+          <div class="logo-preview" id="logoPreview">PS</div>
+          <div class="foto-acoes">
+            <label class="btn ghost mini filelabel">Escolher imagem da galeria <input type="file" id="fileLogo" accept="image/*" hidden></label>
+            <button type="button" class="btn ghost mini" id="btnRemoverLogo" hidden>Remover logo</button>
+          </div>
+        </div>
+        <p class="muted">A imagem fica salva no app e aparece no cabeçalho.</p>
+      </div>
+      <label>Iniciais da logo (1-2 letras, usadas sem imagem) <input id="bizLogoInput" maxlength="2"></label>
+      <label>Cor principal <input type="color" id="bizCorInput"></label>
+      <div class="swatches" id="swatches"></div>
+      <button class="btn bloco" type="submit">Salvar personalização</button>
+    </form>
+    <h2 class="titulo-view">Aparência</h2>
+    <div class="card">
+      <div class="seg seg-tema" id="segTema">
+        <button type="button" class="seg-btn" data-tema="auto">Automático</button>
+        <button type="button" class="seg-btn" data-tema="claro">Claro</button>
+        <button type="button" class="seg-btn" data-tema="escuro">Escuro</button>
+      </div>
+      <p class="muted" style="margin-top:10px">No modo automático, o app acompanha a aparência do aparelho.</p>
+    </div>
+    <h2 class="titulo-view">Dados</h2>
+    <div class="card stack">
+      <p class="muted">Os dados ficam salvos neste aparelho. Faça backup para trocar de celular sem perder nada.</p>
+      <button class="btn bloco" id="btnBackup">Baixar backup (JSON)</button>
+      <label class="btn bloco ghost filelabel">Restaurar backup <input type="file" id="fileRestore" accept=".json" hidden></label>
+      <button class="btn bloco perigo" id="btnReset">Apagar tudo e voltar à demonstração</button>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <button data-view="vender" class="ativa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.5h14l-1.1 12A2 2 0 0 1 15.9 21H8.1a2 2 0 0 1-2-1.5z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg><span>Vender</span></button>
+  <button data-view="produtos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6.8v10.4L12 21l7.5-3.8V6.8z"/><path d="M4.5 6.8 12 10.6l7.5-3.8M12 10.6V21"/></svg><span>Produtos</span></button>
+  <button data-view="caixa"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="6" width="18.4" height="12" rx="2"/><circle cx="12" cy="12" r="2.9"/><path d="M6 9.2v.2M18 14.6v.2"/></svg><span>Caixa</span></button>
+  <button data-view="contas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9L19.5 8v12a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V5A1.5 1.5 0 0 1 6 3.5Z"/><path d="M14.5 3.5V8.5H19.5"/><path d="M8 13h8M8 16.5h5"/></svg><span>Contas</span><span class="badge-tab" id="badgeContas" hidden>0</span></button>
+  <button data-view="relatorios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg><span>Relatórios</span></button>
+</nav>
+
+<!-- MODAL PRODUTO -->
+<dialog id="dlgProduto">
+  <form method="dialog" class="form" id="formProduto">
+    <h3 id="dlgProdutoTitulo">Novo produto</h3>
+    <input type="hidden" id="prId">
+    <label>Nome <input id="prNome" required></label>
+    <div class="campo-foto">
+      <span class="rotulo-foto">Foto do produto</span>
+      <div class="foto-linha">
+        <img class="foto-preview" id="prFotoPreview" alt="Foto do produto" hidden>
+        <div class="foto-acoes">
+          <label class="btn ghost mini filelabel">Escolher foto da galeria <input type="file" id="fileFotoProduto" accept="image/*" hidden></label>
+          <button type="button" class="btn ghost mini" id="btnRemoverFoto" hidden>Remover foto</button>
+        </div>
+      </div>
+    </div>
+    <label>Código <input id="prCodigo" placeholder="Ex.: 001"></label>
+    <label>Código de barras
+      <span class="campo-scan">
+        <input id="prCodigoBarras" inputmode="numeric" autocomplete="off" placeholder="EAN da embalagem">
+        <button type="button" class="btn ghost mini" id="btnEscanearProduto">📷 Escanear</button>
+      </span>
+    </label>
+    <div class="grid2">
+      <label>Custo (R$) <input type="number" id="prCusto" min="0" step="0.01" value="0"></label>
+      <label>Preço de venda (R$) <input type="number" id="prPreco" min="0" step="0.01" value="0"></label>
+    </div>
+    <div class="grid2">
+      <label>Estoque <input type="number" id="prEstoque" min="0" step="1" value="0"></label>
+      <label>Estoque mínimo <input type="number" id="prMinimo" min="0" step="1" value="0"></label>
+    </div>
+    <label>Unidade
+      <select id="prUnidade">
+        <option value="un">un (unidade)</option>
+        <option value="kg">kg</option>
+        <option value="L">L (litro)</option>
+        <option value="pct">pct (pacote)</option>
+        <option value="cx">cx (caixa)</option>
+        <option value="dz">dz (dúzia)</option>
+      </select>
+    </label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirPr" hidden>Excluir produto</button>
+  </form>
+</dialog>
+
+<!-- MODAL ENTRADA DE ESTOQUE -->
+<dialog id="dlgEntrada">
+  <form method="dialog" class="form" id="formEntrada">
+    <h3>Entrada de estoque</h3>
+    <input type="hidden" id="enId">
+    <p class="muted" id="enProdutoNome"></p>
+    <label>Quantidade que chegou <input type="number" id="enQtd" min="1" step="1" value="1" required></label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Registrar entrada</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- MODAL LANÇAMENTO DE CAIXA -->
+<dialog id="dlgLanc">
+  <form method="dialog" class="form" id="formLanc">
+    <h3>Novo lançamento</h3>
+    <label>Tipo
+      <select id="lcTipo">
+        <option value="entrada">Entrada</option>
+        <option value="saida">Saída</option>
+      </select>
+    </label>
+    <label>Descrição <input id="lcDesc" required placeholder="Ex.: Pagamento de fornecedor"></label>
+    <div class="grid2">
+      <label>Valor (R$) <input type="number" id="lcValor" min="0.01" step="0.01" required></label>
+      <label>Data <input type="date" id="lcData" required></label>
+    </div>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- MODAL FIADO (VENDA A PRAZO) -->
+<dialog id="dlgFiado">
+  <form method="dialog" class="form" id="formFiado">
+    <h3>Venda a prazo — fiado</h3>
+    <p class="muted">A venda baixa o estoque agora e vira uma conta a receber do cliente. O valor entra no caixa quando o cliente pagar.</p>
+    <p class="linha-flex"><span>Total da venda</span><strong id="fiadoTotal">R$ 0,00</strong></p>
+    <label>Cliente <input id="fiCliente" list="listaClientesFiado" required placeholder="Nome do cliente"></label>
+    <datalist id="listaClientesFiado"></datalist>
+    <label>WhatsApp do cliente <input id="fiWhats" type="tel" inputmode="numeric" placeholder="DDD + número (para cobrança)"></label>
+    <label>Vencimento <input type="date" id="fiVencimento" required></label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Registrar fiado</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- MODAL FORNECEDOR -->
+<dialog id="dlgFornecedor">
+  <form method="dialog" class="form" id="formFornecedor">
+    <h3 id="dlgFornecedorTitulo">Novo fornecedor</h3>
+    <input type="hidden" id="foId">
+    <label>Nome <input id="foNome" required></label>
+    <label>WhatsApp / telefone <input id="foWhats" type="tel" inputmode="numeric" placeholder="DDD + número"></label>
+    <label>Observações <input id="foObs" placeholder="Ex.: Colheita às segundas e quintas"></label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirFo" hidden>Excluir fornecedor</button>
+  </form>
+</dialog>
+
+<!-- MODAL COMPRA DE MERCADORIA -->
+<dialog id="dlgCompra">
+  <form method="dialog" class="form" id="formCompra">
+    <h3>Registrar compra</h3>
+    <p class="muted">Os itens entram no estoque e a compra vira uma conta a pagar do fornecedor.</p>
+    <label>Fornecedor
+      <select id="cpFornecedor" required></select>
+    </label>
+    <div id="compraItens"></div>
+    <button type="button" class="btn ghost bloco" id="btnAddItemCompra">+ Adicionar item</button>
+    <div class="grid2">
+      <label>Data da compra <input type="date" id="cpData" required></label>
+      <label>Vencimento da conta <input type="date" id="cpVencimento" required></label>
+    </div>
+    <p class="linha-flex total-linha"><span>Total da compra</span><span class="total" id="cpTotal">R$ 0,00</span></p>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Registrar compra</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- MODAL RESET DA DEMONSTRAÇÃO -->
+<dialog id="dlgReset">
+  <form method="dialog" class="form" id="formReset">
+    <h3>Apagar tudo e voltar à demonstração?</h3>
+    <p class="muted">Os dados atuais serão apagados e substituídos pelos dados da demonstração. Essa ação não pode ser desfeita.</p>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="button" class="btn perigo" id="btnConfirmarReset">Apagar e restaurar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- MODAL BAIXA DE CONTA -->
+<dialog id="dlgBaixa">
+  <form method="dialog" class="form" id="formBaixa">
+    <h3 id="dlgBaixaTitulo">Baixa de conta</h3>
+    <input type="hidden" id="bxId">
+    <input type="hidden" id="bxModo">
+    <p class="muted" id="bxResumo"></p>
+    <div class="grid2">
+      <label>Forma
+        <select id="bxForma">
+          <option value="dinheiro">Dinheiro</option>
+          <option value="pix">Pix</option>
+          <option value="cartao">Cartão</option>
+        </select>
+      </label>
+      <label>Data <input type="date" id="bxData" required></label>
+    </div>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn" id="btnConfirmarBaixa">Confirmar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- LEITOR DE CÓDIGO DE BARRAS (tela cheia, câmera do aparelho).
+     É um <dialog> modal para ficar ACIMA do diálogo de produto
+     quando a leitura parte do formulário. -->
+<dialog id="scanner" class="scanner" aria-label="Leitor de código de barras">
+  <div class="scanner-topo">
+    <strong>📷 Escanear código de barras</strong>
+    <button type="button" class="scanner-fechar" id="btnFecharScanner" aria-label="Fechar leitor">✕</button>
+  </div>
+  <div class="scanner-palco">
+    <video id="scannerVideo" playsinline muted></video>
+    <div class="scanner-mira" aria-hidden="true"></div>
+    <div class="scanner-ultimo" id="scannerUltimo" hidden></div>
+  </div>
+  <p class="scanner-msg" id="scannerMsg">Abrindo a câmera...</p>
+  <div class="scanner-oferta" id="scannerOferta" hidden>
+    <p id="scannerOfertaTxt"></p>
+    <div class="scanner-oferta-acoes">
+      <button type="button" class="btn" id="btnOfertaCadastrar">Cadastrar produto</button>
+      <button type="button" class="btn ghost" id="btnOfertaContinuar">Continuar escaneando</button>
+    </div>
+  </div>
+  <div class="scanner-erro" id="scannerErro" hidden>
+    <p id="scannerErroTxt"></p>
+    <div class="scanner-manual">
+      <input id="scannerManual" inputmode="numeric" autocomplete="off" placeholder="Digite o código de barras">
+      <button type="button" class="btn" id="btnScannerManual">Usar código</button>
+    </div>
+  </div>
+  <button type="button" class="btn bloco scanner-concluir" id="btnConcluirScanner">Concluir</button>
+</dialog>
+
+<div id="toast"></div>
+<script src="licenca.js"></script>
+<script src="loja.js"></script>
+<script src="leitor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
