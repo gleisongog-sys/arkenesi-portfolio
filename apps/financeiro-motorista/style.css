@@ -319,3 +319,7 @@ input,select,textarea{padding-top:12px;padding-bottom:12px}
    O main já tem padding-top de 16px; esta regra zera a margem superior do primeiro
    elemento de cada página para nada somar por cima dos 16px. */
 main>*:first-child,.view>*:first-child,#fluxo>*:first-child,#loginBox>*:first-child,#conteudoAluno>*:first-child{margin-top:0!important}
+
+/* Confirmação de ação destrutiva (padrão da linha) */
+.confirmar-acoes{justify-content:space-between}
+#dlgConfirmarAcao p{margin:2px 0 6px}

@@ -1,4 +1,4 @@
-const CACHE='acompanhamento-v16';
+const CACHE='acompanhamento-v18';
 const ARQUIVOS=['./','./index.html','./style.css','./app.js','./licenca.js','./loja.js','./aluno.html','./aluno.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQUIVOS)).then(()=>self.skipWaiting()));

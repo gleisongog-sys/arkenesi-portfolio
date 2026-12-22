@@ -401,7 +401,7 @@ $('#formLancamento').addEventListener('submit',e=>{
   mesResumo=mesDe(dados.data); $('#filtroMes').value=mesDe(dados.data);
   renderResumo(); renderLancamentos(); preencherFiltroCategorias(); toast('Lançamento salvo.');
 });
-$('#btnExcluirLc').addEventListener('click',()=>{ db.lancamentos=db.lancamentos.filter(l=>l.id!==$('#lcId').value); save(); $('#dlgLancamento').close(); renderResumo(); renderLancamentos(); preencherFiltroCategorias(); toast('Lançamento excluído.'); });
+$('#btnExcluirLc').addEventListener('click',async ()=>{ if(!await confirmarAcao('Excluir este lançamento?', 'Excluir')) return; db.lancamentos=db.lancamentos.filter(l=>l.id!==$('#lcId').value); save(); $('#dlgLancamento').close(); renderResumo(); renderLancamentos(); preencherFiltroCategorias(); toast('Lançamento excluído.'); });
 
 /* ------- Conta: abrir/salvar/excluir ------- */
 function abrirConta(id){
@@ -421,7 +421,7 @@ $('#formConta').addEventListener('submit',e=>{
   else adicionarConta(dados);
   $('#dlgConta').close(); renderContas(); renderResumo(); toast('Conta salva.');
 });
-$('#btnExcluirCt').addEventListener('click',()=>{ db.contas=db.contas.filter(c=>c.id!==$('#ctId').value); save(); $('#dlgConta').close(); renderContas(); renderResumo(); toast('Conta excluída.'); });
+$('#btnExcluirCt').addEventListener('click',async ()=>{ if(!await confirmarAcao('Excluir esta conta?', 'Excluir')) return; db.contas=db.contas.filter(c=>c.id!==$('#ctId').value); save(); $('#dlgConta').close(); renderContas(); renderResumo(); toast('Conta excluída.'); });
 
 /* ------- Meta: abrir/salvar/excluir ------- */
 function abrirMeta(id){
@@ -438,7 +438,7 @@ $('#formMeta').addEventListener('submit',e=>{
   if(id) Object.assign(db.metas.find(m=>m.id===id),dados); else db.metas.push({id:uid(),...dados});
   save(); $('#dlgMeta').close(); renderMetas(); toast('Meta salva.');
 });
-$('#btnExcluirMt').addEventListener('click',()=>{ db.metas=db.metas.filter(m=>m.id!==$('#mtId').value); save(); $('#dlgMeta').close(); renderMetas(); toast('Meta excluída.'); });
+$('#btnExcluirMt').addEventListener('click',async ()=>{ if(!await confirmarAcao('Excluir esta meta?', 'Excluir')) return; db.metas=db.metas.filter(m=>m.id!==$('#mtId').value); save(); $('#dlgMeta').close(); renderMetas(); toast('Meta excluída.'); });
 
 /* ------- Orçamento: abrir/salvar/excluir ------- */
 function abrirOrcamento(id){
@@ -457,7 +457,7 @@ $('#formOrcamento').addEventListener('submit',e=>{
   else definirOrcamento(cat,limite);
   $('#dlgOrcamento').close(); renderOrcamentos(); toast('Limite salvo.');
 });
-$('#btnExcluirOrc').addEventListener('click',()=>{ db.orcamentos=db.orcamentos.filter(x=>x.id!==$('#orcId').value); save(); $('#dlgOrcamento').close(); renderOrcamentos(); toast('Limite excluído.'); });
+$('#btnExcluirOrc').addEventListener('click',async ()=>{ if(!await confirmarAcao('Excluir este limite?', 'Excluir')) return; db.orcamentos=db.orcamentos.filter(x=>x.id!==$('#orcId').value); save(); $('#dlgOrcamento').close(); renderOrcamentos(); toast('Limite excluído.'); });
 
 /* ------- Navegação e controles ------- */
 document.querySelectorAll('.tabbar button').forEach(b=>b.addEventListener('click',()=>{
@@ -555,7 +555,7 @@ $('#fileRestore').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
   f.text().then(t=>{ try{ const novo=JSON.parse(t); if(!novo.biz||!Array.isArray(novo.lancamentos)||!Array.isArray(novo.contas)||!Array.isArray(novo.metas)) throw 0; db=novo; normalizarDb(); save(); mesResumo=mesAtual(); $('#filtroMes').value=mesAtual(); renderTudo(); toast('Backup restaurado.'); }catch(_){ toast('Arquivo de backup inválido.'); } });
 });
-$('#btnReset').addEventListener('click',()=>{ if(confirm('Apagar todos os dados e voltar à demonstração?')){ localStorage.removeItem(KEY); load(); mesResumo=mesAtual(); $('#filtroMes').value=mesAtual(); renderTudo(); toast('Demonstração restaurada.'); } });
+$('#btnReset').addEventListener('click',async ()=>{ if(await confirmarAcao('Apagar todos os dados e voltar à demonstração?', 'Apagar tudo')){ localStorage.removeItem(KEY); load(); mesResumo=mesAtual(); $('#filtroMes').value=mesAtual(); renderTudo(); toast('Demonstração restaurada.'); } });
 
 /* ------- API para testes ------- */
 window.FinAPI={getDB:()=>db,salvar:save,renderTudo,abrirAjuda,fecharAjuda,totaisDoMes,despesasPorCategoria,contasVencidas,proximosVencimentos,progressoMeta,marcarContaPaga,adicionarAporte,adicionarLancamento,adicionarConta,fluxoProjetado,ocorrenciasPendentes,lancarOcorrencia,definirOrcamento,usoOrcamento,statusOrcamento,comparativoMeses,gerarCSV,stepData,somaMeses,KEY};
@@ -579,3 +579,28 @@ function aplicarTema(){
 if(window.matchMedia){ const mqT=window.matchMedia('(prefers-color-scheme: dark)'); if(mqT.addEventListener) mqT.addEventListener('change',()=>{ if(db&&db.biz&&(db.biz.tema||'auto')==='auto') aplicarTema(); }); }
 document.querySelectorAll('#segTema button').forEach(b=>b.addEventListener('click',()=>{ db.biz.tema=b.dataset.tema; save(); aplicarTema(); toast('Aparência atualizada.'); }));
 aplicarTema();
+
+/* ------- Confirmação de ação destrutiva (padrão da linha) ------- */
+function confirmarAcao(texto, rotulo) {
+  return new Promise(resolve => {
+    const dlg = document.getElementById('dlgConfirmarAcao');
+    if (!dlg) { resolve(window.confirm(texto)); return; }
+    document.getElementById('confTexto').textContent = texto;
+    const btnAcao = document.getElementById('confAcao');
+    const btnCancelar = document.getElementById('confCancelar');
+    btnAcao.textContent = rotulo || 'Excluir';
+    const limpar = valor => {
+      btnAcao.removeEventListener('click', ok);
+      btnCancelar.removeEventListener('click', nao);
+      dlg.removeEventListener('cancel', nao);
+      if (dlg.open) dlg.close();
+      resolve(valor);
+    };
+    const ok = () => limpar(true);
+    const nao = () => limpar(false);
+    btnAcao.addEventListener('click', ok);
+    btnCancelar.addEventListener('click', nao);
+    dlg.addEventListener('cancel', nao);
+    dlg.showModal();
+  });
+}
