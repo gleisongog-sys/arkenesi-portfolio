@@ -1,4 +1,4 @@
-const CACHE='acompanhamento-gestacional-v1';
+const CACHE='acompanhamento-gestacional-v3';
 const ARQUIVOS=['./','./index.html','./style.css','./app.js','./licenca.js','./loja.js','./gestante.html','./gestante.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQUIVOS)).then(()=>self.skipWaiting()));
