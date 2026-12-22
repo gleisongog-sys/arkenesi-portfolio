@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#059669">
+<title>Minha evolução — Nutri Vida</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>try{var _d=JSON.parse(localStorage.getItem('arkenesi_nutricao_v1'));var _t=_d&&_d.biz&&_d.biz.tema;document.documentElement.setAttribute('data-tema',_t==='escuro'?'escuro':_t==='claro'?'claro':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'));if(_d&&_d.biz&&_d.biz.cor)document.documentElement.style.setProperty('--cor',_d.biz.cor);}catch(_){}</script>
+</head>
+<body>
+<header class="topo">
+  <div class="marca">
+    <div class="logo" id="logoBox">NV</div>
+    <div class="marca-txt">
+      <h1 id="bizName">Nutri Vida</h1>
+      <p>Nutrição e bem-estar</p>
+    </div>
+  </div>
+  <button class="btn ghost" id="btnSair" hidden>Sair</button>
+</header>
+
+<main>
+  <!-- ACESSO -->
+  <div id="loginBox">
+    <p class="pub-intro">Acompanhe a sua evolução. Digite seu nome e o código de acesso de 4 dígitos que o seu profissional te passou.</p>
+    <form id="formAcesso" class="card form">
+      <label>Seu nome <input id="alNome" autocomplete="name" placeholder="Nome completo, como no cadastro"></label>
+      <label>Código de acesso <input id="alCodigo" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="4 dígitos"></label>
+      <p class="erro" id="alErro" hidden></p>
+      <button class="btn bloco" type="submit">Ver minha evolução</button>
+    </form>
+  </div>
+
+  <!-- CONTEÚDO DO ALUNO (somente a própria pessoa) -->
+  <div id="conteudoAluno" hidden>
+    <div class="card aluno-cab">
+      <img id="alFoto" class="aluno-foto" alt="" hidden>
+      <div class="aluno-avatar" id="alAvatar" hidden></div>
+      <div>
+        <div class="nome" id="alNomePessoa"></div>
+        <div class="sub" id="alObjetivo"></div>
+      </div>
+    </div>
+
+    <h2 class="titulo-view">Suas métricas</h2>
+    <div id="alMetricas" class="lista"></div>
+
+    <h2 class="titulo-view">Sua evolução</h2>
+    <div class="linha-controles">
+      <select id="alMetricaSel" aria-label="Métrica"></select>
+    </div>
+    <div class="card" id="alResumo"></div>
+    <div class="card grafico-card" id="alGrafico" style="margin-top:12px"></div>
+    <div id="alPontos" class="lista" style="margin-top:12px"></div>
+
+    <h2 class="titulo-view">Suas metas</h2>
+    <div id="alMetas" class="lista"></div>
+
+    <h2 class="titulo-view">Seu plano</h2>
+    <div class="card plano-texto" id="alPlano"></div>
+  </div>
+</main>
+
+<div id="toast"></div>
+<script src="loja.js"></script>
+<script src="aluno.js"></script>
+</body>
+</html>
