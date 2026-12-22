@@ -80,9 +80,9 @@
       estilo();
       var barra = document.createElement('div');
       barra.className = 'lic-demo-barra';
-      barra.textContent = 'Versão de demonstração · os dados são apagados ao fechar';
+      barra.textContent = 'Versão de demonstração';
       document.body.insertBefore(barra, document.body.firstChild);
-      linhaNosAjustes('Você está na <strong>versão de demonstração</strong>. Os dados são apagados ao fechar o app.', 'lic-demo-nota');
+      linhaNosAjustes('Você está na <strong>versão de demonstração</strong>.', 'lic-demo-nota');
     });
     return;
   }
