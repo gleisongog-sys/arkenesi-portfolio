@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#059669">
+<title>Cardápio — Forno &amp; Lenha</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>try{var _d=JSON.parse(localStorage.getItem('arkenesi_marmitas_v1'));var _t=_d&&_d.biz&&_d.biz.tema;document.documentElement.setAttribute('data-tema',_t==='escuro'?'escuro':_t==='claro'?'claro':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'));if(_d&&_d.biz&&_d.biz.cor)document.documentElement.style.setProperty('--cor',_d.biz.cor);}catch(_){}</script>
+</head>
+<body class="pub">
+<header class="topo">
+  <div class="marca">
+    <div class="logo" id="logoBox">MC</div>
+    <div class="marca-txt">
+      <h1 id="bizName">Marmitas da Casa</h1>
+      <p>Marmitas</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="fluxo">
+    <!-- CARDÁPIO -->
+    <section class="view ativa" id="view-cardapio">
+      <p class="pub-intro">Monte seu pedido e envie pra gente. Você acompanha tudo pelo seu WhatsApp.</p>
+      <div class="linha-controles">
+        <input type="search" id="buscaItem" placeholder="Buscar no cardápio...">
+      </div>
+      <div id="listaCardapio"></div>
+    </section>
+
+    <!-- PEDIDO / FECHAMENTO -->
+    <section class="view" id="view-pedido">
+      <h2 class="titulo-view">Seu pedido</h2>
+      <div id="listaCarrinho" class="lista"></div>
+      <div class="card resumo" id="resumoPedido">
+        <div class="linha-flex"><span>Subtotal</span><strong id="subtotalTxt">R$ 0,00</strong></div>
+        <div class="linha-flex" id="linhaTaxa"><span>Taxa de entrega</span><strong id="taxaTxt">R$ 0,00</strong></div>
+        <div class="linha-flex total"><span>Total</span><strong id="totalTxt">R$ 0,00</strong></div>
+      </div>
+      <form id="formPedido" class="card form">
+        <span class="rotulo-campo">Como você quer receber?</span>
+        <div class="seg" id="segTipo">
+          <button type="button" class="seg-btn ativa" data-tipo="entrega">Entrega</button>
+          <button type="button" class="seg-btn" data-tipo="retirada">Retirada</button>
+        </div>
+        <label>Seu nome <input id="pedNome" autocomplete="name" required placeholder="Como podemos te chamar?"></label>
+        <label id="campoEndereco">Endereço completo <input id="pedEndereco" autocomplete="street-address" placeholder="Rua, número, bairro, cidade"></label>
+        <label>Seu WhatsApp <input id="pedFone" inputmode="tel" autocomplete="tel" required placeholder="DDD + número (ex.: 88 99999-0000)"></label>
+        <label>Forma de pagamento
+          <select id="pedPagamento">
+            <option value="Pix">Pix</option>
+            <option value="Cartão">Cartão</option>
+            <option value="Dinheiro">Dinheiro</option>
+          </select>
+        </label>
+        <label>Observação do pedido <textarea id="pedObs" rows="2" placeholder="Ex.: troco para R$ 100, ponto de referência..."></textarea></label>
+        <p class="erro" id="pubErro" hidden></p>
+        <button class="btn bloco" type="submit" id="btnEnviar">Enviar pedido</button>
+        <p class="muted" style="text-align:center">Seus dados ficam salvos neste aparelho para o próximo pedido ser mais rápido.</p>
+      </form>
+    </section>
+  </div>
+
+  <div id="sucesso" hidden>
+    <div class="card sucesso-card">
+      <div class="sucesso-icone">✓</div>
+      <h2>Pedido enviado!</h2>
+      <p id="sucessoTexto" class="muted"></p>
+      <p class="muted">A loja já recebeu seu pedido e vai te chamar no WhatsApp para acompanhar a entrega.</p>
+      <button class="btn bloco" id="btnOutroPedido">Fazer outro pedido</button>
+    </div>
+  </div>
+</main>
+
+<div class="cartbar" id="cartBar" hidden>
+  <div class="cartbar-info"><strong id="cartQtdTxt">0 itens</strong><span id="cartTotalTxt">R$ 0,00</span></div>
+  <button class="btn" id="btnIrPedido">Ver pedido</button>
+</div>
+
+<div id="toast"></div>
+<script src="loja.js"></script>
+<script src="publico.js"></script>
+</body>
+</html>
