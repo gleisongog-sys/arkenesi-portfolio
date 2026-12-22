@@ -154,7 +154,7 @@
     </div>
     <h2 class="titulo-view">Dados</h2>
     <div class="card stack">
-      <p class="muted">Os dados ficam salvos neste aparelho. Faça backup para trocar de celular sem perder nada.</p>
+      <p class="muted">Faça backup para trocar de celular sem perder nada.</p>
       <button class="btn bloco" id="btnBackup">Baixar backup (JSON)</button>
       <label class="btn bloco ghost filelabel">Restaurar backup <input type="file" id="fileRestore" accept=".json" hidden></label>
       <button class="btn bloco perigo" id="btnReset">Apagar tudo e voltar à demonstração</button>
@@ -166,7 +166,7 @@
     <button class="btn ghost" id="btnVoltarAjuda">‹ Voltar</button>
     <h2 class="titulo-view" style="margin-top:14px">Como usar o Financeiro</h2>
     <div class="card">
-      <p>Este app é o seu caderno de dinheiro, pessoal ou do seu MEI: ele organiza o que entra, o que sai, o que você tem a pagar e a receber, e quanto falta para as suas metas. Tudo fica salvo no seu aparelho e funciona sem internet.</p>
+      <p>Este app é o seu caderno de dinheiro, pessoal ou do seu MEI: ele organiza o que entra, o que sai, o que você tem a pagar e a receber, e quanto falta para as suas metas.</p>
     </div>
 
     <h2 class="titulo-view">Primeiros passos</h2>
@@ -315,6 +315,16 @@
   </form>
 </dialog>
 
+<dialog id="dlgConfirmarAcao">
+  <form method="dialog" class="form">
+    <h3>Confirmar</h3>
+    <p id="confTexto" class="muted"></p>
+    <div class="acoes confirmar-acoes">
+      <button type="button" class="btn ghost" id="confCancelar">Cancelar</button>
+      <button type="button" class="btn perigo" id="confAcao">Excluir</button>
+    </div>
+  </form>
+</dialog>
 <div id="toast"></div>
 <script src="licenca.js"></script>
 <script src="app.js"></script>
