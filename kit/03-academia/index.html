@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<!-- KIT ARKENESI — Template "Academia". Procure por EDITE AQUI neste arquivo para achar todos os pontos de personalização. Passo a passo completo no GUIA-DO-COMPRADOR.html. -->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- EDITE AQUI: nome do seu negócio no título da aba do navegador -->
+<title>Forma Livre — Academia | 7 dias grátis</title>
+<meta name="description" content="Academia completa: musculação, aulas coletivas e acompanhamento. Treine 7 dias grátis, sem compromisso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0e0c;--panel:#131713;--panel2:#181d18;--ink:#eef3ec;--mut:#9db09b;--lime:#b6e332;--lime2:#d4f75e;--line:#232a23}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;font-size:15.5px;line-height:1.55;overflow-x:clip}
+h1,h2{font-family:'Archivo',sans-serif;font-weight:900;text-transform:uppercase;line-height:1.08;letter-spacing:.01em}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+section{padding:52px 0;overflow-x:clip}
+.kicker{color:var(--lime);text-transform:uppercase;letter-spacing:.24em;font-size:11.5px;font-weight:800;text-align:center}
+.kicker::after{content:"";display:block;width:54px;height:2px;background:linear-gradient(90deg,transparent,var(--lime),transparent);margin:10px auto 0}
+h2.title{font-size:27px;text-align:center;margin:14px 0 8px}
+.sub{color:var(--mut);text-align:center;max-width:540px;margin:0 auto 32px}
+@keyframes shine{from{left:-80%}to{left:130%}}
+@keyframes glowpulse{0%,100%{opacity:.5}50%{opacity:.95}}
+@keyframes risein{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-in{animation:risein .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-in.d1{animation-delay:.12s}.hero-in.d2{animation-delay:.26s}.hero-in.d3{animation-delay:.4s}
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bgfx::before,.bgfx::after{content:"";position:absolute;border-radius:50%;filter:blur(80px)}
+.bgfx::before{width:340px;height:340px;background:rgba(182,227,50,.12);top:-110px;right:-90px;animation:glowpulse 7s ease-in-out infinite}
+.bgfx::after{width:300px;height:300px;background:rgba(182,227,50,.07);bottom:-120px;left:-90px;animation:glowpulse 8s ease-in-out infinite reverse}
+.sl{transform:translateX(-70px);opacity:0}
+.sr{transform:translateX(70px);opacity:0}
+.sl,.sr{transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .8s ease}
+.sl.in,.sr.in{transform:translateX(0);opacity:1}
+.topbar{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(11,14,12,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-family:'Archivo',sans-serif;font-weight:900;text-transform:uppercase;font-size:19px;color:var(--ink);text-decoration:none}
+.logo b{color:var(--lime);font-weight:900}
+.btn{position:relative;overflow:hidden;display:inline-block;background:linear-gradient(135deg,var(--lime2),var(--lime));color:#131a05;font-weight:800;padding:14px 28px;border-radius:12px;text-decoration:none;font-size:15.5px;box-shadow:0 10px 26px rgba(182,227,50,.25);border:none;cursor:pointer}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
+.btn.mini{padding:8px 15px;font-size:13px}
+/* ---------- hero com imagem integrada ---------- */
+.hero{position:relative;padding:0;text-align:left;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,14,12,.95) 0%,rgba(11,14,12,.82) 44%,rgba(11,14,12,.30) 74%,rgba(11,14,12,.10) 100%),linear-gradient(to top,var(--bg) 0%,transparent 24%)}
+.hero .wrap{position:relative;padding-top:130px;padding-bottom:54px}
+.pill{display:inline-block;background:rgba(182,227,50,.14);border:1px solid rgba(182,227,50,.5);color:var(--lime2);font-weight:800;font-size:12.5px;padding:6px 14px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+.hero h1{font-size:clamp(31px,7vw,50px);max-width:620px;margin-top:16px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p{color:#c9d6c6;max-width:470px;margin:15px 0 25px;font-size:16.5px}
+.cta-row{text-align:center}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:nowrap;margin-top:38px}
+.stat{background:rgba(19,23,19,.88);border:1px solid var(--line);border-radius:14px;padding:14px 10px;flex:1 1 0;min-width:0;text-align:center;backdrop-filter:blur(4px)}
+.stat b{display:block;font-family:'Archivo',sans-serif;font-weight:900;font-size:23px;color:var(--lime2)}
+.stat span{font-size:12.5px;color:var(--mut)}
+.grid{display:grid;gap:14px}
+@media(min-width:760px){.grid.g3{grid-template-columns:repeat(3,1fr)}.grid.g2{grid-template-columns:repeat(2,1fr)}}
+.mod{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:21px}
+.mod h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:17.5px;text-transform:uppercase;margin-bottom:6px}
+.mod p{color:var(--mut);font-size:14px}
+.mod .tag{display:inline-block;margin-top:11px;background:rgba(182,227,50,.12);color:var(--lime2);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+.fotos{display:grid;gap:14px}
+@media(min-width:760px){.fotos{grid-template-columns:repeat(3,1fr)}}
+.fotos figure{border-radius:16px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.fotos img{width:100%;height:210px;object-fit:cover;display:block}
+.fotos figcaption{padding:11px 14px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.plan{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:23px;cursor:pointer;transition:border-color .25s, box-shadow .25s;text-align:left;width:100%;font-family:inherit;color:var(--ink)}
+.plan:hover{border-color:rgba(182,227,50,.5)}
+.plan.sel{border-color:var(--lime);box-shadow:0 16px 36px rgba(182,227,50,.14)}
+.plan h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:18px;text-transform:uppercase}
+.plan .price{font-family:'Archivo',sans-serif;font-weight:900;font-size:29px;color:var(--lime2);margin:8px 0 2px}
+.plan .price small{font-size:13px;color:var(--mut);font-weight:600}
+.plan ul{list-style:none;margin-top:12px;display:grid;gap:7px}
+.plan li{color:var(--mut);font-size:14px;padding-left:20px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--lime);font-weight:800}
+.plan.hot{position:relative}
+.plan .hot-tag{position:absolute;top:-12px;right:16px;background:var(--lime);color:#131a05;font-weight:800;font-size:11.5px;padding:4px 11px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
+.cta-final{text-align:center;margin-top:28px}
+.cta-final .escolhido{color:var(--mut);margin-bottom:13px;font-size:14.5px}
+.cta-final .escolhido b{color:var(--lime2)}
+.steps{display:grid;gap:12px;max-width:640px;margin:0 auto}
+.step{display:flex;gap:15px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.step .n{font-family:'Archivo',sans-serif;font-weight:900;font-size:24px;color:var(--lime);line-height:1}
+.step p{color:var(--mut);font-size:14px}
+.step b{color:var(--ink)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:34px 20px 40px}
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  section{padding:40px 0}
+  .hero .wrap{padding-top:104px;padding-bottom:42px}
+  .hero-veil{background:linear-gradient(90deg,rgba(11,14,12,.96) 0%,rgba(11,14,12,.88) 58%,rgba(11,14,12,.45) 100%),linear-gradient(to top,var(--bg) 0%,transparent 20%)}
+  .hero h1{font-size:30px}
+  .hero p{font-size:15.5px}
+  h2.title{font-size:22.5px}
+  .sl{transform:translateX(-34px)}
+  .sr{transform:translateX(34px)}
+  .fotos img{height:190px}
+  .stats{gap:8px}
+  .stat{padding:11px 4px}
+  .stat b{font-size:19px}
+  .stat span{font-size:11px}
+}
+
+/* feedback de toque: profundidade (inspirado no ArcDex) */
+.btn{transition:box-shadow .1s ease,filter .1s ease}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset -5px -5px 7px -5px rgba(10,30,0,.42);transition:box-shadow .1s ease;pointer-events:none}
+.btn:active{filter:brightness(.96)}
+.btn:active::before{box-shadow:inset 5px 5px 7px -5px rgba(10,30,0,.42)}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+
+<header class="topbar">
+  <div class="wrap">
+    <!-- EDITE AQUI: nome do seu negócio (cabeçalho da página) -->
+    <a class="logo" href="#">Forma<b>Livre</b></a>
+    <a class="btn mini" href="#planos">7 dias grátis</a>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="hero-bg" src="img/academia-hero.jpg" alt="Interior da academia Forma Livre">
+  <div class="hero-veil"></div>
+  <div class="wrap">
+    <span class="pill hero-in">Primeira semana grátis</span>
+    <h1 class="hero-in d1">Seu corpo, <em>suas regras</em>. Sem taxa de matrícula.</h1>
+    <p class="hero-in d2">Musculação completa, aulas coletivas todo dia e professor acompanhando seu treino de verdade. Comece com 7 dias grátis — sem compromisso e sem cartão.</p>
+    <div class="cta-row hero-in d3"><a class="btn" href="#planos">Quero meus 7 dias grátis</a></div>
+    <div class="stats hero-in d3">
+      <div class="stat"><b>1.400+</b><span>alunos ativos</span></div>
+      <div class="stat"><b>30+</b><span>aulas por semana</span></div>
+      <div class="stat"><b>4,9 ★</b><span>avaliação dos alunos</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Modalidades</p>
+    <h2 class="title">Treine do seu jeito</h2>
+    <p class="sub">Um plano só, tudo incluído: sem taxa extra por modalidade.</p>
+    <div class="grid g3">
+      <div class="mod"><h3>Musculação</h3><p>Área completa de pesos livres e máquinas, com ficha montada por professor e revisada todo mês.</p><span class="tag">Seg a Sáb · 5h às 23h</span></div>
+      <div class="mod"><h3>Aulas coletivas</h3><p>Funcional, spinning, dança e alongamento em horários de manhã, tarde e noite.</p><span class="tag">30+ aulas/semana</span></div>
+      <div class="mod"><h3>Acompanhamento</h3><p>Avaliação física na entrada e a cada 60 dias, com metas claras pro seu objetivo.</p><span class="tag">Incluso em todos os planos</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Por dentro da Forma Livre</p>
+    <h2 class="title">Estrutura de gente grande</h2>
+    <p class="sub">Equipamento novo, espaço de sobra e professor no salão o tempo todo.</p>
+    <!-- EDITE AQUI: fotos da página. Para trocar, substitua os arquivos da pasta img mantendo EXATAMENTE os mesmos nomes -->
+    <div class="fotos">
+      <figure><img src="img/academia-halteres.jpg" alt="Rack de halteres organizado"><figcaption>Pesos livres pra todos os níveis</figcaption></figure>
+      <figure><img src="img/academia-treino.jpg" alt="Professor acompanhando aluna no treino"><figcaption>Professor acompanhando de verdade</figcaption></figure>
+      <figure><img src="img/academia-aula.jpg" alt="Aula coletiva em andamento"><figcaption>Aulas coletivas todos os dias</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="planos" style="padding-top:6px">
+  <div class="wrap">
+    <p class="kicker">Planos</p>
+    <h2 class="title">Escolha seu plano tocando nele</h2>
+    <p class="sub">Toque num plano pra selecionar — o botão final já monta sua mensagem com a escolha.</p>
+    <!-- EDITE AQUI: nomes e preços dos seus planos (manter iguais aos do script no fim do arquivo) -->
+    <div class="grid g3">
+      <button class="plan" data-plano="Mensal"><h3>Mensal</h3><p class="price">R$ 119<small>/mês</small></p>
+        <ul><li>Sem fidelidade</li><li>Todas as modalidades</li><li>Avaliação física inclusa</li></ul></button>
+      <button class="plan hot sel" data-plano="Anual"><span class="hot-tag">Mais escolhido</span><h3>Anual</h3><p class="price">R$ 79<small>/mês</small></p>
+        <ul><li>12 meses de treino</li><li>Todas as modalidades</li><li>1 mês pra presentear um amigo</li><li>Sem taxa de matrícula</li></ul></button>
+      <button class="plan" data-plano="Semestral"><h3>Semestral</h3><p class="price">R$ 94<small>/mês</small></p>
+        <ul><li>6 meses de treino</li><li>Todas as modalidades</li><li>Avaliação física inclusa</li></ul></button>
+    </div>
+    <div class="cta-final">
+      <p class="escolhido">Plano selecionado: <b id="plano-txt">Anual — R$ 79/mês</b></p>
+      <!-- EDITE AQUI: botão do WhatsApp. Troque o href="#" por https://wa.me/55DDDNUMERO (só dígitos: 55 do Brasil + seu DDD + número) e apague o trecho onclick="return false" -->
+      <a class="btn" id="cta-plano" href="#" onclick="return false">Começar meus 7 dias grátis</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Como começar</p>
+    <h2 class="title">Daqui a 10 minutos, você já treinou</h2>
+    <p class="sub">Nada de papelada: o processo inteiro leva minutos.</p>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><p><b>Chame no WhatsApp</b><br>Escolha o plano aqui na página e toque no botão — a mensagem já vai pronta.</p></div>
+      <div class="step"><span class="n">2</span><p><b>Agende sua avaliação</b><br>Em minutos marcamos sua avaliação física gratuita, no melhor horário pra você.</p></div>
+      <div class="step"><span class="n">3</span><p><b>Treine 7 dias grátis</b><br>Semana inteira liberada. Se não for pra você, não paga nada — simples assim.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <!-- EDITE AQUI: nome, endereço e horários do seu negócio (rodapé) -->
+  <p><b>Forma Livre — Academia</b><br>
+  Rua do Comércio, 789 — Centro · Seg a Sex 5h–23h · Sáb 7h–20h</p>
+</footer>
+
+<script>
+(function(){
+  /* EDITE AQUI: preços dos planos (manter iguais aos preços escritos nos botões de plano acima) */
+  var precos = { 'Mensal':'R$ 119/mês', 'Semestral':'R$ 94/mês', 'Anual':'R$ 79/mês' };
+  var txt = document.getElementById('plano-txt');
+  var cta = document.getElementById('cta-plano');
+  var escolhido = 'Anual';
+  function monta(){
+    txt.textContent = escolhido + ' — ' + precos[escolhido];
+    cta.textContent = 'Começar meus 7 dias grátis no ' + escolhido;
+  }
+  document.querySelectorAll('.plan').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.plan').forEach(function(x){ x.classList.remove('sel'); });
+      b.classList.add('sel');
+      escolhido = b.getAttribute('data-plano');
+      monta();
+    });
+  });
+  monta();
+
+  var els = document.querySelectorAll('.sl,.sr');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(el){ el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); }
+      else if(e.intersectionRatio === 0){ e.target.classList.remove('in'); }
+    });
+  }, {threshold:[0,0.2]});
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
