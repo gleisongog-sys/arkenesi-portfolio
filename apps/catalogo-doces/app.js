@@ -10,14 +10,14 @@ function seed(){
   return {
     biz:{nome:'Doce Encanto',logo:'DE',logoImg:'',cor:'#db2777',whatsapp:'5588999991000',taxa:5,tema:'auto'},
     items:[
-      {id:uid(),nome:'Pizza Margherita',categoria:'Pizzas',desc:'Molho de tomate, mussarela, manjericão fresco e azeite.',preco:38,disponivel:true},
-      {id:uid(),nome:'Pizza Calabresa',categoria:'Pizzas',desc:'Calabresa fatiada, cebola roxa, mussarela e orégano.',preco:42,disponivel:true},
-      {id:uid(),nome:'Pizza Portuguesa',categoria:'Pizzas',desc:'Presunto, ovo, cebola, ervilha, mussarela e azeitonas.',preco:45,disponivel:true},
-      {id:uid(),nome:'Pizza Quatro Queijos',categoria:'Pizzas',desc:'Mussarela, gorgonzola, parmesão e catupiry.',preco:48,disponivel:true},
+      {id:uid(),nome:'Bolo de Chocolate',categoria:'Bolos',desc:'Bolo de chocolate com cobertura de brigadeiro, serve 12 fatias (por encomenda).',preco:85,disponivel:true},
+      {id:uid(),nome:'Bolo de Cenoura',categoria:'Bolos',desc:'Com cobertura de chocolate, serve 12 fatias (por encomenda).',preco:70,disponivel:true},
+      {id:uid(),nome:'Bolo Red Velvet',categoria:'Bolos',desc:'Massa aveludada com cream cheese, serve 12 fatias (por encomenda).',preco:110,disponivel:true},
+      {id:uid(),nome:'Bolo de Leite Ninho',categoria:'Bolos',desc:'Com morangos frescos, serve 12 fatias (por encomenda).',preco:120,disponivel:true},
       {id:uid(),nome:'Refrigerante Lata 350ml',categoria:'Bebidas',desc:'Coca-Cola, Guaraná ou laranja — gelado.',preco:6,disponivel:true},
       {id:uid(),nome:'Suco Natural 500ml',categoria:'Bebidas',desc:'Laranja, maracujá ou limão, feito na hora.',preco:9,disponivel:true},
-      {id:uid(),nome:'Pudim de Leite',categoria:'Sobremesas',desc:'Fatia generosa com calda de caramelo.',preco:12,disponivel:true},
-      {id:uid(),nome:'Brownie de Chocolate',categoria:'Sobremesas',desc:'Brownie artesanal com castanhas, 120g.',preco:14,disponivel:true}
+      {id:uid(),nome:'Brigadeiro Gourmet',categoria:'Doces',desc:'Unidade de 25g, chocolate belga.',preco:4.5,disponivel:true},
+      {id:uid(),nome:'Beijinho de Coco',categoria:'Doces',desc:'Unidade de 25g, coco fresco.',preco:4,disponivel:true},
     ],
     orders:[],
     cart:{}
