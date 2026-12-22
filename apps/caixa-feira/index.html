@@ -369,7 +369,7 @@
   <form method="dialog" class="form" id="formReset">
     <h3>Apagar tudo e voltar à demonstração?</h3>
     <p class="muted">Os dados atuais serão apagados e substituídos pelos dados da demonstração. Essa ação não pode ser desfeita.</p>
-    <div class="acoes">
+    <div class="acoes confirmar-acoes">
       <button type="button" class="btn ghost" data-fechar>Cancelar</button>
       <button type="button" class="btn perigo" id="btnConfirmarReset">Apagar e restaurar</button>
     </div>
@@ -431,6 +431,16 @@
   <button type="button" class="btn bloco scanner-concluir" id="btnConcluirScanner">Concluir</button>
 </dialog>
 
+<dialog id="dlgConfirmarAcao">
+  <form method="dialog" class="form">
+    <h3>Confirmar</h3>
+    <p id="confTexto" class="muted"></p>
+    <div class="acoes confirmar-acoes">
+      <button type="button" class="btn ghost" id="confCancelar">Cancelar</button>
+      <button type="button" class="btn perigo" id="confAcao">Excluir</button>
+    </div>
+  </form>
+</dialog>
 <div id="toast"></div>
 <script src="licenca.js"></script>
 <script src="loja.js"></script>
