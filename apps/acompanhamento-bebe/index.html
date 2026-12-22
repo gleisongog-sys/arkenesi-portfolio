@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a9d8f">
+<title>Primeiro Ano do Bebê — Arkenesi</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>try{var _d=JSON.parse(localStorage.getItem('arkenesi_bebe_v1'));var _t=_d&&_d.biz&&_d.biz.tema;document.documentElement.setAttribute('data-tema',_t==='escuro'?'escuro':_t==='claro'?'claro':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'));}catch(_){}</script>
+</head>
+<body>
+<header class="topo">
+  <div class="menu-wrap">
+    <button type="button" class="btn-menu" id="btnMenuTopo" aria-label="Menu" aria-haspopup="dialog" aria-controls="menuTopo" aria-expanded="false">☰</button>
+  </div>
+  <div class="marca">
+    <div class="logo" id="logoBox">CC</div>
+    <div class="marca-txt">
+      <h1 id="bizName">Clínica Crescer</h1>
+      <p>Primeiro Ano do Bebê</p>
+    </div>
+  </div>
+  <button class="btn ghost" id="btnNovoTopo">+ Consulta</button>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" hidden></div>
+<aside class="menu-lateral" id="menuTopo" hidden role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="menu-lateral-head">
+    <span>Menu</span>
+    <button type="button" class="menu-fechar" id="btnFecharMenu" aria-label="Fechar menu">×</button>
+  </div>
+  <nav class="menu-lateral-nav" aria-label="Menu principal">
+    <button type="button" class="menu-item" id="menuGuia">Guia</button>
+    <button type="button" class="menu-item" id="menuAjustes">Ajustes</button>
+  </nav>
+</aside>
+
+<main>
+  <!-- BEBÊS -->
+  <section class="view ativa" id="view-bebes">
+    <div class="linha-controles">
+      <input type="search" id="buscaBebe" placeholder="Buscar bebê...">
+      <button class="btn" id="btnNovoBebe">+ Bebê</button>
+    </div>
+    <div id="alertaBebes"></div>
+    <div id="listaBebes" class="lista"></div>
+  </section>
+
+  <!-- CONSULTAS -->
+  <section class="view" id="view-consultas">
+    <div class="linha-controles">
+      <select id="filtroBebe" aria-label="Filtrar por bebê"></select>
+    </div>
+    <button class="btn bloco" id="btnNovaConsulta" style="margin:0 0 12px">+ Nova consulta</button>
+    <div id="listaConsultas" class="lista"></div>
+  </section>
+
+  <!-- FICHA -->
+  <section class="view" id="view-ficha">
+    <h2 class="titulo-view">Ficha do bebê</h2>
+    <div class="linha-controles">
+      <select id="fichaBebe" aria-label="Bebê"></select>
+    </div>
+    <div class="card" id="fichaCabecalho"></div>
+    <h2 class="titulo-view">Evolução do peso</h2>
+    <div class="card grafico-card" id="fichaGrafico"></div>
+    <h2 class="titulo-view">Marcos: vacinas e desenvolvimento</h2>
+    <div id="listaMarcos" class="lista"></div>
+    <h2 class="titulo-view">Histórico de consultas</h2>
+    <div id="fichaHistorico" class="lista"></div>
+    <button class="btn bloco" id="btnRelatorio">Imprimir ficha do bebê</button>
+  </section>
+
+  <!-- GUIA -->
+  <section class="view" id="view-guia">
+    <button class="btn ghost" type="button" id="btnVoltarGuia">‹ Voltar</button>
+    <h2 class="titulo-view" style="margin-top:14px">Guia</h2>
+    <div class="card">
+      <p><strong>Este app acompanha o primeiro ano dos bebês mês a mês.</strong> Você cadastra o bebê com a data de nascimento e o app calcula a idade sozinho, registra cada consulta de puericultura (peso, altura e perímetro cefálico), cuida das vacinas e dos marcos de desenvolvimento nas janelas certas e avisa quando um bebê fica muito tempo sem consulta.</p>
+      <p style="margin-top:10px">A família ainda ganha uma <strong>página só do bebê</strong>, onde acompanha a idade, os marcos, as vacinas e o histórico de consultas, sem ver nada de mais ninguém.</p>
+    </div>
+
+    <h2 class="titulo-view">Primeiros passos</h2>
+    <div class="card">
+      <ol class="passos">
+        <li><strong>Cadastre o bebê</strong>: na aba Bebês, toque em "+ Bebê". O dado mais importante é a data de nascimento: é dela que saem a idade e as janelas de vacinas e marcos.</li>
+        <li><strong>Defina o código de acesso da família</strong>: no mesmo cadastro, crie um código de 4 dígitos (se deixar vazio, o app gera um) e passe para os pais. É com ele que eles entram na página do bebê.</li>
+        <li><strong>Registre cada consulta</strong>: toque em "+ Consulta" no topo da tela e lance peso, altura e perímetro cefálico. A idade na consulta é calculada automaticamente.</li>
+        <li><strong>Acompanhe os marcos</strong>: na aba Ficha, vacinas e marcos de desenvolvimento aparecem com a janela de meses de cada um. Aconteceu, é só marcar como feito.</li>
+        <li><strong>Escreva as orientações</strong>: no cadastro do bebê, o campo "Orientações" guarda o que a família deve seguir em casa. Ela lê na página do bebê.</li>
+      </ol>
+    </div>
+
+    <h2 class="titulo-view">Cada área do app</h2>
+    <div class="card stack">
+      <p><strong>Bebês</strong>: a lista de quem você acompanha, com a idade de cada um em destaque. No topo aparece o painel de <strong>alertas</strong>: bebê sem consulta há muito tempo (com botão de WhatsApp), vacinas e marcos na janela ou vencidos e quem está perto de fazer 1 ano.</p>
+      <p><strong>Consultas</strong>: todas as consultas lançadas, com filtro por bebê. Toque numa consulta para corrigir ou excluir.</p>
+      <p><strong>Ficha</strong>: o retrato completo de um bebê: idade, gráfico de peso, marcos de vacinas e desenvolvimento, histórico de consultas e o botão de <strong>imprimir a ficha</strong> para entregar à família.</p>
+      <p><strong>Ajustes</strong>: nome, cor e logomarca do seu negócio, modo claro/escuro, o prazo do alerta de consulta atrasada e o backup dos dados.</p>
+    </div>
+
+    <h2 class="titulo-view">A página da família</h2>
+    <div class="card stack">
+      <p>A família acessa a página do bebê pelo endereço do app com <strong>bebe</strong> no final (nos Ajustes, em "Página da família", tem o botão para abrir). Ela digita o nome do bebê e o código de 4 dígitos e vê somente o primeiro ano dele: idade, marcos, vacinas e consultas.</p>
+      <p><strong>Dica:</strong> mande o endereço da página para a família pelo WhatsApp e peça para salvar o atalho na tela inicial do celular: vira um app para ela também.</p>
+      <a class="btn bloco ghost" href="bebe.html" target="_blank" rel="noopener">Abrir a página da família</a>
+    </div>
+
+    <h2 class="titulo-view">Dicas práticas</h2>
+    <div class="card">
+      <ul class="dicas">
+        <li>Confira a data de nascimento no cadastro: um dia errado muda todas as janelas de vacinas e marcos.</li>
+        <li>Registre a consulta na hora, no próprio app. Anotação em papel se perde.</li>
+        <li>Quando o alerta de consulta atrasada aparecer, use o botão de WhatsApp: a mensagem já vai pronta para o responsável.</li>
+        <li>De tempos em tempos, baixe o backup em Ajustes → Dados e guarde o arquivo. Ele traz de volta bebês, consultas, marcos, fotos e a logomarca.</li>
+        <li>Deixe o app com a sua cara em Ajustes: nome do negócio, sua cor e sua logomarca aparecem também na página da família e na ficha impressa.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- AJUSTES -->
+  <section class="view" id="view-ajustes">
+    <h2 class="titulo-view">Personalizar o app</h2>
+    <form id="formBiz" class="card form">
+      <label>Nome do negócio <input id="bizNomeInput" required></label>
+      <div>
+        <span class="rotulo-campo">Logomarca do negócio</span>
+        <div class="logo-edit">
+          <div class="logo logo-prev" id="logoPreview">CC</div>
+          <div class="logo-edit-acoes">
+            <label class="btn ghost mini filelabel">Escolher da galeria <input type="file" id="fileLogo" accept="image/*" hidden></label>
+            <button class="btn perigo mini" type="button" id="btnRemoverLogo" hidden>Remover logo</button>
+          </div>
+        </div>
+        <p class="muted" style="margin-top:6px">A imagem é escolhida do aparelho, reduzida automaticamente e aparece no app, na página da família e na ficha impressa.</p>
+      </div>
+      <label>Iniciais (usadas se não houver logomarca) <input id="bizLogoInput" maxlength="2"></label>
+      <label>Cor principal <input type="color" id="bizCorInput"></label>
+      <div class="swatches" id="swatches"></div>
+      <button class="btn bloco" type="submit">Salvar personalização</button>
+    </form>
+
+    <h2 class="titulo-view">Página da família</h2>
+    <div class="card stack">
+      <p class="muted">A família de cada bebê acessa o primeiro ano dele numa página só dele, com nome do bebê + código de acesso de 4 dígitos (definido no cadastro do bebê).</p>
+      <a class="btn bloco ghost" href="bebe.html" target="_blank" rel="noopener">Abrir a página da família</a>
+    </div>
+
+    <h2 class="titulo-view">Lembrete de consulta</h2>
+    <form id="formAlerta" class="card form">
+      <label>Alertar quando o bebê ficar sem consulta por (dias) <input type="number" id="diasAlertaInput" min="1" max="365" step="1"></label>
+      <button class="btn bloco" type="submit">Salvar lembrete</button>
+    </form>
+    <h2 class="titulo-view">Aparência</h2>
+    <div class="card">
+      <div class="seg seg-tema" id="segTema">
+        <button type="button" class="seg-btn" data-tema="auto">Automático</button>
+        <button type="button" class="seg-btn" data-tema="claro">Claro</button>
+        <button type="button" class="seg-btn" data-tema="escuro">Escuro</button>
+      </div>
+      <p class="muted" style="margin-top:10px">No modo automático, o app acompanha a aparência do aparelho.</p>
+    </div>
+
+    <h2 class="titulo-view">Dados</h2>
+    <div class="card stack">
+      <p class="muted">Os dados ficam salvos neste aparelho. Faça backup para trocar de celular sem perder nada.</p>
+      <button class="btn bloco" id="btnBackup">Baixar backup (JSON)</button>
+      <label class="btn bloco ghost filelabel">Restaurar backup <input type="file" id="fileRestore" accept=".json" hidden></label>
+      <button class="btn bloco perigo" id="btnReset">Apagar tudo e voltar à demonstração</button>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <button data-view="bebes" class="ativa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3.6 19.6c.7-3.1 2.8-4.7 5.4-4.7s4.7 1.6 5.4 4.7"/><path d="M15.8 5.2a3.4 3.4 0 0 1 0 5.9"/><path d="M17.9 15.4c1.3.8 2.2 2.2 2.5 4.2"/></svg><span>Bebês</span></button>
+  <button data-view="consultas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5h15"/><path d="M16.9 4.1a1.9 1.9 0 0 1 2.7 2.7L8.2 18.2l-3.4.9.9-3.4z"/></svg><span>Consultas</span></button>
+  <button data-view="ficha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v15.5a.5.5 0 0 0 .5.5H20"/><path d="m5.5 15 4.2-4.5 3 2.8 5.6-5.8"/><path d="M14.6 7.3h3.7v3.7"/></svg><span>Ficha</span></button>
+</nav>
+
+<!-- MODAL BEBÊ -->
+<dialog id="dlgBebe">
+  <form method="dialog" class="form" id="formBebe">
+    <h3 id="dlgBebeTitulo">Novo bebê</h3>
+    <input type="hidden" id="bbId">
+    <div>
+      <span class="rotulo-campo">Foto do bebê</span>
+      <div class="logo-edit">
+        <img id="bbFotoPreview" class="foto-prev" alt="" hidden>
+        <div class="aluno-avatar" id="bbFotoAvatar">?</div>
+        <div class="logo-edit-acoes">
+          <label class="btn ghost mini filelabel">Escolher da galeria <input type="file" id="fileFotoBebe" accept="image/*" hidden></label>
+          <button class="btn perigo mini" type="button" id="btnRemoverFoto" hidden>Remover foto</button>
+        </div>
+      </div>
+    </div>
+    <label>Nome do bebê <input id="bbNome" required></label>
+    <label>Responsável (nome e parentesco) <input id="bbResponsavel" placeholder="Ex.: Marina Prado (mãe)"></label>
+    <label>WhatsApp do responsável (com DDD) <input id="bbFone" inputmode="tel" placeholder="Ex.: 88 99999-0000"></label>
+    <label>Código de acesso da família (4 dígitos) <input id="bbCodigo" inputmode="numeric" maxlength="4" placeholder="Gerado se ficar vazio"></label>
+    <label>Data de nascimento <input type="date" id="bbNascimento" required></label>
+    <div class="grid2">
+      <label>Tipo sanguíneo <input id="bbSangue" placeholder="Ex.: O+"></label>
+      <label>Convênio <input id="bbConvenio" placeholder="Ex.: Particular"></label>
+    </div>
+    <label>Pediatra <input id="bbPediatra" placeholder="Ex.: Dra. Luísa Prado"></label>
+    <label>Orientações para casa (uma por linha) <textarea id="bbOrientacoes" rows="4" placeholder="Ex.: Vitamina D todos os dias, pela manhã&#10;Estimular o tempo de bruços"></textarea></label>
+    <label>Observações <textarea id="bbObs" rows="2"></textarea></label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirBebe" hidden>Excluir bebê</button>
+  </form>
+</dialog>
+
+<!-- MODAL CONSULTA -->
+<dialog id="dlgConsulta">
+  <form method="dialog" class="form" id="formConsulta">
+    <h3 id="dlgConsultaTitulo">Nova consulta</h3>
+    <input type="hidden" id="csId">
+    <label>Bebê
+      <select id="csBebe" required></select>
+    </label>
+    <div class="grid2">
+      <label>Data <input type="date" id="csData" required></label>
+      <label>Peso (kg) <input type="number" id="csPeso" step="0.01" min="0"></label>
+    </div>
+    <div class="grid2">
+      <label>Altura (cm) <input type="number" id="csAltura" step="0.1" min="0"></label>
+      <label>Perímetro cefálico (cm) <input type="number" id="csPerimetro" step="0.1" min="0"></label>
+    </div>
+    <label>Observação <textarea id="csObs" rows="2"></textarea></label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirConsulta" hidden>Excluir consulta</button>
+  </form>
+</dialog>
+
+<div id="relatorioPrint"></div>
+<div id="toast"></div>
+<script src="licenca.js"></script>
+<script src="loja.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

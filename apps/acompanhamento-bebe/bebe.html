@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a9d8f">
+<title>Primeiro ano do bebê — Clínica Crescer</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>try{var _d=JSON.parse(localStorage.getItem('arkenesi_bebe_v1'));var _t=_d&&_d.biz&&_d.biz.tema;document.documentElement.setAttribute('data-tema',_t==='escuro'?'escuro':_t==='claro'?'claro':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'));}catch(_){}</script>
+</head>
+<body>
+<header class="topo">
+  <div class="marca">
+    <div class="logo" id="logoBox">CC</div>
+    <div class="marca-txt">
+      <h1 id="bizName">Clínica Crescer</h1>
+      <p>Primeiro ano do bebê</p>
+    </div>
+  </div>
+  <button class="btn ghost" id="btnSair" hidden>Sair</button>
+</header>
+
+<main>
+  <section id="loginBox">
+    <p class="pub-intro">Acompanhe o primeiro ano do seu bebê: a idade dele, as vacinas e os marcos de desenvolvimento, e o histórico das consultas.</p>
+    <form id="formAcesso" class="card form">
+      <h2 class="titulo-view" style="margin-top:0">Ver o primeiro ano do bebê</h2>
+      <label>Nome completo do bebê <input id="geNome" autocomplete="name" required></label>
+      <label>Código de acesso da família (4 dígitos) <input id="geCodigo" inputmode="numeric" maxlength="4" autocomplete="one-time-code" required></label>
+      <p class="erro" id="geErro" hidden></p>
+      <button class="btn bloco" type="submit">Ver o primeiro ano</button>
+      <p class="muted">O nome do bebê e o código são os que o profissional te passou. Esta página mostra somente o seu bebê.</p>
+    </form>
+  </section>
+
+  <section id="conteudoBebe" hidden>
+    <div class="card">
+      <div class="linha-flex">
+        <span class="pessoa-id">
+          <img id="gFoto" class="foto-mini" alt="" hidden>
+          <span class="foto-mini foto-mini-txt" id="gAvatar">?</span>
+          <span class="nome" id="gNomePessoa"></span>
+        </span>
+      </div>
+      <div class="ig-grande" id="gSemana"></div>
+      <div class="sub" id="gDpp"></div>
+    </div>
+
+    <h2 class="titulo-view">Marcos: vacinas e desenvolvimento</h2>
+    <div id="gMarcos" class="lista"></div>
+
+    <h2 class="titulo-view">Consultas</h2>
+    <div id="gConsultas" class="lista"></div>
+
+    <h2 class="titulo-view" id="gOrientacoesTitulo">Orientações para casa</h2>
+    <div class="card"><div class="rel-plano" id="gOrientacoes"></div></div>
+  </section>
+</main>
+
+<div id="toast"></div>
+<script src="loja.js"></script>
+<script src="bebe.js"></script>
+</body>
+</html>

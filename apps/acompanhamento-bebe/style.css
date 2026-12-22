@@ -1,0 +1,362 @@
+:root{--cor:#ea580c;--fundo:#fdf6f0;--card:#fff;--texto:#2b1a10;--muted:#85705f;--borda:#f0e2d5;--perigo:#c0392b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--fundo);color:var(--texto);padding-bottom:86px}
+.topo{position:sticky;top:0;z-index:10;background:var(--cor);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.marca{display:flex;gap:12px;align-items:center;min-width:0}
+.logo{width:46px;height:46px;border-radius:13px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;flex:none}
+.topo h1{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topo p{font-size:12px;opacity:.85}
+main{max-width:640px;margin:0 auto;padding:14px}
+.view{display:none}.view.ativa{display:block}
+.titulo-view{font-size:17px;margin:18px 2px 10px}
+.linha-controles{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.linha-controles input[type=search]{flex:1;min-width:140px}
+.linha-controles select{flex:1;min-width:140px}
+input,select,textarea{width:100%;padding:13px 12px;min-height:48px;border:1px solid var(--borda);border-radius:11px;font-size:16px;background:#fff;color:var(--texto)}
+input[type=color]{height:46px;padding:4px}
+.btn{background:var(--cor);color:#fff;border:0;border-radius:11px;padding:13px 16px;min-height:48px;font-size:16px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn.ghost{background:transparent;color:var(--cor);border:1.5px solid var(--cor)}
+.topo .btn.ghost{color:#fff;border-color:rgba(255,255,255,.7)}
+.btn.perigo{background:transparent;color:var(--perigo);border:1.5px solid var(--perigo)}
+.btn.bloco{width:100%;margin-top:10px}
+.btn.mini{min-height:40px;padding:8px 12px;font-size:14px}
+.lista{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--borda);border-radius:15px;padding:13px 14px}
+.card.clicavel{cursor:pointer}
+.nome{font-weight:700}
+.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.valor{font-weight:800;color:var(--cor);font-size:19px;white-space:nowrap}
+.linha-flex{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.vazio{text-align:center;color:var(--muted);padding:26px 10px;font-size:14px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2.5px 9px;border-radius:20px;margin-top:5px;background:#fdeadd;color:var(--cor)}
+.form{display:flex;flex-direction:column;gap:11px}
+.form label{font-size:13px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.acoes{display:flex;gap:9px;justify-content:flex-end;margin-top:4px}
+dialog{border:0;border-radius:18px;padding:20px;width:min(94vw,430px);margin:auto}
+dialog::backdrop{background:rgba(40,20,5,.5)}
+dialog h3{font-size:18px}
+.muted{color:var(--muted);font-size:14px}
+.filelabel{display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.swatches{display:flex;gap:8px}
+.swatches button{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #ccc;cursor:pointer}
+.grafico-card{padding:10px 8px}
+.grafico-card svg{width:100%;height:auto;display:block}
+.resumo-grid{display:flex;gap:12px;text-align:center}
+.resumo-grid>div{flex:1}
+.resumo-grid .rot{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.resumo-grid .num{font-size:20px;font-weight:800;margin-top:3px}
+.delta-pos{color:#1d7a38}.delta-neg{color:#c0392b}.delta-zero{color:var(--muted)}
+.tabbar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--borda);display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+.tabbar button{flex:1;background:none;border:0;padding:10px 2px 8px;min-height:58px;font-size:20px;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.tabbar button span{font-size:11px;font-weight:600}
+.tabbar button.ativa{color:var(--cor)}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(20px);background:#3d2412;color:#fff;padding:11px 18px;border-radius:30px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== Ajustes: pilha limpa, sem sobreposicao (padrao 16px/12px) ===== */
+#view-ajustes .card{padding:16px}
+#view-ajustes .form{gap:12px}
+#view-ajustes .form .btn.bloco{margin-top:0}
+.stack{display:flex;flex-direction:column;gap:12px}
+.stack>.btn.bloco{margin-top:0}
+
+/* ============================================================
+   ARKENESI PREMIUM v2 — sistema de design + modo escuro
+   ============================================================ */
+:root{
+  --raio:18px; --raio-sm:13px;
+  --sombra:0 1px 2px rgba(23,16,48,.05),0 10px 26px -14px rgba(23,16,48,.22);
+  --sombra-btn:0 8px 18px -8px color-mix(in srgb,var(--cor) 75%,transparent);
+  --cor-ui:var(--cor);
+  --trilho:color-mix(in srgb,var(--cor) 13%,var(--card));
+}
+:root[data-tema="escuro"]{
+  --fundo:#17120d; --card:#231b14; --texto:#faf3ea; --muted:#b5a189; --borda:#38291c;
+  --sombra:0 1px 2px rgba(0,0,0,.45),0 12px 28px -14px rgba(0,0,0,.6);
+  --cor-ui:color-mix(in srgb,var(--cor) 58%,#fff);
+  --perigo:#ff8a7a;
+}
+body{font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;transition:background-color .3s ease,color .3s ease}
+::selection{background:color-mix(in srgb,var(--cor) 30%,transparent)}
+/* --- Tipografia com hierarquia --- */
+.topo h1{font-size:20px;font-weight:800;letter-spacing:-.2px}
+.topo p{font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;opacity:.82;margin-top:1px}
+.titulo-view{font-size:15px;font-weight:800;letter-spacing:.1px}
+.form label,.campo{font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase}
+.form label.check{text-transform:none;letter-spacing:0}
+input,select,textarea{text-transform:none}
+/* --- Cabeçalho com presença de marca --- */
+.topo{background:linear-gradient(135deg,color-mix(in srgb,var(--cor) 84%,#000) 0%,var(--cor) 58%,color-mix(in srgb,var(--cor) 80%,#fff) 135%);box-shadow:0 10px 24px -12px color-mix(in srgb,var(--cor) 80%,transparent)}
+.logo{border-radius:14px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.38),0 6px 14px -6px rgba(0,0,0,.35);letter-spacing:.5px}
+.topo .btn.ghost{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.55);box-shadow:none}
+/* --- Cartões --- */
+.card{border-radius:var(--raio);box-shadow:var(--sombra);transition:background-color .3s ease,border-color .3s ease,transform .15s ease}
+main{padding:16px 14px}
+/* --- Campos refinados --- */
+input,select,textarea{background:var(--card);border-radius:var(--raio-sm);border-width:1.5px;transition:border-color .2s ease,box-shadow .2s ease,background-color .3s ease}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cor-ui);box-shadow:0 0 0 3.5px color-mix(in srgb,var(--cor) 20%,transparent)}
+dialog{background:var(--card);color:var(--texto);border-radius:22px;box-shadow:0 24px 60px -18px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(10,8,20,.55)}
+option{background:var(--card);color:var(--texto)}
+/* --- Botões com profundidade --- */
+.btn{border-radius:var(--raio-sm);transition:transform .12s ease,box-shadow .2s ease,background-color .3s ease,color .3s ease,border-color .3s ease}
+.btn:not(.ghost):not(.perigo){background-image:linear-gradient(180deg,color-mix(in srgb,var(--cor) 88%,#fff),color-mix(in srgb,var(--cor) 94%,#000));box-shadow:var(--sombra-btn),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn:active{transform:translateY(1px) scale(.995)}
+.btn.ghost{border-color:var(--cor-ui);color:var(--cor-ui)}
+.topo .btn.ghost{color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.perigo{border-color:var(--perigo);color:var(--perigo)}
+:focus-visible{outline:2.5px solid var(--cor-ui);outline-offset:2px}
+/* --- Segmentado (Dia/Semana e tema) --- */
+.seg{display:flex;background:var(--trilho);border-radius:12px;padding:3px;gap:2px}
+.seg-btn{border:0;background:transparent;padding:9px 16px;min-height:44px;border-radius:9px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;flex:1;transition:background-color .2s ease,color .2s ease}
+.seg-btn.ativa{background:var(--card);color:var(--cor-ui);box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.seg-tema .seg-btn{padding:9px 6px;font-size:13.5px}
+/* --- Barra inferior com ícones SVG --- */
+.tabbar{background:var(--card);box-shadow:0 -8px 24px -14px rgba(0,0,0,.25);transition:background-color .3s ease}
+.tabbar button{position:relative;transition:color .2s ease}
+.tabbar button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tabbar button span{letter-spacing:.2px}
+.tabbar button.ativa{color:var(--cor-ui)}
+.tabbar button.ativa span{font-weight:800}
+.tabbar button.ativa::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:26px;height:3.5px;border-radius:0 0 4px 4px;background:var(--cor-ui)}
+/* --- Toast e swatches --- */
+#toast{box-shadow:0 12px 30px -10px rgba(0,0,0,.4);font-weight:600}
+:root[data-tema="escuro"] #toast{background:var(--card);color:var(--texto);border:1px solid var(--borda)}
+.swatches button{border:2px solid var(--card);box-shadow:0 0 0 1.5px var(--borda),0 3px 8px rgba(0,0,0,.18)}
+/* --- Toque em cartões clicáveis --- */
+.ag:active,.cliente-card:active,.card.clicavel:active,.gestao-card:active{transform:scale(.99)}
+
+/* --- Acompanhamento: selo e gráfico SVG nos dois temas --- */
+.badge{background:color-mix(in srgb,var(--cor) 14%,transparent);color:var(--cor-ui)}
+.grafico-card .graf-linha{fill:none;stroke:var(--cor);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.grafico-card .graf-ponto{fill:var(--cor);stroke:var(--card);stroke-width:2}
+.grafico-card .graf-eixo{stroke:var(--borda)}
+.grafico-card .graf-txt{fill:var(--muted)}
+:root[data-tema="escuro"] .delta-pos{color:#4cc06f}
+:root[data-tema="escuro"] .delta-neg{color:#ff8a7a}
+
+/* ============================================================
+   ACOMPANHAMENTO PRO — metas, página do aluno, fotos, logomarca
+   e relatório imprimível
+   ============================================================ */
+.logo{overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.rotulo-campo{font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+.logo-edit{display:flex;gap:12px;align-items:center}
+.logo-prev{width:56px;height:56px;border-radius:14px;background:var(--cor);color:#fff;font-size:20px;flex:none}
+.logo-edit-acoes{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.foto-prev{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--borda)}
+.foto-mini{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none}
+.foto-mini-txt{background:color-mix(in srgb,var(--cor) 16%,transparent);color:var(--cor-ui);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.pessoa-id{display:inline-flex;align-items:center;gap:10px;min-width:0}
+/* --- Barra de progresso das metas --- */
+.progresso{height:9px;border-radius:6px;background:var(--trilho);margin-top:10px;overflow:hidden}
+.progresso i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--cor) 80%,#fff),var(--cor));transition:width .35s ease}
+/* --- Alerta de medição atrasada --- */
+.alerta-card{border:1.5px solid color-mix(in srgb,var(--perigo) 55%,var(--borda));background:color-mix(in srgb,var(--perigo) 6%,var(--card));margin-bottom:12px}
+.atraso-linha{padding:9px 0;border-top:1px solid var(--borda)}
+.atraso-linha:last-child{padding-bottom:0}
+.alerta-card .btn.mini{text-decoration:none;flex:none}
+/* --- Página do aluno --- */
+.pub-intro{font-size:15px;color:var(--muted);margin:4px 2px 14px;line-height:1.45}
+.erro{color:var(--perigo);font-size:14px;font-weight:600}
+.aluno-cab{display:flex;gap:12px;align-items:center;margin-bottom:4px}
+.aluno-foto{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+.aluno-avatar{width:56px;height:56px;border-radius:50%;background:var(--cor);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;flex:none}
+.plano-texto{white-space:pre-line;line-height:1.55;font-size:15px}
+/* --- Relatório: só existe na impressão --- */
+#relatorioPrint{display:none}
+@media print{
+  :root{--fundo:#fff;--card:#fff;--texto:#161616;--muted:#5a5a5a;--borda:#d8d8d8;--cor-ui:var(--cor)}
+  body{padding:0!important;background:#fff!important}
+  header.topo,main,.tabbar,#toast,dialog{display:none!important}
+  #relatorioPrint{display:block!important;color:#161616;font-size:14px;line-height:1.45}
+  .rel-topo{display:flex;gap:14px;align-items:center;border-bottom:2.5px solid var(--cor);padding-bottom:12px;margin-bottom:16px}
+  .rel-logo{width:54px;height:54px;object-fit:contain}
+  .rel-logo-txt{background:var(--cor);color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+  .rel-biz{font-size:21px;font-weight:800}
+  .rel-sub{color:#5a5a5a;font-size:13px}
+  .rel-pessoa{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+  .rel-pessoa h2{font-size:19px}
+  .rel-foto{width:64px;height:64px;border-radius:50%;object-fit:cover}
+  .rel-metrica{margin-bottom:18px;break-inside:avoid}
+  .rel-metrica h3,.rel-pessoa+h3,#relatorioPrint h3{font-size:15px;margin:14px 0 8px}
+  .rel-resumo{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+  .rel-graf{border:1px solid #d8d8d8;border-radius:10px;padding:8px}
+  .rel-graf svg{width:100%;height:auto}
+  .rel-meta{margin-bottom:6px}
+  .rel-plano{white-space:pre-line;border:1px solid #d8d8d8;border-radius:10px;padding:12px}
+  .rel-rodape{margin-top:22px;color:#5a5a5a;font-size:12px;border-top:1px solid #d8d8d8;padding-top:8px}
+}
+
+/* --- Guia "Comece aqui" --- */
+.passos{margin:0 0 0 20px;display:flex;flex-direction:column;gap:12px;line-height:1.5;font-size:15px}
+.dicas{margin:0 0 0 20px;display:flex;flex-direction:column;gap:10px;line-height:1.5;font-size:15px}
+#view-guia .card p{line-height:1.55;font-size:15px}
+
+/* ============================================================
+   LAPIDACAO 21/12/2026 — tres padroes novos da linha:
+   1) FADE DE TEXTO: linha de lista/tabela nao quebra — o texto
+      flexivel desvanesce no final (como os nomes das cartas na
+      Colecao do ArcDex); o valor se adapta ao conteudo, nunca
+      quebra e NUNCA leva fade.
+   2) COR ORGANIZACIONAL: degraus perceptiveis entre fundo,
+      cartao e borda; semantica fixa (verde=positivo, vermelho=
+      negativo/perigo, ambar=pendente/alerta, neutro=cinza).
+   3) SETAS DE SELECT a 18px da borda direita do campo.
+   ============================================================ */
+/* --- 1) Fade: textos flexiveis de uma linha --- */
+#listaPessoas .pessoa-id .nome,
+#listaRegistros .nome,#listaRegistros .sub,
+#listaMetas .linha-flex>.nome,
+#alMetas .linha-flex>.nome,
+.atraso-linha .nome,.atraso-linha .sub,
+#evoLista .linha-flex>span:first-child,
+#alPontos .linha-flex>span:first-child,
+#alMetricas .nome,#alMetricas .sub{white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%)}
+#listaRegistros .linha-flex>div,.atraso-linha>div,
+#alMetricas .linha-flex>div:first-child{min-width:0}
+#listaMetas .linha-flex>.nome,#alMetas .linha-flex>.nome,
+#evoLista .linha-flex>span:first-child,#alPontos .linha-flex>span:first-child{min-width:0}
+/* --- 1) Valores e selos: espaco pelo conteudo, sem quebra, sem fade --- */
+#listaPessoas .linha-flex>.badge,
+#listaMetas .linha-flex>.badge,
+#alMetas .linha-flex>.badge,
+#alMetricas .linha-flex>div:last-child{flex:0 0 auto;white-space:nowrap}
+/* --- 2) Cor organizacional: degraus de superficie --- */
+:root{--borda:#ead0b2}
+:root[data-tema="escuro"]{--card:#2b2115;--borda:#4d3820}
+/* --- Setas dos selects: 18px de respiro da borda direita (padrao da linha) ---
+   A seta nativa nao permite posicionamento; entra chevron proprio a 18px da
+   borda, com padding-right que mantem o texto longe da seta. */
+select{appearance:none;-webkit-appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%2385705f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center;background-size:12px 8px}
+:root[data-tema="escuro"] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23cbb493' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+input[type="date"]{padding-right:18px}
+
+/* ============================================================
+   MENU SUPERIOR (☰) — 21/12/2026: gaveta lateral ESQUERDA
+   (drawer) com overlay escurecido e exatamente dois itens:
+   "Guia" e "Ajustes". Guia e Ajustes vivem no menu ☰; a barra
+   inferior guarda somente as abas de trabalho do app.
+   ============================================================ */
+.menu-wrap{flex:none}
+.btn-menu{width:48px;height:48px;min-width:48px;border-radius:13px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:#fff;font-size:21px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.btn-menu:active{transform:scale(.97)}
+.menu-overlay{position:fixed;inset:0;background:rgba(8,6,18,.56);opacity:0;z-index:60;transition:opacity .25s ease}
+.menu-overlay[hidden]{display:none}
+.menu-overlay.aberto{opacity:1}
+.menu-lateral{position:fixed;top:0;bottom:0;left:0;width:min(320px,84vw);background:var(--card);color:var(--texto);border-right:1px solid var(--borda);z-index:61;box-shadow:18px 0 42px rgba(0,0,0,.28);padding:18px 16px;display:flex;flex-direction:column;gap:18px;transform:translateX(-105%);transition:transform .25s ease;overflow-y:auto}
+.menu-lateral[hidden]{display:none}
+.menu-lateral.aberto{transform:translateX(0)}
+.menu-lateral-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:18px;font-weight:800}
+.menu-fechar{width:48px;height:48px;min-width:48px;border:1px solid var(--borda);border-radius:13px;background:transparent;color:var(--texto);font-size:28px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.menu-lateral-nav{display:flex;flex-direction:column;gap:8px}
+.menu-item{display:flex;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-radius:12px;padding:14px 12px;min-height:52px;font:inherit;font-size:17px;font-weight:700;color:var(--texto);cursor:pointer}
+.menu-item:active{background:var(--trilho)}
+body.menu-aberto{overflow:hidden}
+
+/* --- Espacamento entre cards: 12px (padrao da linha) ---
+   Listas e grades usam gap de 12px; cards irmaos fora de lista
+   ganham o mesmo respiro. O respiro das bordas (16px) nao muda. */
+.card+.card{margin-top:12px}
+.lista>.card+.card,.stack>.card+.card{margin-top:0}
+.card+.lista,.lista+.card{margin-top:12px}
+
+/* ============================================================
+   REFINO VISUAL — 21/12/2026 (ordem do Capitao, print do
+   Cardapio): escala mais leve e elegante em toda a linha.
+   1) BARRA SUPERIOR: ordem [☰] [logo] [titulo flexivel] [acao].
+      O ☰ mora a ESQUERDA, combinando com a gaveta que surge da
+      esquerda. O titulo NUNCA invade os botoes: bloco flexivel
+      com min-width:0, nome e subtitulo em UMA linha com o fade
+      padrao da casa; a acao e nowrap/flex:none, tipografia menor.
+   2) ESCALA REFINADA (regua unica no PADROES.md): titulos -2px
+      e um degrau a menos no peso (800->700, 700->600); cabecalho
+      mais baixo; logo menor; botoes, selos e icones contidos;
+      sombras e raios mais sutis. Alvos de toque de acao
+      principal seguem >= 44px — o refino e VISUAL (tipografia,
+      padding otico, sombra), nao da area de toque.
+   ============================================================ */
+:root{--raio:16px;--raio-sm:12px;
+  --sombra:0 1px 2px rgba(23,16,48,.04),0 8px 20px -14px rgba(23,16,48,.16);
+  --sombra-btn:0 6px 14px -8px color-mix(in srgb,var(--cor) 70%,transparent)}
+:root[data-tema="escuro"]{--sombra:0 1px 2px rgba(0,0,0,.4),0 10px 22px -14px rgba(0,0,0,.5)}
+/* --- Barra superior: ordem, respiro e titulo protegido --- */
+.topo{justify-content:flex-start;padding:10px 16px;gap:10px;box-shadow:0 8px 20px -12px color-mix(in srgb,var(--cor) 75%,transparent)}
+.marca{flex:1 1 auto;min-width:0;gap:10px}
+.marca-txt{flex:1;min-width:0}
+.logo{width:38px;height:38px;border-radius:11px;font-size:15px;font-weight:700;box-shadow:inset 0 0 0 1px rgba(255,255,255,.32),0 4px 10px -6px rgba(0,0,0,.3)}
+.topo h1{font-size:17px;font-weight:700;letter-spacing:-.1px;text-overflow:clip;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%)}
+.topo p{font-size:10px;font-weight:600;letter-spacing:1.2px;white-space:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent 100%)}
+.topo .btn{flex:none;white-space:nowrap;font-size:14px;font-weight:600;padding:9px 13px;min-height:44px;border-radius:11px}
+.btn-menu{width:44px;height:44px;min-width:44px;border-radius:11px;border-width:1px;background:rgba(255,255,255,.12);font-size:18px}
+/* --- Tipografia e componentes na escala refinada --- */
+.titulo-view{font-size:14px;font-weight:700}
+.btn{font-size:15px;padding:12px 15px}
+.badge{font-size:10.5px;font-weight:600;padding:2px 8px}
+.card{padding:12px 13px}
+#view-ajustes .card{padding:14px}
+dialog{border-radius:20px;padding:18px;box-shadow:0 20px 48px -18px rgba(0,0,0,.4)}
+dialog h3{font-size:16px;font-weight:700}
+input,select,textarea{padding-top:12px;padding-bottom:12px}
+.tabbar{box-shadow:0 -6px 18px -14px rgba(0,0,0,.22)}
+.tabbar button{min-height:56px}
+.tabbar button svg{width:22px;height:22px}
+.tabbar button.ativa span{font-weight:700}
+.tabbar button.ativa::before{width:24px;height:3px}
+.badge-tab{min-width:17px;height:17px;line-height:17px;font-size:10.5px}
+.swatches button{width:30px;height:30px}
+.menu-item{font-size:15px;font-weight:600;min-height:48px;padding:12px}
+.menu-lateral{box-shadow:14px 0 34px rgba(0,0,0,.22)}
+.menu-lateral-head{font-size:16px;font-weight:700}
+.menu-fechar{font-size:24px}
+/* --- Acompanhamento: valores, fotos e cabecalho do aluno --- */
+.valor{font-size:17px;font-weight:700}
+.resumo-grid .num{font-size:18px;font-weight:700}
+.logo-prev{width:48px;height:48px;font-size:17px;font-weight:700}
+.foto-prev{width:48px;height:48px}
+.foto-mini{width:34px;height:34px;font-size:13px}
+.aluno-foto,.aluno-avatar{width:48px;height:48px}
+.aluno-avatar{font-size:17px;font-weight:700}
+
+/* Divisória do menu lateral (21/12/2026): linha de 1px entre os itens, com recuo de 18px das laterais do modal */
+.menu-item{position:relative}
+.menu-item + .menu-item::before{content:"";position:absolute;top:0;left:2px;right:2px;height:1px;background:var(--borda);pointer-events:none}
+
+/* Fade por distância + tipografia de texto do ArcDex (21/12/2026):
+   fade só nos últimos 24px do texto (termina a 18px do ícone/ação nas linhas com gap de 18px);
+   nomes de card/lista em 16px peso 500; título da barra em 16px peso 500. */
+.nome{font-size:16px;font-weight:500}
+.topo h1{font-size:16px;font-weight:500}
+
+/* Caixa do texto esticada até o fim do espaço útil (21/12/2026):
+   o fade só aparece quando o texto alcança o elemento da direita. */
+#alMetricas .linha-flex>div:first-child{flex:1 1 auto}
+#listaPessoas .pessoa-id{flex:1 1 auto}
+.atraso-linha>div:first-child{flex:1 1 auto;min-width:0}
+#listaRegistros .linha-flex>div:first-child,#listaMetas .linha-flex>div:first-child,#alMetas .linha-flex>div:first-child{flex:1 1 auto;min-width:0}
+#evoLista .linha-flex>span:first-child,#alPontos .linha-flex>span:first-child{flex:1 1 auto;min-width:0}
+
+/* Auditoria do fade (21/12/2026): spans internos esticam até o fim do espaço. */
+#listaPessoas .pessoa-id .nome{flex:1 1 auto;min-width:0}
+#listaMetas .linha-flex>.nome,#alMetas .linha-flex>.nome{flex:1 1 auto;min-width:0}
+
+/* Padrão Arkenesi: 16px entre a barra superior e o primeiro conteúdo de cada página.
+   O main já tem padding-top de 16px; esta regra zera a margem superior do primeiro
+   elemento de cada página para nada somar por cima dos 16px. */
+main>*:first-child,.view>*:first-child,#fluxo>*:first-child,#loginBox>*:first-child,#conteudoAluno>*:first-child{margin-top:0!important}
+
+/* --- Acompanhamento Gestacional: destaques e selos --- */
+.ig-grande{font-size:21px;font-weight:700;margin:8px 0 2px;color:var(--texto)}
+.ig-selo{font-weight:700;font-size:13px;color:var(--cor-ui);background:color-mix(in srgb,var(--cor) 13%,transparent);padding:5px 11px;border-radius:20px;white-space:nowrap}
+.selos{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.selos .badge{margin-top:0}
+.badge.b-alerta{background:rgba(214,164,32,.16);color:#a87e0a}
+:root[data-tema="escuro"] .badge.b-alerta{color:#f5c542}
+.badge.b-reta{background:rgba(219,39,119,.14);color:#be185d}
+.badge.b-vencido{background:color-mix(in srgb,var(--perigo) 15%,transparent);color:var(--perigo)}
+.badge.b-ok{background:rgba(5,150,105,.14);color:#059669}
+.marco-item .btn.mini{margin-top:9px}
+.erro{background:rgba(224,82,82,.12);border:1px solid rgba(224,82,82,.45);color:#c23333;border-radius:10px;padding:10px 12px;font-size:13.5px}
+:root[data-tema="escuro"] .erro{color:#ff9c9c}
