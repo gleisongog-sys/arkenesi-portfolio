@@ -1,4 +1,4 @@
-const CACHE='agenda-consultorio-v1';
+const CACHE='agenda-consultorio-v2';
 const ARQUIVOS=['./','./index.html','./style.css','./app.js','./licenca.js','./loja.js','./agenda-publica.html','./publica.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQUIVOS)).then(()=>self.skipWaiting()));
