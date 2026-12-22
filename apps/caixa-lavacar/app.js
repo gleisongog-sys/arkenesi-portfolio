@@ -554,7 +554,7 @@ $('#formProduto').addEventListener('submit',e=>{
   if(id) Object.assign(produto(id),dados); else db.products.push({id:uid(),...dados});
   save(); $('#dlgProduto').close(); renderProdutos(); renderVender(); renderRelatorios(); toast('Produto salvo.');
 });
-$('#btnExcluirPr').addEventListener('click',()=>{
+$('#btnExcluirPr').addEventListener('click',async ()=>{ if(!await confirmarAcao('Excluir este produto?', 'Excluir')) return;
   const id=$('#prId').value;
   db.products=db.products.filter(p=>p.id!==id);
   carrinho=carrinho.filter(i=>i.productId!==id);
@@ -623,7 +623,7 @@ $('#formFornecedor').addEventListener('submit',e=>{
   if(!r.ok){ toast(r.erro); return; }
   recarregar(); $('#dlgFornecedor').close(); renderContas(); toast('Fornecedor salvo.');
 });
-$('#btnExcluirFo').addEventListener('click',()=>{
+$('#btnExcluirFo').addEventListener('click',async ()=>{ if(!await confirmarAcao('Excluir este fornecedor?', 'Excluir')) return;
   LojaDB.excluirFornecedor($('#foId').value);
   recarregar(); $('#dlgFornecedor').close(); renderContas(); toast('Fornecedor excluído.');
 });
@@ -733,3 +733,28 @@ function aplicarTema(){
 if(window.matchMedia){ const mqT=window.matchMedia('(prefers-color-scheme: dark)'); if(mqT.addEventListener) mqT.addEventListener('change',()=>{ if(db&&db.biz&&(db.biz.tema||'auto')==='auto') aplicarTema(); }); }
 document.querySelectorAll('#segTema button').forEach(b=>b.addEventListener('click',()=>{ db.biz.tema=b.dataset.tema; save(); aplicarTema(); toast('Aparência atualizada.'); }));
 aplicarTema();
+
+/* ------- Confirmação de ação destrutiva (padrão da linha) ------- */
+function confirmarAcao(texto, rotulo) {
+  return new Promise(resolve => {
+    const dlg = document.getElementById('dlgConfirmarAcao');
+    if (!dlg) { resolve(window.confirm(texto)); return; }
+    document.getElementById('confTexto').textContent = texto;
+    const btnAcao = document.getElementById('confAcao');
+    const btnCancelar = document.getElementById('confCancelar');
+    btnAcao.textContent = rotulo || 'Excluir';
+    const limpar = valor => {
+      btnAcao.removeEventListener('click', ok);
+      btnCancelar.removeEventListener('click', nao);
+      dlg.removeEventListener('cancel', nao);
+      if (dlg.open) dlg.close();
+      resolve(valor);
+    };
+    const ok = () => limpar(true);
+    const nao = () => limpar(false);
+    btnAcao.addEventListener('click', ok);
+    btnCancelar.addEventListener('click', nao);
+    dlg.addEventListener('cancel', nao);
+    dlg.showModal();
+  });
+}
