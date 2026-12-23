@@ -74,7 +74,7 @@ var LojaDB = (function () {
   function seedAdminDb() {
     var h = hojeISO();
     var db = {
-      biz: { nome: 'Clínica Sorriso', logo: 'CS', cor: '#0ea5e9', tema: 'auto', logoImg: '' },
+      biz: { nome: 'Clínica Sorriso', logo: 'CS', cor: '#0ea5e9', tema: 'claro', logoImg: '' },
       services: [
         { id: uid(), nome: 'Avaliação', dur: 30, preco: 100 },
         { id: uid(), nome: 'Limpeza', dur: 40, preco: 150 },
