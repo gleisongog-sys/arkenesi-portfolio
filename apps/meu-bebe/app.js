@@ -29,14 +29,15 @@ function renderInicio() {
   }).join('')}</div>` : '';
   const regs = LojaDB.registrosDoDia(db, hoje());
   $('#inicioHoje').innerHTML = regs.length ? regs.map(r => cardRegistro(r)).join('') : `<div class="card vazio">Nada registrado hoje ainda. Use a aba Dia a dia.</div>`;
-  ligarExclusoes($('#inicioHoje'));
+  ligarAcoesRegistro($('#inicioHoje'));
 }
 function cardRegistro(r) {
   return `<div class="card"><div class="linha-flex"><span class="nome">${esc(r.tipo)}</span><span class="sub">${LojaDB.fmtHora(r.ts)}</span></div>
   ${r.detalhe ? `<div class="sub">${esc(r.detalhe)}</div>` : ''}
-  <button type="button" class="btn perigo mini" data-excluir-reg="${r.id}" style="margin-top:8px">Excluir</button></div>`;
+  <div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn ghost mini" data-editar-reg="${r.id}">Editar</button><button type="button" class="btn perigo mini" data-excluir-reg="${r.id}">Excluir</button></div></div>`;
 }
-function ligarExclusoes(raiz) {
+function ligarAcoesRegistro(raiz) {
+  raiz.querySelectorAll('[data-editar-reg]').forEach(b => b.addEventListener('click', () => abrirRegistro(b.dataset.editarReg)));
   raiz.querySelectorAll('[data-excluir-reg]').forEach(b => b.addEventListener('click', async () => { if(!await confirmarAcao('Excluir este registro?', 'Excluir')) return;
     db.registros = db.registros.filter(r => r.id !== b.dataset.excluirReg);
     save(); renderInicio(); renderDiaADia(); toast('Registro excluído.');
@@ -56,13 +57,33 @@ function renderDiaADia() {
     const rotulo = d === hoje() ? 'Hoje' : fmtData(d);
     return `<h3 class="sub" style="margin:10px 2px 8px;font-size:14px">${rotulo} · ${regs.length} ${regs.length === 1 ? 'registro' : 'registros'}</h3>` + regs.map(cardRegistro).join('');
   }).join('') : `<div class="card vazio">Nenhum registro ainda.</div>`;
-  ligarExclusoes($('#listaRegistros'));
+  ligarAcoesRegistro($('#listaRegistros'));
 }
 $('#btnRegistrar').addEventListener('click', () => {
   db.registros.push({ id: uid(), ts: Date.now(), tipo: tipoSel, detalhe: $('#regDetalhe').value.trim() });
   $('#regDetalhe').value = '';
   save(); renderDiaADia(); renderInicio(); toast(tipoSel + ' registrada agora.');
 });
+
+const paraInputLocal = ts => { const d = new Date(ts); const p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()); };
+function abrirRegistro(id) {
+  const r = db.registros.find(x => x.id === id);
+  if (!r) return;
+  $('#rgTipo').innerHTML = LojaDB.TIPOS_REGISTRO.map(t => `<option value="${t}">${t}</option>`).join('');
+  $('#rgId').value = r.id; $('#rgTipo').value = r.tipo; $('#rgQuando').value = paraInputLocal(r.ts); $('#rgDetalhe').value = r.detalhe || '';
+  $('#btnExcluirRegistro').hidden = false;
+  $('#dlgRegistro').showModal();
+}
+$('#formRegistro').addEventListener('submit', e => {
+  e.preventDefault();
+  const ts = new Date($('#rgQuando').value).getTime();
+  if (!isFinite(ts)) { toast('Informe a data e a hora do registro.'); return; }
+  const r = db.registros.find(x => x.id === $('#rgId').value);
+  if (!r) return;
+  r.tipo = $('#rgTipo').value; r.ts = ts; r.detalhe = $('#rgDetalhe').value.trim();
+  save(); $('#dlgRegistro').close(); renderInicio(); renderDiaADia(); toast('Registro salvo.');
+});
+$('#btnExcluirRegistro').addEventListener('click', async () => { if(!await confirmarAcao('Excluir este registro?', 'Excluir')) return; db.registros = db.registros.filter(r => r.id !== $('#rgId').value); save(); $('#dlgRegistro').close(); renderInicio(); renderDiaADia(); toast('Registro excluído.'); });
 
 /* ------- Medidas e consultas ------- */
 function renderConsultas() {
@@ -219,7 +240,7 @@ const CORES = ['#4f86c6', '#2a9d8f', '#ad5389', '#7c3aed', '#059669', '#db2777',
 $('#swatches').innerHTML = CORES.map(c => `<button type="button" style="background:${c}" data-cor="${c}" aria-label="Cor ${c}"></button>`).join('');
 $('#swatches').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { $('#bizCorInput').value = b.dataset.cor; }));
 $('#formBiz').addEventListener('submit', e => { e.preventDefault(); db.biz.nome = $('#bizNomeInput').value.trim() || db.biz.nome; db.biz.cor = $('#bizCorInput').value; save(); aplicarBiz(); toast('Personalização salva.'); });
-$('#btnBackup').addEventListener('click', () => { const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'meu-bebe-backup.json'; a.click(); URL.revokeObjectURL(a.href); });
+$('#btnBackup').addEventListener('click', () => { const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'meu-bebe-backup.json'; a.click(); URL.revokeObjectURL(a.href); toast('Backup exportado.'); });
 $('#fileRestore').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { const novo = JSON.parse(t); if (!novo.perfil || !Array.isArray(novo.marcos)) throw 0; db = LojaDB.normalizar(novo); save(); renderTudo(); toast('Backup restaurado.'); } catch (_) { toast('Arquivo de backup inválido.'); } }); });
 $('#btnReset').addEventListener('click', async () => { if (await confirmarAcao('Apagar todos os dados e voltar à demonstração?', 'Apagar tudo')) { localStorage.removeItem(LojaDB.KEY); db = LojaDB.getDb(); renderTudo(); toast('Demonstração restaurada.'); } });
 

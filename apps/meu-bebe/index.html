@@ -243,6 +243,24 @@
 </dialog>
 
 <div id="relatorioPrint"></div>
+
+<!-- MODAL REGISTRO DO DIA A DIA -->
+<dialog id="dlgRegistro">
+  <form method="dialog" class="form" id="formRegistro">
+    <h3 id="dlgRegistroTitulo">Editar registro</h3>
+    <input type="hidden" id="rgId">
+    <label>Tipo
+      <select id="rgTipo"></select>
+    </label>
+    <label>Data e hora <input type="datetime-local" id="rgQuando" required></label>
+    <label>Detalhe <input id="rgDetalhe" placeholder="Ex.: 120 ml, soneca de 40 min, fralda com cocô"></label>
+    <div class="acoes">
+      <button type="button" class="btn ghost" data-fechar>Cancelar</button>
+      <button type="submit" class="btn">Salvar</button>
+    </div>
+    <button type="button" class="btn perigo bloco" id="btnExcluirRegistro" hidden>Excluir registro</button>
+  </form>
+</dialog>
 <dialog id="dlgConfirmarAcao">
   <form method="dialog" class="form">
     <h3>Confirmar</h3>

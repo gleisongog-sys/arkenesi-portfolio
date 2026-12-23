@@ -364,3 +364,15 @@ main>*:first-child,.view>*:first-child,#fluxo>*:first-child,#loginBox>*:first-ch
 /* Confirmação de ação destrutiva (padrão da linha) */
 .confirmar-acoes{justify-content:space-between}
 #dlgConfirmarAcao p{margin:2px 0 6px}
+
+/* Correção (23/12/2026): o atributo hidden precisa vencer o display dos
+   componentes (ex.: .btn{display:inline-flex}); sem esta regra, elementos
+   ocultos pelo JS (botão Excluir na criação de um registro, Remover foto,
+   prévias) continuavam visíveis. */
+[hidden]{display:none!important}
+
+/* Correção (23/12/2026): o toast deste app aparece no TOPO, logo abaixo do
+   cabeçalho. Na base da tela ele cobria o botão "Imprimir o resumo do
+   primeiro ano" (aba Marcos) e outros botões de ação no fim das views. */
+#toast{top:calc(74px + env(safe-area-inset-top));bottom:auto;transform:translateX(-50%) translateY(-10px)}
+#toast.show{transform:translateX(-50%) translateY(0)}
