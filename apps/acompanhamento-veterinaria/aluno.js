@@ -1,9 +1,9 @@
 'use strict';
-/* Página do paciente — face pública do Acompanhamento.
-   A paciente acompanhada acessa SOMENTE a própria evolução com
-   nome + código de 4 dígitos definido pelo profissional.
+/* Página do paciente — face pública do Acompanhamento Veterinária.
+   O tutor acessa SOMENTE a evolução do próprio pet com o nome do
+   animal + código de 4 dígitos definido pela clínica.
    Os dados vêm da LojaDB (camada compartilhada com o painel);
-   nada de outra paciente é renderizado nesta página. */
+   nada de outro paciente é renderizado nesta página. */
 const $ = s => document.querySelector(s);
 const esc = LojaDB.esc, fmtNum = LojaDB.fmtNum, fmtAssinado = LojaDB.fmtAssinado, fmtData = LojaDB.fmtData;
 const SESSAO = 'arkenesi_veterinaria_paciente_id';
@@ -75,7 +75,7 @@ function renderMetas(p) {
       '<div class="sub">Chegar a ' + fmtNum(g.alvo) + (m.unidade ? ' ' + esc(m.unidade) : '') + (g.prazo ? ' até ' + fmtData(g.prazo) : '') +
       (pr.semDados ? ' · sem registros ainda' : ' · hoje: ' + fmtNum(pr.atual) + (m.unidade ? ' ' + esc(m.unidade) : '')) + '</div>' +
       '<div class="progresso"><i style="width:' + barra + '%"></i></div></div>';
-  }).join('') : '<div class="card vazio">Nenhuma meta definida ainda. Fale com seu profissional.</div>';
+  }).join('') : '<div class="card vazio">Nenhuma meta definida ainda. Fale com a clínica.</div>';
 }
 
 function renderPaciente() {
@@ -107,7 +107,7 @@ $('#formAcesso').addEventListener('submit', e => {
   const p = LojaDB.autenticarPaciente($('#alNome').value, $('#alCodigo').value);
   const erro = $('#alErro');
   if (!p) {
-    erro.textContent = 'Nome ou código não conferem. Confira os dados que seu profissional te passou.';
+    erro.textContent = 'Nome ou código não conferem. Confira os dados que a clínica te passou.';
     erro.hidden = false;
     return;
   }
@@ -116,7 +116,7 @@ $('#formAcesso').addEventListener('submit', e => {
   sessionStorage.setItem(SESSAO, pacienteId);
   db = LojaDB.getDb();
   renderPaciente();
-  toast('Olá, ' + p.nome.split(' ')[0] + '! Esta é a sua evolução.');
+  toast('Esta é a evolução de ' + p.nome.split(' ')[0] + '.');
 });
 $('#btnSair').addEventListener('click', () => {
   pacienteId = '';

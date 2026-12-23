@@ -25,12 +25,12 @@
 <main>
   <!-- ACESSO -->
   <div id="loginBox">
-    <p class="pub-intro">Acompanhe a sua evolução. Digite seu nome e o código de acesso de 4 dígitos que o seu profissional te passou.</p>
+    <p class="pub-intro">Acompanhe a evolução do seu pet. Digite o nome dele e o código de acesso de 4 dígitos que a clínica te passou.</p>
     <form id="formAcesso" class="card form">
-      <label>Seu nome <input id="alNome" autocomplete="name" placeholder="Nome completo, como no cadastro"></label>
+      <label>Nome do pet <input id="alNome" autocomplete="name" placeholder="Como está no cadastro da clínica"></label>
       <label>Código de acesso <input id="alCodigo" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="4 dígitos"></label>
       <p class="erro" id="alErro" hidden></p>
-      <button class="btn bloco" type="submit">Ver minha evolução</button>
+      <button class="btn bloco" type="submit">Ver a evolução</button>
     </form>
   </div>
 
@@ -45,10 +45,10 @@
       </div>
     </div>
 
-    <h2 class="titulo-view">Suas métricas</h2>
+    <h2 class="titulo-view">Métricas do seu pet</h2>
     <div id="alMetricas" class="lista"></div>
 
-    <h2 class="titulo-view">Sua evolução</h2>
+    <h2 class="titulo-view">Evolução do seu pet</h2>
     <div class="linha-controles">
       <select id="alMetricaSel" aria-label="Métrica"></select>
     </div>
@@ -56,10 +56,10 @@
     <div class="card grafico-card" id="alGrafico" style="margin-top:12px"></div>
     <div id="alPontos" class="lista" style="margin-top:12px"></div>
 
-    <h2 class="titulo-view">Suas metas</h2>
+    <h2 class="titulo-view">Metas do seu pet</h2>
     <div id="alMetas" class="lista"></div>
 
-    <h2 class="titulo-view">Seu plano</h2>
+    <h2 class="titulo-view">Plano de cuidados</h2>
     <div class="card plano-texto" id="alPlano"></div>
   </div>
 </main>

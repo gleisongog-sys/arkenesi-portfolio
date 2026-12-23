@@ -19,8 +19,8 @@ function seed(){
 function seedLegado(){
   const h=hoje();
   const mPeso={id:uid(),nome:'Peso',unidade:'kg'};
-  const mAbd={id:uid(),nome:'Circunferência abdominal',unidade:'cm'};
-  const mTreino={id:uid(),nome:'Treinos no mês',unidade:'treinos'};
+  const mAbd={id:uid(),nome:'Escore corporal',unidade:'pts'};
+  const mTreino={id:uid(),nome:'Atividade física',unidade:'sessões/mês'};
   const p1={id:uid(),nome:'Thor',objetivo:'Perder peso',inicio:somaDias(h,-56),obs:'Tutor: Mariana · golden, 3 anos.'};
   const p2={id:uid(),nome:'Mel',objetivo:'Recuperar da cirurgia',inicio:somaDias(h,-56),obs:'Tutor: Rafael · vira-lata, 2 anos.'};
   const p3={id:uid(),nome:'Luna',objetivo:'Manter o peso ideal',inicio:somaDias(h,-56),obs:'Tutora: Juliana · persa, 5 anos.'};
@@ -28,17 +28,17 @@ function seedLegado(){
   const serie=(paciente,metrica,valores)=>{ valores.forEach((v,i)=>{ records.push({id:uid(),personId:paciente.id,metricId:metrica.id,valor:v,data:somaDias(h,-49+i*7),obs:''}); }); };
   const serieDias=(paciente,metrica,pares)=>{ pares.forEach(([dias,v])=>{ records.push({id:uid(),personId:paciente.id,metricId:metrica.id,valor:v,data:somaDias(h,dias),obs:''}); }); };
   // Peso semanal — últimos ~2 meses (8 pontos por paciente)
-  serie(p1,mPeso,[78.4,77.9,77.5,76.8,76.2,75.6,75.1,74.9]);
-  serie(p2,mPeso,[68.0,68.4,68.9,69.3,69.7,70.1,70.5,70.8]);
-  serie(p3,mPeso,[65.2,64.8,64.5,64.0,63.6,63.2,62.9,62.7]);
-  // Circunferência abdominal — a cada 2 semanas
-  serieDias(p1,mAbd,[[-49,92],[-35,91],[-21,90],[-7,88]]);
-  serieDias(p2,mAbd,[[-49,84],[-35,83.5],[-21,83],[-7,82.5]]);
-  serieDias(p3,mAbd,[[-49,88],[-35,87],[-21,86],[-7,84.5]]);
-  // Treinos no mês
-  serieDias(p1,mTreino,[[-30,10],[0,12]]);
-  serieDias(p2,mTreino,[[-30,14],[0,16]]);
-  serieDias(p3,mTreino,[[-30,8],[0,11]]);
+  serie(p1,mPeso,[38.6,38.1,37.6,36.9,36.3,35.7,35.2,34.9]);
+  serie(p2,mPeso,[16.8,17.1,17.4,17.7,18.0,18.3,18.6,18.8]);
+  serie(p3,mPeso,[5.4,5.4,5.3,5.3,5.2,5.2,5.1,5.1]);
+  // Escore corporal (escala de 1 a 9) — a cada 2 semanas
+  serieDias(p1,mAbd,[[-49,8],[-35,7.5],[-21,7],[-7,6.5]]);
+  serieDias(p2,mAbd,[[-49,4],[-35,4],[-21,4.5],[-7,4.5]]);
+  serieDias(p3,mAbd,[[-49,5.5],[-35,5.5],[-21,5],[-7,5]]);
+  // Atividade física no mês
+  serieDias(p1,mTreino,[[-30,8],[0,10]]);
+  serieDias(p2,mTreino,[[-30,6],[0,8]]);
+  serieDias(p3,mTreino,[[-30,4],[0,6]]);
   return {
     biz:{nome:'VetCare',logo:'VC',cor:'#0f766e',tema:'auto'},
     metrics:[mPeso,mAbd,mTreino],
@@ -74,7 +74,7 @@ function renderPacientes(){
     return `<div class="card clicavel" data-pe="${p.id}"><div class="linha-flex"><span class="paciente-id">${foto}<span class="nome">${esc(p.nome)}</span></span><span class="badge">${total} registro${total===1?'':'s'}</span></div>
     <div class="sub">${p.objetivo?'Objetivo: '+esc(p.objetivo):'Sem objetivo definido'}${p.inicio?' · desde '+fmtData(p.inicio):''}</div>
     ${p.obs?`<div class="sub">${esc(p.obs)}</div>`:''}</div>`;
-  }).join('') : `<div class="card vazio">Nenhuma paciente encontrada.</div>`;
+  }).join('') : `<div class="card vazio">Nenhum paciente encontrado.</div>`;
   box.querySelectorAll('[data-pe]').forEach(el=>el.addEventListener('click',()=>abrirPaciente(el.dataset.pe)));
 }
 
@@ -114,7 +114,7 @@ function preencherSelectsMeta(){
   $('#mtMetrica').innerHTML=db.metrics.map(m=>`<option value="${m.id}">${esc(m.nome)}${m.unidade?' ('+esc(m.unidade)+')':''}</option>`).join('');
 }
 function abrirMeta(id){
-  if(!db.people.length){ toast('Cadastre uma paciente primeiro.'); return; }
+  if(!db.people.length){ toast('Cadastre um paciente primeiro.'); return; }
   if(!db.metrics.length){ toast('Cadastre uma métrica nos Ajustes primeiro.'); return; }
   preencherSelectsMeta();
   const g=(db.goals||[]).find(x=>x.id===id);
@@ -130,7 +130,7 @@ function abrirMeta(id){
 function preencherFiltros(){
   const fp=$('#filtroPaciente'), fm=$('#filtroMetrica');
   const vp=fp.value, vm=fm.value;
-  fp.innerHTML=`<option value="">Todas as pacientes</option>`+db.people.map(p=>`<option value="${p.id}">${esc(p.nome)}</option>`).join('');
+  fp.innerHTML=`<option value="">Todos os pacientes</option>`+db.people.map(p=>`<option value="${p.id}">${esc(p.nome)}</option>`).join('');
   fm.innerHTML=`<option value="">Todas as métricas</option>`+db.metrics.map(m=>`<option value="${m.id}">${esc(m.nome)}</option>`).join('');
   if(db.people.some(p=>p.id===vp)) fp.value=vp;
   if(db.metrics.some(m=>m.id===vm)) fm.value=vm;
@@ -240,7 +240,7 @@ function mostrarFotoPaciente(){
 }
 function abrirPaciente(id){
   const p=db.people.find(x=>x.id===id);
-  $('#dlgPacienteTitulo').textContent=p?'Editar paciente':'Nova paciente';
+  $('#dlgPacienteTitulo').textContent=p?'Editar paciente':'Novo paciente';
   $('#peId').value=p?p.id:''; $('#peNome').value=p?p.nome:''; $('#peFone').value=p?(p.fone||''):''; $('#peCodigo').value=p?(p.codigo||''):''; $('#peObjetivo').value=p?(p.objetivo||''):''; $('#peInicio').value=p?(p.inicio||''):hoje(); $('#pePlano').value=p?(p.plano||''):''; $('#peObs').value=p?(p.obs||''):'';
   fotoTemp=p?(p.foto||''):'';
   mostrarFotoPaciente();
@@ -268,9 +268,9 @@ $('#formPaciente').addEventListener('submit',e=>{
 });
 $('#btnExcluirPaciente').addEventListener('click',async ()=>{
   const id=$('#peId').value;
-  if(!await confirmarAcao('Excluir esta paciente e todos os registros dela?', 'Excluir')) return;
+  if(!await confirmarAcao('Excluir este paciente e todos os registros dele?', 'Excluir')) return;
   db.people=db.people.filter(p=>p.id!==id); db.records=db.records.filter(r=>r.personId!==id); db.goals=(db.goals||[]).filter(g=>g.personId!==id);
-  save(); $('#dlgPaciente').close(); renderTudo(); toast('Paciente excluída.');
+  save(); $('#dlgPaciente').close(); renderTudo(); toast('Paciente excluído.');
 });
 
 /* ------- Meta ------- */
@@ -292,7 +292,7 @@ $('#btnExcluirMeta').addEventListener('click',async ()=>{ if(!await confirmarAca
 /* ------- Relatório imprimível da paciente (na tela de Evolução) ------- */
 $('#btnRelatorio').addEventListener('click',()=>{
   if(!(window.LojaDB&&LojaDB.montarRelatorio)){ toast('Relatório indisponível.'); return; }
-  if(!evoPacienteId){ toast('Selecione uma paciente.'); return; }
+  if(!evoPacienteId){ toast('Selecione um paciente.'); return; }
   $('#relatorioPrint').innerHTML=LojaDB.montarRelatorio(db,evoPacienteId);
   window.print();
 });
@@ -303,7 +303,7 @@ function preencherSelectsRegistro(){
   $('#rgMetrica').innerHTML=db.metrics.map(m=>`<option value="${m.id}">${esc(m.nome)}${m.unidade?' ('+esc(m.unidade)+')':''}</option>`).join('');
 }
 function abrirRegistro(id){
-  if(!db.people.length){ toast('Cadastre uma paciente primeiro.'); return; }
+  if(!db.people.length){ toast('Cadastre um paciente primeiro.'); return; }
   if(!db.metrics.length){ toast('Cadastre uma métrica nos Ajustes primeiro.'); return; }
   preencherSelectsRegistro();
   const r=db.records.find(x=>x.id===id);
@@ -395,6 +395,7 @@ $('#formMetrica').addEventListener('submit',e=>{
 $('#btnBackup').addEventListener('click',()=>{
   const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='acompanhamento-backup.json'; a.click(); URL.revokeObjectURL(a.href);
+  toast('Backup exportado.');
 });
 $('#fileRestore').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;

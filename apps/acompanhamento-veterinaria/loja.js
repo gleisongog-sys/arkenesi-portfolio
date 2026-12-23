@@ -37,47 +37,47 @@ var LojaDB = (function () {
     var h = hojeISO();
     var mPeso = { id: uid(), nome: 'Peso', unidade: 'kg' };
     var mAbd = { id: uid(), nome: 'Escore corporal', unidade: 'pts' };
-    var mTreino = { id: uid(), nome: 'Consultas no mês', unidade: 'consultas' };
+    var mTreino = { id: uid(), nome: 'Atividade física', unidade: 'sessões/mês' };
     var p1 = {
       id: uid(), nome: 'Thor', objetivo: 'Perder peso', inicio: somaDias(h, -56),
       obs: 'Tutor: Mariana · golden, 3 anos.', fone: '5588999993001', codigo: '1234', foto: '',
-      plano: 'ROTINA E CUIDADOS\nSeg: membros inferiores + 15 min de esteira\nQua: membros superiores + core\nSex: corpo todo + HIIT leve\n\nALIMENTAÇÃO\nDéficit leve (~300 kcal/dia)\nProteína em todas as refeições\n2,5 L de água por dia'
+      plano: 'ROTINA E CUIDADOS\nCaminhada de 30 min, 2x ao dia\nBrincadeira ativa no quintal, sem exageros\nEvitar subir e descer escadas (articulação)\n\nALIMENTAÇÃO\nRação light para controle de peso, porções medidas de manhã e à noite\nPetisco só de cenoura ou maçã, sem exagerar\nÁgua fresca à vontade'
     };
     var p2 = {
       id: uid(), nome: 'Mel', objetivo: 'Recuperar da cirurgia', inicio: somaDias(h, -56),
       obs: 'Tutor: Rafael · vira-lata, 2 anos.', fone: '5588999993002', codigo: '2345', foto: '',
-      plano: 'TREINO (4x por semana)\nSeg/Qui: peito, ombros e tríceps\nTer/Sex: costas, pernas e bíceps\nCarga progressiva a cada 2 semanas\n\nALIMENTAÇÃO\nSuperávit leve (~250 kcal/dia)\nProteína: 2 g por kg de peso'
+      plano: 'RECUPERAÇÃO\nRepouso, com passeios curtos e sempre na guia\nFisioterapia 2x por semana\nNada de pular, correr ou subir no sofá por 30 dias\n\nALIMENTAÇÃO\nRação de recuperação, porções menores e mais frequentes\nSuplemento conforme a prescrição\nÁgua fresca à vontade'
     };
     var p3 = {
       id: uid(), nome: 'Luna', objetivo: 'Manter o peso ideal', inicio: somaDias(h, -70),
       obs: 'Tutora: Juliana · persa, 5 anos.', fone: '5588999993003', codigo: '3456', foto: '',
-      plano: 'ROTINA E CUIDADOS\nCorrida leve 30 min + fortalecimento\nAlongamento ao final de cada sessão'
+      plano: 'ROTINA E CUIDADOS\nBrincadeira ativa de 15 min por dia\nArranhador e enriquecimento ambiental\nEscovação 2x por semana\n\nALIMENTAÇÃO\nRação para gatos castrados, porções medidas\nSachê 1x ao dia\nÁgua fresca em mais de um ponto da casa'
     };
     var records = [];
     function serie(paciente, metrica, valores) { valores.forEach(function (v, i) { records.push({ id: uid(), personId: paciente.id, metricId: metrica.id, valor: v, data: somaDias(h, -49 + i * 7), obs: '' }); }); }
     function serieDias(paciente, metrica, pares) { pares.forEach(function (par) { records.push({ id: uid(), personId: paciente.id, metricId: metrica.id, valor: par[1], data: somaDias(h, par[0]), obs: '' }); }); }
-    // Peso semanal — Mariana e Rafael atualizados até hoje
-    serie(p1, mPeso, [78.4, 77.9, 77.5, 76.8, 76.2, 75.6, 75.1, 74.9]);
-    serie(p2, mPeso, [68.0, 68.4, 68.9, 69.3, 69.7, 70.1, 70.5, 70.8]);
-    // Juliana: última medição há 21 dias (demonstra o alerta de medição atrasada)
-    serieDias(p3, mPeso, [[-70, 65.2], [-63, 64.8], [-56, 64.5], [-49, 64.0], [-42, 63.6], [-35, 63.2], [-28, 62.9], [-21, 62.7]]);
-    // Circunferência abdominal — a cada 2 semanas
-    serieDias(p1, mAbd, [[-49, 92], [-35, 91], [-21, 90], [-7, 88]]);
-    serieDias(p2, mAbd, [[-49, 84], [-35, 83.5], [-21, 83], [-7, 82.5]]);
-    serieDias(p3, mAbd, [[-70, 88], [-56, 87], [-42, 86], [-28, 84.5]]);
-    // Treinos no mês
-    serieDias(p1, mTreino, [[-30, 10], [0, 12]]);
-    serieDias(p2, mTreino, [[-30, 14], [0, 16]]);
-    serieDias(p3, mTreino, [[-51, 8], [-21, 11]]);
+    // Peso semanal — Thor e Mel atualizados até hoje
+    serie(p1, mPeso, [38.6, 38.1, 37.6, 36.9, 36.3, 35.7, 35.2, 34.9]);
+    serie(p2, mPeso, [16.8, 17.1, 17.4, 17.7, 18.0, 18.3, 18.6, 18.8]);
+    // Luna: última medição há 21 dias (demonstra o alerta de medição atrasada)
+    serieDias(p3, mPeso, [[-70, 5.4], [-63, 5.4], [-56, 5.3], [-49, 5.3], [-42, 5.2], [-35, 5.2], [-28, 5.1], [-21, 5.1]]);
+    // Escore corporal (escala de 1 a 9) — a cada 2 semanas
+    serieDias(p1, mAbd, [[-49, 8], [-35, 7.5], [-21, 7], [-7, 6.5]]);
+    serieDias(p2, mAbd, [[-49, 4], [-35, 4], [-21, 4.5], [-7, 4.5]]);
+    serieDias(p3, mAbd, [[-70, 5.5], [-56, 5.5], [-42, 5], [-28, 5]]);
+    // Atividade física no mês
+    serieDias(p1, mTreino, [[-30, 8], [0, 10]]);
+    serieDias(p2, mTreino, [[-30, 6], [0, 8]]);
+    serieDias(p3, mTreino, [[-51, 4], [-21, 6]]);
     return {
       biz: { nome: 'VetCare', logo: 'VC', logoImg: '', cor: '#0f766e', tema: 'auto' },
       metrics: [mPeso, mAbd, mTreino],
       people: [p1, p2, p3],
       records: records,
       goals: [
-        { id: uid(), personId: p1.id, metricId: mPeso.id, alvo: 70, prazo: somaDias(h, 60) },
-        { id: uid(), personId: p1.id, metricId: mAbd.id, alvo: 85, prazo: somaDias(h, 60) },
-        { id: uid(), personId: p2.id, metricId: mPeso.id, alvo: 72, prazo: somaDias(h, 45) }
+        { id: uid(), personId: p1.id, metricId: mPeso.id, alvo: 32, prazo: somaDias(h, 60) },
+        { id: uid(), personId: p1.id, metricId: mAbd.id, alvo: 5, prazo: somaDias(h, 60) },
+        { id: uid(), personId: p2.id, metricId: mPeso.id, alvo: 19.5, prazo: somaDias(h, 45) }
       ],
       config: { diasAlerta: 14 }
     };
@@ -171,7 +171,7 @@ var LojaDB = (function () {
     if (fone.length < 10) return null;
     var primeiroNome = String(person.nome || '').trim().split(/\s+/)[0];
     var biz = (db.biz && db.biz.nome) || 'nossa equipe';
-    var msg = 'Olá, ' + primeiroNome + '! Aqui é do ' + biz + '. Sua última medição foi há ' + dias + ' dias — vamos registrar a próxima para acompanhar a sua evolução? Me diga um dia e horário bons para você.';
+    var msg = 'Olá! Aqui é da ' + biz + '. Faz ' + dias + ' dias que não registramos uma nova medição de ' + primeiroNome + ' — vamos agendar a próxima avaliação para acompanhar a evolução? Me diga um dia e horário bons para você.';
     return 'https://wa.me/' + fone + '?text=' + encodeURIComponent(msg);
   }
 
