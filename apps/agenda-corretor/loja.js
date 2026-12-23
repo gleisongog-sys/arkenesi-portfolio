@@ -79,7 +79,7 @@ var LojaDB = (function () {
         { id: uid(), nome: 'Avaliação e precificação', dur: 90, preco: 350 },
         { id: uid(), nome: 'Visita acompanhada', dur: 60, preco: 0 },
         { id: uid(), nome: 'Reunião de proposta', dur: 45, preco: 0 },
-        { id: uid(), nome: 'Fotografia do imóvel', dur: 60, preco: 250 },
+        { id: uid(), nome: 'Captação de imóvel', dur: 60, preco: 0 },
         { id: uid(), nome: 'Anúncio premium', dur: 30, preco: 150 }
       ],
       pros: [{ id: uid(), nome: 'Ricardo' }, { id: uid(), nome: 'Fernanda' }],
@@ -100,7 +100,7 @@ var LojaDB = (function () {
       { id: uid(), clientId: c[2].id, serviceId: s[2].id, proId: p[1].id, data: h, hora: '14:00', status: 'pendente' },
       { id: uid(), clientId: c[3].id, serviceId: s[3].id, proId: p[1].id, data: somaDias(h, 1), hora: '09:30', status: 'confirmado' },
       { id: uid(), clientId: c[4].id, serviceId: s[4].id, proId: p[0].id, data: somaDias(h, 2), hora: '11:00', status: 'confirmado' },
-      { id: uid(), clientId: c[5].id, serviceId: s[1].id, proId: p[0].id, data: somaDias(h, -32), hora: '10:00', status: 'concluido' }
+      { id: uid(), clientId: c[5].id, serviceId: s[4].id, proId: p[0].id, data: somaDias(h, -32), hora: '10:00', status: 'concluido' }
     ];
     /* Caixa da demonstração: o atendimento concluído antigo já nasce
        recebido (entrada vinculada) + uma saída de material de hoje. */
@@ -115,7 +115,7 @@ var LojaDB = (function () {
     agConc.pagamento = { valor: lancConc.valor, forma: 'pix', lancId: lancConc.id, em: lancConc.criadoEm };
     db.caixa = [lancConc, {
       id: uid(), tipo: 'saida', valor: 45, forma: 'dinheiro',
-      descricao: 'Material — tintura e shampoo', data: h, hora: '08:15',
+      descricao: 'Deslocamento — visitas e vistorias', data: h, hora: '08:15',
       agendamentoId: null, criadoEm: new Date().toISOString()
     }];
     db.fechamentos = [];

@@ -115,7 +115,7 @@ var LojaDB = (function () {
     agConc.pagamento = { valor: lancConc.valor, forma: 'pix', lancId: lancConc.id, em: lancConc.criadoEm };
     db.caixa = [lancConc, {
       id: uid(), tipo: 'saida', valor: 45, forma: 'dinheiro',
-      descricao: 'Material — tintura e shampoo', data: h, hora: '08:15',
+      descricao: 'Material — descartáveis odontológicos', data: h, hora: '08:15',
       agendamentoId: null, criadoEm: new Date().toISOString()
     }];
     db.fechamentos = [];

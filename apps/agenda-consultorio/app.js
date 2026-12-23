@@ -13,13 +13,13 @@ function seed(){
   return {
     biz:{nome:'Clínica Sorriso',logo:'CS',cor:'#0ea5e9',tema:'auto',logoImg:''},
     services:[
-      {id:uid(),nome:'Avaliação',dur:45,preco:60},
-      {id:uid(),nome:'Limpeza',dur:90,preco:180},
-      {id:uid(),nome:'Clareamento',dur:40,preco:45},
-      {id:uid(),nome:'Restauração',dur:50,preco:70},
-      {id:uid(),nome:'Aplicação de flúor',dur:60,preco:90}
+      {id:uid(),nome:'Avaliação',dur:30,preco:100},
+      {id:uid(),nome:'Limpeza',dur:40,preco:150},
+      {id:uid(),nome:'Clareamento',dur:60,preco:450},
+      {id:uid(),nome:'Restauração',dur:50,preco:280},
+      {id:uid(),nome:'Aplicação de flúor',dur:20,preco:80}
     ],
-    pros:[{id:uid(),nome:'Marina'},{id:uid(),nome:'Carla'}],
+    pros:[{id:uid(),nome:'Dra. Marina'},{id:uid(),nome:'Dra. Paula'}],
     clients:[
       {id:uid(),nome:'Ana Paula Souza',fone:'5588999991001',niver:'',obs:'Prefere horários da manhã.'},
       {id:uid(),nome:'Juliana Mendes',fone:'5588999991002',niver:'',obs:'Retorno em 6 meses.'},
@@ -46,7 +46,7 @@ function montarSeedAgendamentos(db){
   const agConc=db.appointments[5];
   const lancConc={id:uid(),tipo:'entrada',valor:s1.preco,forma:'pix',descricao:s1.nome+' — '+c5.nome,data:agConc.data,hora:'11:30',agendamentoId:agConc.id,criadoEm:new Date().toISOString()};
   agConc.pagamento={valor:lancConc.valor,forma:'pix',lancId:lancConc.id,em:lancConc.criadoEm};
-  db.caixa=[lancConc,{id:uid(),tipo:'saida',valor:45,forma:'dinheiro',descricao:'Material — tintura e shampoo',data:h,hora:'08:15',agendamentoId:null,criadoEm:new Date().toISOString()}];
+  db.caixa=[lancConc,{id:uid(),tipo:'saida',valor:45,forma:'dinheiro',descricao:'Material — descartáveis odontológicos',data:h,hora:'08:15',agendamentoId:null,criadoEm:new Date().toISOString()}];
   db.fechamentos=[];
   return db;
 }
@@ -241,10 +241,10 @@ $('#formAgendamento').addEventListener('submit',e=>{
   e.preventDefault();
   const id=$('#agId').value;
   const dados={clientId:$('#agPaciente').value,serviceId:$('#agServico').value,proId:$('#agPro').value,data:$('#agData').value,hora:$('#agHora').value,status:$('#agStatus').value};
-  const conflito=db.appointments.find(a=>a.id!==id&&a.proId===dados.proId&&a.data===dados.data&&a.hora===dados.hora&&a.status!=='cancelado');
-  if(conflito){ toast('⚠️ '+pro(dados.proId).nome+' já tem agendamento neste horário.'); return; }
   const iniSol=(()=>{const[H,M]=dados.hora.split(':').map(Number);return H*60+M})();
   const durSol=servico(dados.serviceId).dur||30;
+  const conflito=db.appointments.find(a=>{ if(a.id===id||a.proId!==dados.proId||a.data!==dados.data||a.status==='cancelado') return false; const[H,M]=a.hora.split(':').map(Number); const ai=H*60+M; const ad=servico(a.serviceId).dur||30; return iniSol<ai+ad&&ai<iniSol+durSol; });
+  if(conflito){ toast('⚠️ '+pro(dados.proId).nome+' já tem um agendamento às '+conflito.hora+' que ocupa este horário. Escolha outro horário.'); return; }
   const solPendente=LojaDB.pendentes().find(r=>r.proId===dados.proId&&r.data===dados.data&&(()=>{const[H,M]=r.hora.split(':').map(Number);const ri=H*60+M;const rd=servico(r.serviceId).dur||30;return iniSol<ri+rd&&ri<iniSol+durSol})());
   if(solPendente){ toast('⚠️ Há uma solicitação da agenda pública neste horário — resolva em Pedidos antes de agendar por cima.'); return; }
   if(id){ Object.assign(db.appointments.find(a=>a.id===id),dados); } else { db.appointments.push({id:uid(),...dados}); }
@@ -499,7 +499,7 @@ $('#formBiz').addEventListener('submit',e=>{
 });
 $('#btnBackup').addEventListener('click',()=>{
   const blob=new Blob([JSON.stringify({agenda:db,loja:LojaDB.getLoja()},null,2)],{type:'application/json'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='agenda-pacientes-backup.json'; a.click(); URL.revokeObjectURL(a.href);
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='agenda-pacientes-backup.json'; a.click(); URL.revokeObjectURL(a.href); toast('Backup exportado.');
 });
 $('#fileRestore').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;

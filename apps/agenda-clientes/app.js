@@ -241,10 +241,10 @@ $('#formAgendamento').addEventListener('submit',e=>{
   e.preventDefault();
   const id=$('#agId').value;
   const dados={clientId:$('#agCliente').value,serviceId:$('#agServico').value,proId:$('#agPro').value,data:$('#agData').value,hora:$('#agHora').value,status:$('#agStatus').value};
-  const conflito=db.appointments.find(a=>a.id!==id&&a.proId===dados.proId&&a.data===dados.data&&a.hora===dados.hora&&a.status!=='cancelado');
-  if(conflito){ toast('⚠️ '+pro(dados.proId).nome+' já tem agendamento neste horário.'); return; }
   const iniSol=(()=>{const[H,M]=dados.hora.split(':').map(Number);return H*60+M})();
   const durSol=servico(dados.serviceId).dur||30;
+  const conflito=db.appointments.find(a=>{ if(a.id===id||a.proId!==dados.proId||a.data!==dados.data||a.status==='cancelado') return false; const[H,M]=a.hora.split(':').map(Number); const ai=H*60+M; const ad=servico(a.serviceId).dur||30; return iniSol<ai+ad&&ai<iniSol+durSol; });
+  if(conflito){ toast('⚠️ '+pro(dados.proId).nome+' já tem um agendamento às '+conflito.hora+' que ocupa este horário. Escolha outro horário.'); return; }
   const solPendente=LojaDB.pendentes().find(r=>r.proId===dados.proId&&r.data===dados.data&&(()=>{const[H,M]=r.hora.split(':').map(Number);const ri=H*60+M;const rd=servico(r.serviceId).dur||30;return iniSol<ri+rd&&ri<iniSol+durSol})());
   if(solPendente){ toast('⚠️ Há uma solicitação da agenda pública neste horário — resolva em Pedidos antes de agendar por cima.'); return; }
   if(id){ Object.assign(db.appointments.find(a=>a.id===id),dados); } else { db.appointments.push({id:uid(),...dados}); }
@@ -499,7 +499,7 @@ $('#formBiz').addEventListener('submit',e=>{
 });
 $('#btnBackup').addEventListener('click',()=>{
   const blob=new Blob([JSON.stringify({agenda:db,loja:LojaDB.getLoja()},null,2)],{type:'application/json'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='agenda-clientes-backup.json'; a.click(); URL.revokeObjectURL(a.href);
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='agenda-clientes-backup.json'; a.click(); URL.revokeObjectURL(a.href); toast('Backup exportado.');
 });
 $('#fileRestore').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
