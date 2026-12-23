@@ -51,7 +51,7 @@ const LojaDB = (() => {
 
   function seed() {
     const db = {
-      biz: { nome: 'Meu Pré-Natal', logo: 'MP', cor: '#ad5389', tema: 'auto', logoImg: '' },
+      biz: { nome: 'Meu Pré-Natal', logo: 'MP', cor: '#ad5389', tema: 'claro', logoImg: '' },
       perfil: { nome: 'Marina Duarte', dum: '2026-07-04', tipoSanguineo: 'O+', convenio: 'Plano Vida', medico: 'Dra. Paula Mendes', maternidade: 'Maternidade Santa Clara', alergias: 'Nenhuma conhecida', obs: 'Primeira gestação.' },
       consultas: [], ultrassons: [], orientacoes: [], exames: [], marcos: [], contracoes: [],
     };
