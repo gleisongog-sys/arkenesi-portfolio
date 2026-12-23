@@ -30,7 +30,7 @@ var LojaDB = (function () {
   /* ---------- catálogo/negócio do painel (mesma chave do admin) ---------- */
   function seedAdminDb() {
     var db = {
-      biz: { nome: 'Pizzaria Forno Alto', logo: 'FA', logoImg: '', cor: '#b91c1c', whatsapp: '5588999991000', taxa: 5, tema: 'auto' },
+      biz: { nome: 'Pizzaria Forno Alto', logo: 'FA', logoImg: '', cor: '#b91c1c', whatsapp: '5588999991000', taxa: 5, tema: 'claro' },
       items: [
         { id: uid(), nome: 'Pizza Margherita', categoria: 'Pizzas', desc: 'Molho de tomate, mussarela, manjericão fresco e azeite.', preco: 38, disponivel: true },
         { id: uid(), nome: 'Pizza Calabresa', categoria: 'Pizzas', desc: 'Calabresa fatiada, cebola roxa, mussarela e orégano.', preco: 42, disponivel: true },
