@@ -8,7 +8,7 @@ const STATUS=['novo','preparando','saiu','entregue'];
 
 function seed(){
   return {
-    biz:{nome:'Marmitas da Casa',logo:'MC',logoImg:'',cor:'#059669',whatsapp:'5588999991000',taxa:5,tema:'auto'},
+    biz:{nome:'Marmitas da Casa',logo:'MC',logoImg:'',cor:'#059669',whatsapp:'5588999991000',taxa:5,tema:'claro'},
     items:[
       {id:uid(),nome:'Marmita de Frango Grelhado',categoria:'Marmitas',desc:'Frango grelhado, arroz integral, feijão e legumes do dia. 450g.',preco:22,disponivel:true},
       {id:uid(),nome:'Marmita de Carne Moída',categoria:'Marmitas',desc:'Carne moída, arroz branco, feijão carioca e salada. 450g.',preco:20,disponivel:true},
@@ -432,11 +432,11 @@ renderTudo();
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}); }
 
 /* ------- Tema claro/escuro (salvo nas configurações) ------- */
-function normalizarTema(){ if(db&&db.biz&&!['auto','claro','escuro'].includes(db.biz.tema)) db.biz.tema='auto'; }
+function normalizarTema(){ if(db&&db.biz&&!['auto','claro','escuro'].includes(db.biz.tema)) db.biz.tema='claro'; }
 function aplicarTema(){
   normalizarTema(); if(!db||!db.biz) return;
   const mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
-  const t=db.biz.tema==='escuro'?'escuro':db.biz.tema==='claro'?'claro':(mq&&mq.matches?'escuro':'claro');
+  const t=db.biz.tema==='escuro'?'escuro':db.biz.tema==='claro'?'claro':db.biz.tema==='auto'?(mq&&mq.matches?'escuro':'claro'):'claro';
   document.documentElement.setAttribute('data-tema',t);
   document.querySelectorAll('#segTema button').forEach(b=>b.classList.toggle('ativa',b.dataset.tema===db.biz.tema));
 }

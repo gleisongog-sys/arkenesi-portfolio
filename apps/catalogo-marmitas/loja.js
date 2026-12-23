@@ -30,7 +30,7 @@ var LojaDB = (function () {
   /* ---------- catálogo/negócio do painel (mesma chave do admin) ---------- */
   function seedAdminDb() {
     var db = {
-      biz: { nome: 'Marmitas da Casa', logo: 'MC', logoImg: '', cor: '#059669', whatsapp: '5588999991000', taxa: 5, tema: 'auto' },
+      biz: { nome: 'Marmitas da Casa', logo: 'MC', logoImg: '', cor: '#059669', whatsapp: '5588999991000', taxa: 5, tema: 'claro' },
       items: [
         { id: uid(), nome: 'Marmita de Frango Grelhado', categoria: 'Marmitas', desc: 'Frango grelhado, arroz integral, feijão e legumes do dia. 450g.', preco: 22, disponivel: true },
         { id: uid(), nome: 'Marmita de Carne Moída', categoria: 'Marmitas', desc: 'Carne moída, arroz branco, feijão carioca e salada. 450g.', preco: 20, disponivel: true },
