@@ -74,7 +74,7 @@ var LojaDB = (function () {
   function seedAdminDb() {
     var h = hojeISO();
     var db = {
-      biz: { nome: 'Reforço Saber', logo: 'RS', cor: '#0891b2', tema: 'auto', logoImg: '' },
+      biz: { nome: 'Reforço Saber', logo: 'RS', cor: '#0891b2', tema: 'claro', logoImg: '' },
       services: [
         { id: uid(), nome: 'Reforço Fundamental I', dur: 60, preco: 60 },
         { id: uid(), nome: 'Reforço Fundamental II', dur: 60, preco: 65 },
