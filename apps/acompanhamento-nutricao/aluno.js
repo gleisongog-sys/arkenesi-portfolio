@@ -17,7 +17,7 @@ function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.ad
 function aplicarBiz() {
   document.documentElement.style.setProperty('--cor', db.biz.cor);
   const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  const t = db.biz.tema === 'escuro' ? 'escuro' : db.biz.tema === 'claro' ? 'claro' : (mq && mq.matches ? 'escuro' : 'claro');
+  const t = db.biz.tema === 'escuro' ? 'escuro' : db.biz.tema === 'claro' ? 'claro' : db.biz.tema === 'auto' ? (mq && mq.matches ? 'escuro' : 'claro') : 'claro';
   document.documentElement.setAttribute('data-tema', t);
   document.querySelector('meta[name=theme-color]').setAttribute('content', db.biz.cor);
   $('#bizName').textContent = db.biz.nome;
@@ -138,4 +138,3 @@ if (window.matchMedia) {
 aplicarBiz();
 renderAluno();
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {}); }
-
