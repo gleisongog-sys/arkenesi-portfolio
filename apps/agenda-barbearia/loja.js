@@ -74,7 +74,7 @@ var LojaDB = (function () {
   function seedAdminDb() {
     var h = hojeISO();
     var db = {
-      biz: { nome: 'Barbearia Corte & Estilo', logo: 'BC', cor: '#92400e', tema: 'auto', logoImg: '' },
+      biz: { nome: 'Barbearia Corte & Estilo', logo: 'BC', cor: '#92400e', tema: 'claro', logoImg: '' },
       services: [
         { id: uid(), nome: 'Corte masculino', dur: 40, preco: 40 },
         { id: uid(), nome: 'Barba completa', dur: 40, preco: 35 },
