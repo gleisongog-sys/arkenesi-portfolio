@@ -1,4 +1,4 @@
-const CACHE='financeiro-mei-v5';
+const CACHE='financeiro-mei-v6';
 const ARQUIVOS=['./','./index.html','./style.css','./app.js','./licenca.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQUIVOS)).then(()=>self.skipWaiting()));

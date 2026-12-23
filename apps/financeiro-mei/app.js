@@ -325,7 +325,7 @@ function renderLancamentos(){
   const rec=lista.filter(l=>l.tipo==='receita').reduce((s,l)=>s+Number(l.valor||0),0);
   const des=lista.filter(l=>l.tipo==='despesa').reduce((s,l)=>s+Number(l.valor||0),0);
   $('#totaisFiltro').innerHTML=`<div class="linha-flex"><span class="muted">Receitas</span><span class="valor-pos">${fmtBRL(rec)}</span></div><div class="linha-flex" style="margin-top:6px"><span class="muted">Despesas</span><span class="valor-neg">${fmtBRL(des)}</span></div><div class="linha-flex" style="margin-top:6px"><span class="muted">Saldo do filtro</span><strong>${fmtBRL(rec-des)}</strong></div>`;
-  $('#listaLancamentos').innerHTML= lista.length? lista.map(l=>`<div class="card clicavel" data-lc="${l.id}"><div class="linha-flex"><div><strong>${esc(l.descricao)}</strong><div class="muted">${esc(l.categoria)} · ${fmtData(l.data)}</div><span class="badge ${l.pago?'b-pago':'b-pendente'}">${l.pago?(l.tipo==='receita'?'recebido':'pago'):'pendente'}</span>${l.frequencia?`<span class="badge b-recorrente">${freqRotulo(l.frequencia)}</span>`:l.recorrenciaId?'<span class="badge b-recorrente">recorrência</span>':''}</div><span class="lanc-valor ${l.tipo}">${l.tipo==='receita'?'+':'−'} ${fmtBRL(l.valor)}</span></div></div>`).join('') : '<div class="card vazio">Nenhum lançamento neste filtro.</div>';
+  $('#listaLancamentos').innerHTML= lista.length? lista.map(l=>`<div class="card clicavel" data-lc="${l.id}"><div class="linha-flex"><div><strong>${esc(l.descricao)}</strong><div class="muted">${esc(l.categoria)} · ${fmtData(l.data)}</div><span class="badge ${l.pago?'b-pago':'b-pendente'}">${l.pago?(l.tipo==='receita'?'recebido':'pago'):'pendente'}</span> ${l.frequencia?`<span class="badge b-recorrente">${freqRotulo(l.frequencia)}</span>`:l.recorrenciaId?'<span class="badge b-recorrente">recorrência</span>':''}</div><span class="lanc-valor ${l.tipo}">${l.tipo==='receita'?'+':'−'} ${fmtBRL(l.valor)}</span></div></div>`).join('') : '<div class="card vazio">Nenhum lançamento neste filtro.</div>';
   $('#listaLancamentos').querySelectorAll('[data-lc]').forEach(el=>el.addEventListener('click',()=>abrirLancamento(el.dataset.lc)));
 }
 
@@ -339,7 +339,7 @@ function badgeConta(c){
 }
 function renderContas(){
   const lista=[...db.contas].sort((a,b)=>(a.paga-b.paga)||a.data.localeCompare(b.data));
-  $('#listaContas').innerHTML= lista.length? lista.map(c=>`<div class="card"><div class="linha-flex"><div data-ct="${c.id}" style="flex:1;cursor:pointer"><strong>${esc(c.descricao)}</strong><div class="muted">${c.tipo==='pagar'?'A pagar':'A receber'} · vence ${fmtData(c.data)}${c.frequencia?' · recorrente':''}</div>${badgeConta(c)}${c.frequencia?`<span class="badge b-recorrente">${freqRotulo(c.frequencia)}</span>`:''}</div><div style="text-align:right"><div class="lanc-valor ${c.tipo==='pagar'?'despesa':'receita'}">${fmtBRL(c.valor)}</div>${!c.paga?`<button class="btn mini" data-pagar="${c.id}" style="margin-top:6px">Marcar paga</button>`:''}</div></div></div>`).join('') : '<div class="card vazio">Nenhuma conta cadastrada.</div>';
+  $('#listaContas').innerHTML= lista.length? lista.map(c=>`<div class="card"><div class="linha-flex"><div data-ct="${c.id}" style="flex:1;cursor:pointer"><strong>${esc(c.descricao)}</strong><div class="muted">${c.tipo==='pagar'?'A pagar':'A receber'} · vence ${fmtData(c.data)}${c.frequencia?' · recorrente':''}</div>${badgeConta(c)} ${c.frequencia?`<span class="badge b-recorrente">${freqRotulo(c.frequencia)}</span>`:''}</div><div style="text-align:right"><div class="lanc-valor ${c.tipo==='pagar'?'despesa':'receita'}">${fmtBRL(c.valor)}</div>${!c.paga?`<button class="btn mini" data-pagar="${c.id}" style="margin-top:6px">Marcar paga</button>`:''}</div></div></div>`).join('') : '<div class="card vazio">Nenhuma conta cadastrada.</div>';
   $('#listaContas').querySelectorAll('[data-ct]').forEach(el=>el.addEventListener('click',()=>abrirConta(el.dataset.ct)));
   $('#listaContas').querySelectorAll('[data-pagar]').forEach(el=>el.addEventListener('click',()=>{ marcarContaPaga(el.dataset.pagar); renderTudo(); toast('Conta marcada como paga.'); }));
 }
@@ -550,6 +550,7 @@ $('#fileLogo').addEventListener('change',e=>{
 $('#btnRemoverLogo').addEventListener('click',()=>{ db.biz.logoImg=null; save(); aplicarBiz(); toast('Logomarca removida.'); });
 $('#btnBackup').addEventListener('click',()=>{
   baixarArquivo('financeiro-backup.json',JSON.stringify(db,null,2),'application/json');
+  toast('Backup baixado.');
 });
 $('#fileRestore').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
