@@ -54,8 +54,22 @@
   }
   document.querySelectorAll('.tabbar button').forEach(b => b.addEventListener('click', () => ir(b.dataset.view)));
   const menu = $('#menuTopo'), overlay = $('#menuOverlay');
-  const abrirMenu = () => { menu.hidden = false; overlay.hidden = false; $('#btnMenuTopo').setAttribute('aria-expanded', 'true'); };
-  const fecharMenu = () => { menu.hidden = true; overlay.hidden = true; $('#btnMenuTopo').setAttribute('aria-expanded', 'false'); };
+  let menuTimer = null;
+  const abrirMenu = () => {
+    clearTimeout(menuTimer);
+    menu.hidden = false; overlay.hidden = false;
+    $('#btnMenuTopo').setAttribute('aria-expanded', 'true');
+    document.body.classList.add('menu-aberto');
+    requestAnimationFrame(() => requestAnimationFrame(() => { overlay.classList.add('aberto'); menu.classList.add('aberto'); }));
+  };
+  const fecharMenu = () => {
+    if (menu.hidden) return;
+    overlay.classList.remove('aberto'); menu.classList.remove('aberto');
+    $('#btnMenuTopo').setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('menu-aberto');
+    clearTimeout(menuTimer);
+    menuTimer = setTimeout(() => { overlay.hidden = true; menu.hidden = true; }, 260);
+  };
   $('#btnMenuTopo').addEventListener('click', abrirMenu);
   $('#btnFecharMenu').addEventListener('click', fecharMenu);
   overlay.addEventListener('click', fecharMenu);
@@ -132,7 +146,7 @@
       (itens.length ? '<div class="sub">' + itens.map(esc).join('<br>') + '</div>' : '<div class="sub">Nada planejado.</div>') + '</div>';
   }
   function renderCardapio() {
-    document.querySelectorAll('#segVisaoCardapio button').forEach(b => b.classList.toggle('on', b.dataset.visao === visaoCardapio));
+    document.querySelectorAll('#segVisaoCardapio button').forEach(b => b.classList.toggle('ativa', b.dataset.visao === visaoCardapio));
     const area = $('#areaCardapio');
     if (visaoCardapio === 'dia') {
       const d = LojaDB.deISO(dataCardapio);
@@ -266,7 +280,7 @@
     const p = db.perfil;
     $('#ajNome').value = p.nome; $('#ajAltura').value = p.altura; $('#ajPesoInicial').value = p.pesoInicial;
     $('#ajDataInicio').value = p.dataInicio; $('#ajMetaInter').value = p.metaIntermediaria || ''; $('#ajMeta').value = p.meta; $('#ajMetaAgua').value = p.metaAgua;
-    document.querySelectorAll('#segTema button').forEach(b => b.classList.toggle('on', (p.tema || document.documentElement.getAttribute('data-tema')) === b.dataset.tema));
+    document.querySelectorAll('#segTema button').forEach(b => b.classList.toggle('ativa', (p.tema || document.documentElement.getAttribute('data-tema')) === b.dataset.tema));
   }
   $('#btnSalvarPerfil').addEventListener('click', () => {
     const p = db.perfil;
