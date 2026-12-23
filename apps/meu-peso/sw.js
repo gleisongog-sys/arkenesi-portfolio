@@ -1,4 +1,4 @@
-const CACHE='meu-peso-v1';
+const CACHE='meu-peso-v2';
 const ARQUIVOS=['./','./index.html','./style.css','./app.js','./licenca.js','./loja.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQUIVOS)).catch(()=>{}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

@@ -48,7 +48,7 @@
   /* ---------- navegação ---------- */
   function ir(view) {
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('ativa', v.id === 'view-' + view));
-    document.querySelectorAll('.tabbar button').forEach(b => b.classList.toggle('on', b.dataset.view === view));
+    document.querySelectorAll('.tabbar button').forEach(b => b.classList.toggle('ativa', b.dataset.view === view));
     window.scrollTo(0, 0);
     render();
   }
