@@ -260,7 +260,7 @@ body.menu-aberto{overflow:hidden}
    Listas e grades usam gap de 12px; cards irmaos fora de lista
    ganham o mesmo respiro. O respiro das bordas (16px) nao muda. */
 .card+.card{margin-top:12px}
-.lista>.card+.card,.stack>.card+.card{margin-top:0}
+.lista>.card+.card,.stack>.card+.card,.grade-conquistas>.card+.card{margin-top:0}
 .card+.lista,.lista+.card{margin-top:12px}
 
 /* ============================================================
