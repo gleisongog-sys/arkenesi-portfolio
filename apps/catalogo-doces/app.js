@@ -18,6 +18,9 @@ function seed(){
       {id:uid(),nome:'Suco Natural 500ml',categoria:'Bebidas',desc:'Laranja, maracujá ou limão, feito na hora.',preco:9,disponivel:true},
       {id:uid(),nome:'Brigadeiro Gourmet',categoria:'Doces',desc:'Unidade de 25g, chocolate belga.',preco:4.5,disponivel:true},
       {id:uid(),nome:'Beijinho de Coco',categoria:'Doces',desc:'Unidade de 25g, coco fresco.',preco:4,disponivel:true},
+      {id:uid(),nome:'Torta de Limão',categoria:'Tortas',desc:'Base crocante, creme de limão e merengue, serve 10 fatias (por encomenda).',preco:95,disponivel:true},
+      {id:uid(),nome:'Torta de Morango',categoria:'Tortas',desc:'Chantininho com morangos frescos, serve 10 fatias (por encomenda).',preco:105,disponivel:true},
+      {id:uid(),nome:'Cento de Brigadeiros',categoria:'Doces',desc:'100 unidades de 15g nos sabores clássicos (por encomenda).',preco:120,disponivel:true},
     ],
     orders:[],
     cart:{}
@@ -408,7 +411,7 @@ $('#formBiz').addEventListener('submit',e=>{
 $('#btnBackup').addEventListener('click',()=>{
   const pacote=lojaOK()?{catalogo:db,loja:LojaDB.getLoja()}:db;
   const blob=new Blob([JSON.stringify(pacote,null,2)],{type:'application/json'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='catalogo-pedidos-backup.json'; a.click(); URL.revokeObjectURL(a.href);
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='catalogo-doces-backup.json'; a.click(); URL.revokeObjectURL(a.href); toast('Backup baixado.');
 });
 $('#fileRestore').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;

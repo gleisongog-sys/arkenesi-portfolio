@@ -408,7 +408,7 @@ $('#formBiz').addEventListener('submit',e=>{
 $('#btnBackup').addEventListener('click',()=>{
   const pacote=lojaOK()?{catalogo:db,loja:LojaDB.getLoja()}:db;
   const blob=new Blob([JSON.stringify(pacote,null,2)],{type:'application/json'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='catalogo-pedidos-backup.json'; a.click(); URL.revokeObjectURL(a.href);
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='catalogo-pizzaria-backup.json'; a.click(); URL.revokeObjectURL(a.href); toast('Backup baixado.');
 });
 $('#fileRestore').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;

@@ -18,6 +18,8 @@ function seed(){
       {id:uid(),nome:'Suco Natural 500ml',categoria:'Bebidas',desc:'Laranja, maracujá ou limão, feito na hora.',preco:9,disponivel:true},
       {id:uid(),nome:'Marmita Low Carb',categoria:'Marmitas',desc:'Omelete de forno, frango desfiado e vegetais. 400g.',preco:23,disponivel:true},
       {id:uid(),nome:'Marmita Fitness de Tilápia',categoria:'Marmitas',desc:'Tilápia grelhada, batata-doce e brócolis. 450g.',preco:26,disponivel:true},
+      {id:uid(),nome:'Marmita de Frango Pequena',categoria:'Marmitas',desc:'Frango grelhado, arroz, feijão e legumes do dia. 350g.',preco:17,disponivel:true},
+      {id:uid(),nome:'Marmita de Strogonoff de Frango',categoria:'Marmitas',desc:'Strogonoff de frango, arroz branco e batata palha. 450g.',preco:23,disponivel:true},
     ],
     orders:[],
     cart:{}
@@ -408,7 +410,7 @@ $('#formBiz').addEventListener('submit',e=>{
 $('#btnBackup').addEventListener('click',()=>{
   const pacote=lojaOK()?{catalogo:db,loja:LojaDB.getLoja()}:db;
   const blob=new Blob([JSON.stringify(pacote,null,2)],{type:'application/json'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='catalogo-pedidos-backup.json'; a.click(); URL.revokeObjectURL(a.href);
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='catalogo-marmitas-backup.json'; a.click(); URL.revokeObjectURL(a.href); toast('Backup baixado.');
 });
 $('#fileRestore').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;

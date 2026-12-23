@@ -74,7 +74,7 @@
           <option value="Dinheiro">Dinheiro</option>
         </select>
       </label>
-      <label>Taxa de entrega (R$) <input type="number" id="pedTaxa" min="0" step="0.5" value="0"></label>
+      <label>Taxa de entrega (R$) <input type="number" id="pedTaxa" min="0" step="0.01" value="0"></label>
       <button class="btn bloco whatsapp" type="submit" id="btnEnviarWhats">📲 Enviar pedido no WhatsApp</button>
     </form>
   </section>
@@ -149,7 +149,7 @@
     <form id="formBiz" class="card form">
       <label>Nome da loja <input id="bizNomeInput" required></label>
       <label>WhatsApp da loja (com DDI+DDD) <input id="bizWhatsInput" inputmode="tel" placeholder="5588999999999"></label>
-      <label>Taxa de entrega padrão (R$) <input type="number" id="bizTaxaInput" min="0" step="0.5"></label>
+      <label>Taxa de entrega padrão (R$) <input type="number" id="bizTaxaInput" min="0" step="0.01"></label>
       <div class="campo-foto">
         <span class="rotulo-foto">Logomarca do estabelecimento (opcional)</span>
         <div class="foto-linha">
@@ -207,7 +207,7 @@
     <h3 id="dlgItemTitulo">Item</h3>
     <input type="hidden" id="itId">
     <label>Nome <input id="itNome" required></label>
-    <label>Categoria <input id="itCategoria" required placeholder="Ex.: Pizzas" list="listaCategorias"></label>
+    <label>Categoria <input id="itCategoria" required placeholder="Ex.: Marmitas" list="listaCategorias"></label>
     <datalist id="listaCategorias"></datalist>
     <label>Descrição <textarea id="itDesc" rows="2"></textarea></label>
     <div class="campo-foto">
@@ -220,7 +220,7 @@
       </div>
       <p class="muted foto-ajuda">A foto sai da galeria do aparelho, é reduzida automaticamente e fica salva junto do item — e aparece no cardápio público.</p>
     </div>
-    <label>Preço (R$) <input type="number" id="itPreco" min="0" step="0.5" value="0" required></label>
+    <label>Preço (R$) <input type="number" id="itPreco" min="0" step="0.01" value="0" required></label>
     <label class="check"><input type="checkbox" id="itDisp" checked> Disponível no cardápio</label>
     <div class="acoes">
       <button type="button" class="btn ghost" data-fechar>Cancelar</button>

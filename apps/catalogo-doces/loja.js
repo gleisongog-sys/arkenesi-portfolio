@@ -39,7 +39,10 @@ var LojaDB = (function () {
         { id: uid(), nome: 'Refrigerante Lata 350ml', categoria: 'Bebidas', desc: 'Coca-Cola, Guaraná ou laranja — gelado.', preco: 6, disponivel: true },
         { id: uid(), nome: 'Suco Natural 500ml', categoria: 'Bebidas', desc: 'Laranja, maracujá ou limão, feito na hora.', preco: 9, disponivel: true },
         { id: uid(), nome: 'Brigadeiro Gourmet', categoria: 'Doces', desc: 'Unidade de 25g, chocolate belga.', preco: 4.5, disponivel: true },
-        { id: uid(), nome: 'Beijinho de Coco', categoria: 'Doces', desc: 'Unidade de 25g, coco fresco.', preco: 4, disponivel: true }
+        { id: uid(), nome: 'Beijinho de Coco', categoria: 'Doces', desc: 'Unidade de 25g, coco fresco.', preco: 4, disponivel: true },
+        { id: uid(), nome: 'Torta de Limão', categoria: 'Tortas', desc: 'Base crocante, creme de limão e merengue, serve 10 fatias (por encomenda).', preco: 95, disponivel: true },
+        { id: uid(), nome: 'Torta de Morango', categoria: 'Tortas', desc: 'Chantininho com morangos frescos, serve 10 fatias (por encomenda).', preco: 105, disponivel: true },
+        { id: uid(), nome: 'Cento de Brigadeiros', categoria: 'Doces', desc: '100 unidades de 15g nos sabores clássicos (por encomenda).', preco: 120, disponivel: true }
       ],
       orders: [],
       cart: {}
@@ -63,7 +66,7 @@ var LojaDB = (function () {
     /* Pedido de demonstração: já nasce um pendente (status "novo")
        para o painel mostrar o fluxo completo de atendimento. */
     if (adm && adm.items && adm.items.length) {
-      var cal = adm.items.find(function (i) { return i.nome === 'Pizza Calabresa'; }) || adm.items[0];
+      var cal = adm.items.find(function (i) { return i.nome === 'Bolo de Chocolate'; }) || adm.items[0];
       var refri = adm.items.find(function (i) { return i.nome.indexOf('Refrigerante') === 0; }) || adm.items[1] || adm.items[0];
       var cli = {
         id: uid(), nome: 'Rafael Costa', whatsapp: '5588999992002',
@@ -71,7 +74,7 @@ var LojaDB = (function () {
       };
       loja.clientes.push(cli);
       var itens = [
-        { itemId: cal.id, nome: cal.nome, preco: cal.preco, qtd: 1, obs: 'Sem cebola, por favor.' },
+        { itemId: cal.id, nome: cal.nome, preco: cal.preco, qtd: 1, obs: 'Para aniversário, com vela, por favor.' },
         { itemId: refri.id, nome: refri.nome, preco: refri.preco, qtd: 2, obs: '' }
       ];
       var subtotal = itens.reduce(function (s, i) { return s + i.preco * i.qtd; }, 0);

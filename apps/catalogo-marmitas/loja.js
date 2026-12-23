@@ -39,7 +39,9 @@ var LojaDB = (function () {
         { id: uid(), nome: 'Refrigerante Lata 350ml', categoria: 'Bebidas', desc: 'Coca-Cola, Guaraná ou laranja — gelado.', preco: 6, disponivel: true },
         { id: uid(), nome: 'Suco Natural 500ml', categoria: 'Bebidas', desc: 'Laranja, maracujá ou limão, feito na hora.', preco: 9, disponivel: true },
         { id: uid(), nome: 'Marmita Low Carb', categoria: 'Marmitas', desc: 'Omelete de forno, frango desfiado e vegetais. 400g.', preco: 23, disponivel: true },
-        { id: uid(), nome: 'Marmita Fitness de Tilápia', categoria: 'Marmitas', desc: 'Tilápia grelhada, batata-doce e brócolis. 450g.', preco: 26, disponivel: true }
+        { id: uid(), nome: 'Marmita Fitness de Tilápia', categoria: 'Marmitas', desc: 'Tilápia grelhada, batata-doce e brócolis. 450g.', preco: 26, disponivel: true },
+        { id: uid(), nome: 'Marmita de Frango Pequena', categoria: 'Marmitas', desc: 'Frango grelhado, arroz, feijão e legumes do dia. 350g.', preco: 17, disponivel: true },
+        { id: uid(), nome: 'Marmita de Strogonoff de Frango', categoria: 'Marmitas', desc: 'Strogonoff de frango, arroz branco e batata palha. 450g.', preco: 23, disponivel: true }
       ],
       orders: [],
       cart: {}
@@ -63,7 +65,7 @@ var LojaDB = (function () {
     /* Pedido de demonstração: já nasce um pendente (status "novo")
        para o painel mostrar o fluxo completo de atendimento. */
     if (adm && adm.items && adm.items.length) {
-      var cal = adm.items.find(function (i) { return i.nome === 'Pizza Calabresa'; }) || adm.items[0];
+      var cal = adm.items.find(function (i) { return i.nome === 'Marmita de Frango Grelhado'; }) || adm.items[0];
       var refri = adm.items.find(function (i) { return i.nome.indexOf('Refrigerante') === 0; }) || adm.items[1] || adm.items[0];
       var cli = {
         id: uid(), nome: 'Rafael Costa', whatsapp: '5588999992002',
@@ -71,7 +73,7 @@ var LojaDB = (function () {
       };
       loja.clientes.push(cli);
       var itens = [
-        { itemId: cal.id, nome: cal.nome, preco: cal.preco, qtd: 1, obs: 'Sem cebola, por favor.' },
+        { itemId: cal.id, nome: cal.nome, preco: cal.preco, qtd: 1, obs: 'Sem pimenta, por favor.' },
         { itemId: refri.id, nome: refri.nome, preco: refri.preco, qtd: 2, obs: '' }
       ];
       var subtotal = itens.reduce(function (s, i) { return s + i.preco * i.qtd; }, 0);
