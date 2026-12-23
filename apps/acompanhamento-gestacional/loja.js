@@ -88,7 +88,7 @@ var LojaDB = (function () {
     marcar(g3, 'Vacina dTpa', true, 90); marcar(g3, 'Teste de glicemia (TOTG)', true, 100);
     marcar(g3, 'Ultrassom do 3º trimestre', true, 25); marcar(g3, 'Pesquisa de estreptococo B', true, 8);
     return {
-      biz: { nome: 'Essência Materna', logo: 'EM', logoImg: '', cor: '#c14b7e', tema: 'auto' },
+      biz: { nome: 'Essência Materna', logo: 'EM', logoImg: '', cor: '#c14b7e', tema: 'claro' },
       gestantes: [g1, g2, g3],
       consultas: consultas,
       marcos: marcos,
@@ -99,7 +99,7 @@ var LojaDB = (function () {
   /* ---------- estado ---------- */
   function normalizar(db) {
     if (!db || typeof db !== 'object') return db;
-    if (!db.biz) db.biz = { nome: 'Meu negócio', logo: '', logoImg: '', cor: '#c14b7e', tema: 'auto' };
+    if (!db.biz) db.biz = { nome: 'Meu negócio', logo: '', logoImg: '', cor: '#c14b7e', tema: 'claro' };
     if (typeof db.biz.logoImg !== 'string') db.biz.logoImg = '';
     if (!Array.isArray(db.gestantes)) db.gestantes = [];
     if (!Array.isArray(db.consultas)) db.consultas = [];
