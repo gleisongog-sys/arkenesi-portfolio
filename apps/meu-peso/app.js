@@ -28,21 +28,29 @@
   }
   const salvar = () => LojaDB.salvar(db);
 
+  /* Linha de base das conquistas: o que o estado inicial já satisfaz (dados de
+     demonstração semeados a cada sessão, ou um histórico recém-importado) nasce
+     marcado como visto, sem celebração. A festa é só para o que o usuário
+     desbloquear com as próprias ações depois de abrir o app. */
+  if (!Array.isArray(db.conquistasVistas)) db.conquistasVistas = [];
+  LojaDB.conquistas(db).forEach(c => { if (c.ok && !db.conquistasVistas.includes(c.id)) db.conquistasVistas.push(c.id); });
+  salvar();
+
   function celebrar() {
     const novas = LojaDB.conquistas(db).filter(c => c.ok && !db.conquistasVistas.includes(c.id));
     if (!novas.length) return;
-    const fila = novas.slice();
-    const mostrar = () => {
-      const c = fila.shift();
-      if (!c) return;
-      db.conquistasVistas.push(c.id); salvar();
-      $('#conqNome').textContent = c.nome;
-      $('#conqDesc').textContent = c.desc;
-      const dlg = $('#dlgConquista');
-      $('#btnFecharConquista').onclick = () => { dlg.close(); mostrar(); };
-      if (!dlg.open) dlg.showModal();
-    };
-    mostrar();
+    /* Um modal só por ação, resumindo tudo o que desbloqueou: nunca uma fila. */
+    novas.forEach(c => db.conquistasVistas.push(c.id)); salvar();
+    const dlg = $('#dlgConquista');
+    if (novas.length === 1) {
+      $('#conqNome').textContent = novas[0].nome;
+      $('#conqDesc').textContent = novas[0].desc;
+    } else {
+      $('#conqNome').textContent = novas.length + ' conquistas desbloqueadas';
+      $('#conqDesc').innerHTML = novas.map(c => '<strong>' + esc(c.nome) + '</strong> · ' + esc(c.desc)).join('<br>');
+    }
+    $('#btnFecharConquista').onclick = () => dlg.close();
+    if (!dlg.open) dlg.showModal();
   }
 
   /* ---------- navegação ---------- */
@@ -121,8 +129,13 @@
       const dif = ant == null ? '' : (p.kg - ant === 0 ? ' · estável' : ' · ' + (p.kg - ant > 0 ? '+' : '') + LojaDB.fmtKg(p.kg - ant).replace(' kg', '') + ' kg');
       return '<div class="card"><div class="linha-flex"><span class="nome">' + LojaDB.fmtKg(p.kg) + '</span><span class="sub">' + LojaDB.fmtData(p.data) + '</span></div>' +
         (p.nota || dif ? '<div class="sub">' + esc(p.nota) + dif + '</div>' : '') +
-        '<button type="button" class="btn perigo mini" data-excluir-peso="' + p.id + '" style="margin-top:8px">Excluir</button></div>';
+        '<div class="acoes"><button type="button" class="btn ghost mini" data-editar-peso="' + p.id + '">Editar</button>' +
+        '<button type="button" class="btn perigo mini" data-excluir-peso="' + p.id + '">Excluir</button></div></div>';
     }).join('') || '<div class="card vazio">Nenhum peso registrado.</div>';
+    document.querySelectorAll('[data-editar-peso]').forEach(b => b.addEventListener('click', () => {
+      const p = db.pesos.find(x => x.id === b.dataset.editarPeso);
+      if (p) abrirPeso(p);
+    }));
     document.querySelectorAll('[data-excluir-peso]').forEach(b => b.addEventListener('click', async () => {
       if (!await confirmarAcao('Excluir este registro de peso?', 'Excluir')) return;
       db.pesos = db.pesos.filter(p => p.id !== b.dataset.excluirPeso); salvar(); render(); toast('Registro excluído.');
@@ -254,17 +267,29 @@
   }
 
   /* ---------- formulários de peso e medidas ---------- */
-  function abrirPeso() { $('#pesoData').value = LojaDB.hoje(); $('#pesoKg').value = ''; $('#pesoNota').value = ''; $('#dlgPeso').showModal(); }
-  $('#btnNovoPeso').addEventListener('click', abrirPeso);
-  $('#btnNovoPesoTopo').addEventListener('click', abrirPeso);
-  $('#btnCancelarPeso').addEventListener('click', () => $('#dlgPeso').close());
+  let pesoEditando = null;
+  function abrirPeso(p) {
+    pesoEditando = p ? p.id : null;
+    $('#pesoTitulo').textContent = p ? 'Editar peso' : 'Registrar peso';
+    $('#pesoData').value = p ? p.data : LojaDB.hoje();
+    $('#pesoKg').value = p ? p.kg : '';
+    $('#pesoNota').value = p ? (p.nota || '') : '';
+    $('#dlgPeso').showModal();
+  }
+  $('#btnNovoPeso').addEventListener('click', () => abrirPeso());
+  $('#btnNovoPesoTopo').addEventListener('click', () => abrirPeso());
+  $('#btnCancelarPeso').addEventListener('click', () => { pesoEditando = null; $('#dlgPeso').close(); });
   $('#formPeso').addEventListener('submit', e => {
     e.preventDefault();
     const kg = parseFloat($('#pesoKg').value);
     if (!(kg > 0)) return;
-    db.pesos.push({ id: LojaDB.uid(), data: $('#pesoData').value || LojaDB.hoje(), kg, nota: $('#pesoNota').value.trim() });
+    const dados = { data: $('#pesoData').value || LojaDB.hoje(), kg, nota: $('#pesoNota').value.trim() };
+    const existente = pesoEditando ? db.pesos.find(p => p.id === pesoEditando) : null;
+    if (existente) { existente.data = dados.data; existente.kg = dados.kg; existente.nota = dados.nota; }
+    else db.pesos.push(Object.assign({ id: LojaDB.uid() }, dados));
     db.pesos.sort((a, b) => a.data < b.data ? -1 : 1);
-    salvar(); $('#dlgPeso').close(); render(); celebrar(); toast('Peso registrado.');
+    pesoEditando = null;
+    salvar(); $('#dlgPeso').close(); render(); celebrar(); toast(existente ? 'Peso atualizado.' : 'Peso registrado.');
   });
   $('#btnNovaMedida').addEventListener('click', () => { $('#medData').value = LojaDB.hoje(); $('#dlgMedida').showModal(); });
   $('#btnCancelarMedida').addEventListener('click', () => $('#dlgMedida').close());
@@ -300,6 +325,7 @@
     const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'meu-peso-backup.json'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('Backup exportado.');
   });
   $('#inpImportar').addEventListener('change', async e => {
     const f = e.target.files[0]; if (!f) return;
