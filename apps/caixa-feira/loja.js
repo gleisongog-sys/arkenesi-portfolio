@@ -106,7 +106,7 @@ var LojaDB = (function () {
     }];
 
     return {
-      biz: { nome: 'Produtos do Sítio', logo: 'PS', logoImg: '', cor: '#65a30d', tema: 'auto' },
+      biz: { nome: 'Produtos do Sítio', logo: 'PS', logoImg: '', cor: '#65a30d', tema: 'claro' },
       products: products, sales: sales, cash: cash,
       suppliers: [forn], clients: [cli],
       purchases: purchases, payables: payables, receivables: receivables
