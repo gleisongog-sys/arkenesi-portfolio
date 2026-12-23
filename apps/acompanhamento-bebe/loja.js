@@ -115,7 +115,7 @@ var LojaDB = (function () {
     marcar(b3, 'Febre amarela (9 meses)', true, 60);
     marcar(b3, 'Primeiras palavrinhas', true, 30);
     return {
-      biz: { nome: 'Clínica Crescer', logo: 'CC', logoImg: '', cor: '#2a9d8f', tema: 'auto' },
+      biz: { nome: 'Clínica Crescer', logo: 'CC', logoImg: '', cor: '#2a9d8f', tema: 'claro' },
       bebes: [b1, b2, b3],
       consultas: consultas,
       marcos: marcos,
@@ -126,7 +126,7 @@ var LojaDB = (function () {
   /* ---------- estado ---------- */
   function normalizar(db) {
     if (!db || typeof db !== 'object') return db;
-    if (!db.biz) db.biz = { nome: 'Meu negócio', logo: '', logoImg: '', cor: '#2a9d8f', tema: 'auto' };
+    if (!db.biz) db.biz = { nome: 'Meu negócio', logo: '', logoImg: '', cor: '#2a9d8f', tema: 'claro' };
     if (typeof db.biz.logoImg !== 'string') db.biz.logoImg = '';
     if (!Array.isArray(db.bebes)) db.bebes = [];
     if (!Array.isArray(db.consultas)) db.consultas = [];
