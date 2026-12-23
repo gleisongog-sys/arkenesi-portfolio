@@ -30,7 +30,7 @@ var LojaDB = (function () {
   /* ---------- catálogo/negócio do painel (mesma chave do admin) ---------- */
   function seedAdminDb() {
     var db = {
-      biz: { nome: 'Doce Encanto', logo: 'DE', logoImg: '', cor: '#db2777', whatsapp: '5588999991000', taxa: 5, tema: 'auto' },
+      biz: { nome: 'Doce Encanto', logo: 'DE', logoImg: '', cor: '#db2777', whatsapp: '5588999991000', taxa: 5, tema: 'claro' },
       items: [
         { id: uid(), nome: 'Bolo de Chocolate', categoria: 'Bolos', desc: 'Bolo de chocolate com cobertura de brigadeiro, serve 12 fatias (por encomenda).', preco: 85, disponivel: true },
         { id: uid(), nome: 'Bolo de Cenoura', categoria: 'Bolos', desc: 'Com cobertura de chocolate, serve 12 fatias (por encomenda).', preco: 70, disponivel: true },
