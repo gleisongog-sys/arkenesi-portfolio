@@ -1,4 +1,4 @@
-const CACHE='caixa-feira-v5';
+const CACHE='caixa-feira-v6';
 const ARQUIVOS=['./','./index.html','./style.css','./app.js','./licenca.js','./loja.js','./leitor.js','./zxing.min.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQUIVOS)).then(()=>self.skipWaiting()));
