@@ -46,7 +46,7 @@ function seed(){
     {id:uid(),tipo:'despesa',descricao:'Manutenção do som e dos instrumentos',categoria:'Manutenção',valor:450,data:isoNoMes(ym,18),pago:false,frequencia:null,serieId:null,recorrenciaId:null}
   );
   return {
-    biz:{nome:'Tesouraria da Comunidade',logo:'TC',logoImg:null,cor:'#b45309',tema:'auto'},
+    biz:{nome:'Tesouraria da Comunidade',logo:'TC',logoImg:null,cor:'#b45309',tema:'claro'},
     lancamentos,
     contas:[
       {id:ctInt,tipo:'pagar',descricao:'Internet do templo',valor:119.9,data:somaDias(h,-3),recorrente:true,frequencia:'mensal',serieId:ctInt,paga:false,lancamentoId:null},
@@ -66,7 +66,7 @@ function seed(){
 let db;
 function normalizarDb(){
   if(!db||typeof db!=='object') return;
-  if(!db.biz) db.biz={nome:'Tesouraria da Comunidade',logo:'TC',logoImg:null,cor:'#b45309',tema:'auto'};
+  if(!db.biz) db.biz={nome:'Tesouraria da Comunidade',logo:'TC',logoImg:null,cor:'#b45309',tema:'claro'};
   if(db.biz.logoImg===undefined) db.biz.logoImg=null;
   if(!Array.isArray(db.lancamentos)) db.lancamentos=[];
   if(!Array.isArray(db.contas)) db.contas=[];
@@ -572,11 +572,11 @@ renderTudo();
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}); }
 
 /* ------- Tema claro/escuro (salvo nas configurações) ------- */
-function normalizarTema(){ if(db&&db.biz&&!['auto','claro','escuro'].includes(db.biz.tema)) db.biz.tema='auto'; }
+function normalizarTema(){ if(db&&db.biz&&!['auto','claro','escuro'].includes(db.biz.tema)) db.biz.tema='claro'; }
 function aplicarTema(){
   normalizarTema(); if(!db||!db.biz) return;
   const mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
-  const t=db.biz.tema==='escuro'?'escuro':db.biz.tema==='claro'?'claro':(mq&&mq.matches?'escuro':'claro');
+  const t=db.biz.tema==='escuro'?'escuro':db.biz.tema==='claro'?'claro':db.biz.tema==='auto'?(mq&&mq.matches?'escuro':'claro'):'claro';
   document.documentElement.setAttribute('data-tema',t);
   document.querySelectorAll('#segTema button').forEach(b=>b.classList.toggle('ativa',b.dataset.tema===db.biz.tema));
 }
