@@ -106,7 +106,7 @@ var LojaDB = (function () {
     }];
 
     return {
-      biz: { nome: 'Vest Bem Modas', logo: 'VB', logoImg: '', cor: '#7c3aed', tema: 'auto' },
+      biz: { nome: 'Vest Bem Modas', logo: 'VB', logoImg: '', cor: '#7c3aed', tema: 'claro' },
       products: products, sales: sales, cash: cash,
       suppliers: [forn], clients: [cli],
       purchases: purchases, payables: payables, receivables: receivables
