@@ -18,8 +18,8 @@ const diffDias=(a,b)=>Math.round((new Date(a+'T12:00:00')-new Date(b+'T12:00:00'
 const semAcento=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const freqRotulo=f=>f==='semanal'?'toda semana':'todo mês';
 
-const CATS_RECEITA=['Salário','Freelance','Vendas','Investimentos','Outros'];
-const CATS_DESPESA=['Moradia','Mercado','Transporte','Lazer','Saúde','Contas','Educação','Outros'];
+const CATS_RECEITA=['Dízimos','Ofertas','Contribuições','Campanhas','Outros'];
+const CATS_DESPESA=['Estrutura','Contas','Manutenção','Ministérios','Ação social','Transporte','Outros'];
 
 function seed(){
   const ym=mesAtual(), h=hoje();
@@ -27,28 +27,31 @@ function seed(){
   // Meses anteriores (para o comparativo de 6 meses ter histórico real)
   for(let i=5;i>=1;i--){
     const ymp=deslocarMes(ym,-i);
-    lancamentos.push({id:uid(),tipo:'receita',descricao:'Dízimos e ofertas',categoria:'Contribuições',valor:5000,data:isoNoMes(ymp,5),pago:true,frequencia:null,serieId:null,recorrenciaId:null});
-    lancamentos.push({id:uid(),tipo:'despesa',descricao:'Aluguel do salão',categoria:'Moradia',valor:1500,data:isoNoMes(ymp,10),pago:true,frequencia:null,serieId:null,recorrenciaId:null});
-    lancamentos.push({id:uid(),tipo:'despesa',descricao:'Material de limpeza e copa',categoria:'Manutenção',valor:560+((5-i)*30),data:isoNoMes(ymp,8),pago:true,frequencia:null,serieId:null,recorrenciaId:null});
-    lancamentos.push({id:uid(),tipo:'despesa',descricao:'Combustível e transporte',categoria:'Transporte',valor:240+((5-i)*10),data:isoNoMes(ymp,15),pago:true,frequencia:null,serieId:null,recorrenciaId:null});
+    lancamentos.push({id:uid(),tipo:'receita',descricao:'Dízimos do mês',categoria:'Dízimos',valor:4200,data:isoNoMes(ymp,5),pago:true,frequencia:null,serieId:null,recorrenciaId:null});
+    lancamentos.push({id:uid(),tipo:'receita',descricao:'Ofertas dos cultos',categoria:'Ofertas',valor:1180+((5-i)*40),data:isoNoMes(ymp,12),pago:true,frequencia:null,serieId:null,recorrenciaId:null});
+    lancamentos.push({id:uid(),tipo:'despesa',descricao:'Aluguel do templo',categoria:'Estrutura',valor:1800,data:isoNoMes(ymp,10),pago:true,frequencia:null,serieId:null,recorrenciaId:null});
+    lancamentos.push({id:uid(),tipo:'despesa',descricao:'Energia elétrica e água do templo',categoria:'Contas',valor:560+((5-i)*30),data:isoNoMes(ymp,8),pago:true,frequencia:null,serieId:null,recorrenciaId:null});
+    lancamentos.push({id:uid(),tipo:'despesa',descricao:'Material de limpeza e copa',categoria:'Manutenção',valor:240+((5-i)*10),data:isoNoMes(ymp,15),pago:true,frequencia:null,serieId:null,recorrenciaId:null});
   }
   const salId=uid(), ctInt=uid(), ctEne=uid();
   lancamentos.push(
-    {id:salId,tipo:'receita',descricao:'Dízimos e ofertas',categoria:'Contribuições',valor:5000,data:isoNoMes(ym,5),pago:true,frequencia:'mensal',serieId:salId,recorrenciaId:null},
-    {id:uid(),tipo:'receita',descricao:'Oferta especial: campanha',categoria:'Freelance',valor:800,data:isoNoMes(ym,12),pago:true,frequencia:null,serieId:null,recorrenciaId:null},
-    {id:uid(),tipo:'receita',descricao:'Contribuição de membros',categoria:'Freelance',valor:450,data:isoNoMes(ym,20),pago:false,frequencia:null,serieId:null,recorrenciaId:null},
-    {id:uid(),tipo:'despesa',descricao:'Aluguel do salão',categoria:'Moradia',valor:1500,data:isoNoMes(ym,10),pago:true,frequencia:null,serieId:null,recorrenciaId:null},
-    {id:uid(),tipo:'despesa',descricao:'Material de limpeza e copa',categoria:'Manutenção',valor:680,data:isoNoMes(ym,8),pago:true,frequencia:null,serieId:null,recorrenciaId:null},
-    {id:uid(),tipo:'despesa',descricao:'Combustível e transporte',categoria:'Transporte',valor:290,data:isoNoMes(ym,15),pago:true,frequencia:null,serieId:null,recorrenciaId:null},
-    {id:uid(),tipo:'despesa',descricao:'Streaming e lazer',categoria:'Lazer',valor:119.9,data:isoNoMes(ym,18),pago:false,frequencia:null,serieId:null,recorrenciaId:null}
+    {id:salId,tipo:'receita',descricao:'Dízimos do mês',categoria:'Dízimos',valor:4200,data:isoNoMes(ym,5),pago:true,frequencia:'mensal',serieId:salId,recorrenciaId:null},
+    {id:uid(),tipo:'receita',descricao:'Ofertas dos cultos',categoria:'Ofertas',valor:1340,data:isoNoMes(ym,12),pago:true,frequencia:null,serieId:null,recorrenciaId:null},
+    {id:uid(),tipo:'receita',descricao:'Campanha da reforma do telhado',categoria:'Campanhas',valor:800,data:isoNoMes(ym,14),pago:true,frequencia:null,serieId:null,recorrenciaId:null},
+    {id:uid(),tipo:'receita',descricao:'Contribuições de membros',categoria:'Contribuições',valor:450,data:isoNoMes(ym,20),pago:false,frequencia:null,serieId:null,recorrenciaId:null},
+    {id:uid(),tipo:'despesa',descricao:'Aluguel do templo',categoria:'Estrutura',valor:1800,data:isoNoMes(ym,10),pago:true,frequencia:null,serieId:null,recorrenciaId:null},
+    {id:uid(),tipo:'despesa',descricao:'Energia elétrica e água do templo',categoria:'Contas',valor:642,data:isoNoMes(ym,8),pago:true,frequencia:null,serieId:null,recorrenciaId:null},
+    {id:uid(),tipo:'despesa',descricao:'Material de limpeza e copa',categoria:'Manutenção',valor:315,data:isoNoMes(ym,15),pago:true,frequencia:null,serieId:null,recorrenciaId:null},
+    {id:uid(),tipo:'despesa',descricao:'Cestas básicas da ação social',categoria:'Ação social',valor:480,data:isoNoMes(ym,16),pago:true,frequencia:null,serieId:null,recorrenciaId:null},
+    {id:uid(),tipo:'despesa',descricao:'Manutenção do som e dos instrumentos',categoria:'Manutenção',valor:450,data:isoNoMes(ym,18),pago:false,frequencia:null,serieId:null,recorrenciaId:null}
   );
   return {
     biz:{nome:'Tesouraria da Comunidade',logo:'TC',logoImg:null,cor:'#b45309',tema:'auto'},
     lancamentos,
     contas:[
-      {id:ctInt,tipo:'pagar',descricao:'Internet banda larga',valor:119.9,data:somaDias(h,-3),recorrente:true,frequencia:'mensal',serieId:ctInt,paga:false,lancamentoId:null},
-      {id:ctEne,tipo:'pagar',descricao:'Conta de energia',valor:186.4,data:somaDias(h,2),recorrente:true,frequencia:'mensal',serieId:ctEne,paga:false,lancamentoId:null},
-      {id:uid(),tipo:'pagar',descricao:'Fatura do cartão',valor:452.7,data:somaDias(h,6),recorrente:false,frequencia:null,serieId:null,paga:false,lancamentoId:null}
+      {id:ctInt,tipo:'pagar',descricao:'Internet do templo',valor:119.9,data:somaDias(h,-3),recorrente:true,frequencia:'mensal',serieId:ctInt,paga:false,lancamentoId:null},
+      {id:ctEne,tipo:'pagar',descricao:'Conta de energia do templo',valor:386.4,data:somaDias(h,2),recorrente:true,frequencia:'mensal',serieId:ctEne,paga:false,lancamentoId:null},
+      {id:uid(),tipo:'pagar',descricao:'Conta de água do templo',valor:152.7,data:somaDias(h,6),recorrente:false,frequencia:null,serieId:null,paga:false,lancamentoId:null}
     ],
     metas:[
       {id:uid(),nome:'Reforma do telhado',alvo:5000,guardado:1500},
@@ -56,7 +59,7 @@ function seed(){
     ],
     orcamentos:[
       {id:uid(),categoria:'Manutenção',limite:750},
-      {id:uid(),categoria:'Transporte',limite:400}
+      {id:uid(),categoria:'Ação social',limite:600}
     ]
   };
 }
@@ -325,7 +328,7 @@ function renderLancamentos(){
   const rec=lista.filter(l=>l.tipo==='receita').reduce((s,l)=>s+Number(l.valor||0),0);
   const des=lista.filter(l=>l.tipo==='despesa').reduce((s,l)=>s+Number(l.valor||0),0);
   $('#totaisFiltro').innerHTML=`<div class="linha-flex"><span class="muted">Receitas</span><span class="valor-pos">${fmtBRL(rec)}</span></div><div class="linha-flex" style="margin-top:6px"><span class="muted">Despesas</span><span class="valor-neg">${fmtBRL(des)}</span></div><div class="linha-flex" style="margin-top:6px"><span class="muted">Saldo do filtro</span><strong>${fmtBRL(rec-des)}</strong></div>`;
-  $('#listaLancamentos').innerHTML= lista.length? lista.map(l=>`<div class="card clicavel" data-lc="${l.id}"><div class="linha-flex"><div><strong>${esc(l.descricao)}</strong><div class="muted">${esc(l.categoria)} · ${fmtData(l.data)}</div><span class="badge ${l.pago?'b-pago':'b-pendente'}">${l.pago?(l.tipo==='receita'?'recebido':'pago'):'pendente'}</span>${l.frequencia?`<span class="badge b-recorrente">${freqRotulo(l.frequencia)}</span>`:l.recorrenciaId?'<span class="badge b-recorrente">recorrência</span>':''}</div><span class="lanc-valor ${l.tipo}">${l.tipo==='receita'?'+':'−'} ${fmtBRL(l.valor)}</span></div></div>`).join('') : '<div class="card vazio">Nenhum lançamento neste filtro.</div>';
+  $('#listaLancamentos').innerHTML= lista.length? lista.map(l=>`<div class="card clicavel" data-lc="${l.id}"><div class="linha-flex"><div><strong>${esc(l.descricao)}</strong><div class="muted">${esc(l.categoria)} · ${fmtData(l.data)}</div><span class="badge ${l.pago?'b-pago':'b-pendente'}">${l.pago?(l.tipo==='receita'?'recebido':'pago'):'pendente'}</span> ${l.frequencia?`<span class="badge b-recorrente">${freqRotulo(l.frequencia)}</span>`:l.recorrenciaId?'<span class="badge b-recorrente">recorrência</span>':''}</div><span class="lanc-valor ${l.tipo}">${l.tipo==='receita'?'+':'−'} ${fmtBRL(l.valor)}</span></div></div>`).join('') : '<div class="card vazio">Nenhum lançamento neste filtro.</div>';
   $('#listaLancamentos').querySelectorAll('[data-lc]').forEach(el=>el.addEventListener('click',()=>abrirLancamento(el.dataset.lc)));
 }
 
@@ -339,7 +342,7 @@ function badgeConta(c){
 }
 function renderContas(){
   const lista=[...db.contas].sort((a,b)=>(a.paga-b.paga)||a.data.localeCompare(b.data));
-  $('#listaContas').innerHTML= lista.length? lista.map(c=>`<div class="card"><div class="linha-flex"><div data-ct="${c.id}" style="flex:1;cursor:pointer"><strong>${esc(c.descricao)}</strong><div class="muted">${c.tipo==='pagar'?'A pagar':'A receber'} · vence ${fmtData(c.data)}${c.frequencia?' · recorrente':''}</div>${badgeConta(c)}${c.frequencia?`<span class="badge b-recorrente">${freqRotulo(c.frequencia)}</span>`:''}</div><div style="text-align:right"><div class="lanc-valor ${c.tipo==='pagar'?'despesa':'receita'}">${fmtBRL(c.valor)}</div>${!c.paga?`<button class="btn mini" data-pagar="${c.id}" style="margin-top:6px">Marcar paga</button>`:''}</div></div></div>`).join('') : '<div class="card vazio">Nenhuma conta cadastrada.</div>';
+  $('#listaContas').innerHTML= lista.length? lista.map(c=>`<div class="card"><div class="linha-flex"><div data-ct="${c.id}" style="flex:1;cursor:pointer"><strong>${esc(c.descricao)}</strong><div class="muted">${c.tipo==='pagar'?'A pagar':'A receber'} · vence ${fmtData(c.data)}${c.frequencia?' · recorrente':''}</div>${badgeConta(c)} ${c.frequencia?`<span class="badge b-recorrente">${freqRotulo(c.frequencia)}</span>`:''}</div><div style="text-align:right"><div class="lanc-valor ${c.tipo==='pagar'?'despesa':'receita'}">${fmtBRL(c.valor)}</div>${!c.paga?`<button class="btn mini" data-pagar="${c.id}" style="margin-top:6px">Marcar paga</button>`:''}</div></div></div>`).join('') : '<div class="card vazio">Nenhuma conta cadastrada.</div>';
   $('#listaContas').querySelectorAll('[data-ct]').forEach(el=>el.addEventListener('click',()=>abrirConta(el.dataset.ct)));
   $('#listaContas').querySelectorAll('[data-pagar]').forEach(el=>el.addEventListener('click',()=>{ marcarContaPaga(el.dataset.pagar); renderTudo(); toast('Conta marcada como paga.'); }));
 }
@@ -550,6 +553,7 @@ $('#fileLogo').addEventListener('change',e=>{
 $('#btnRemoverLogo').addEventListener('click',()=>{ db.biz.logoImg=null; save(); aplicarBiz(); toast('Logomarca removida.'); });
 $('#btnBackup').addEventListener('click',()=>{
   baixarArquivo('financeiro-backup.json',JSON.stringify(db,null,2),'application/json');
+  toast('Backup baixado.');
 });
 $('#fileRestore').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
