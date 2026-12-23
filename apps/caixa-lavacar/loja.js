@@ -106,7 +106,7 @@ var LojaDB = (function () {
     }];
 
     return {
-      biz: { nome: 'Brilho Car', logo: 'BC', logoImg: '', cor: '#0ea5e9', tema: 'auto' },
+      biz: { nome: 'Brilho Car', logo: 'BC', logoImg: '', cor: '#0ea5e9', tema: 'claro' },
       products: products, sales: sales, cash: cash,
       suppliers: [forn], clients: [cli],
       purchases: purchases, payables: payables, receivables: receivables
