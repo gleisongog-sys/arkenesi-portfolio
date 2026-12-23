@@ -245,11 +245,11 @@ $('#fileRestore').addEventListener('change', e => { const f = e.target.files[0];
 $('#btnReset').addEventListener('click', async () => { if (await confirmarAcao('Apagar todos os dados e voltar à demonstração?', 'Apagar tudo')) { localStorage.removeItem(LojaDB.KEY); db = LojaDB.getDb(); renderTudo(); toast('Demonstração restaurada.'); } });
 
 /* ------- Tema ------- */
-function normalizarTema() { if (db && db.biz && !['auto', 'claro', 'escuro'].includes(db.biz.tema)) db.biz.tema = 'auto'; }
+function normalizarTema() { if (db && db.biz && !['auto', 'claro', 'escuro'].includes(db.biz.tema)) db.biz.tema = 'claro'; }
 function aplicarTema() {
   normalizarTema(); if (!db || !db.biz) return;
   const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  const t = db.biz.tema === 'escuro' ? 'escuro' : db.biz.tema === 'claro' ? 'claro' : (mq && mq.matches ? 'escuro' : 'claro');
+  const t = db.biz.tema === 'escuro' ? 'escuro' : db.biz.tema === 'claro' ? 'claro' : db.biz.tema === 'auto' ? (mq && mq.matches ? 'escuro' : 'claro') : 'claro';
   document.documentElement.setAttribute('data-tema', t);
   document.querySelectorAll('#segTema button').forEach(b => b.classList.toggle('ativa', b.dataset.tema === db.biz.tema));
 }

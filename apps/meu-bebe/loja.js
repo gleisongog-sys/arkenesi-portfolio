@@ -65,7 +65,7 @@ const LojaDB = (() => {
 
   function seed() {
     const db = {
-      biz: { nome: 'Meu Bebê', logo: 'MB', cor: '#4f86c6', tema: 'auto', logoImg: '' },
+      biz: { nome: 'Meu Bebê', logo: 'MB', cor: '#4f86c6', tema: 'claro', logoImg: '' },
       perfil: { mae: 'Juliana Prado', bebe: 'Alice Prado', nascimento: '2026-10-15', horaNasc: '08:42', pesoNasc: 3.25, altNasc: 49, perimetroNasc: 34.5, tipoSanguineo: 'O+', pediatra: 'Dra. Camila Reis', convenio: 'Plano Vida', obs: 'Nasceu de parto normal.' },
       medidas: [], consultas: [], registros: [], momentos: [], marcos: [],
     };
