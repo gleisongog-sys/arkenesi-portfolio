@@ -74,7 +74,7 @@ var LojaDB = (function () {
   function seedAdminDb() {
     var h = hojeISO();
     var db = {
-      biz: { nome: 'Patas & Pelos', logo: 'PP', cor: '#059669', tema: 'auto', logoImg: '' },
+      biz: { nome: 'Patas & Pelos', logo: 'PP', cor: '#059669', tema: 'claro', logoImg: '' },
       services: [
         { id: uid(), nome: 'Banho', dur: 50, preco: 50 },
         { id: uid(), nome: 'Banho e tosa', dur: 90, preco: 95 },

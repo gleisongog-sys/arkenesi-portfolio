@@ -11,7 +11,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function seed(){
   const h=hoje();
   return {
-    biz:{nome:'Patas & Pelos',logo:'PP',cor:'#059669',tema:'auto',logoImg:''},
+    biz:{nome:'Patas & Pelos',logo:'PP',cor:'#059669',tema:'claro',logoImg:''},
     services:[
       {id:uid(),nome:'Banho',dur:50,preco:50},
       {id:uid(),nome:'Banho e tosa',dur:90,preco:95},
@@ -515,11 +515,11 @@ renderTudo();
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}); }
 
 /* ------- Tema claro/escuro (salvo nas configurações) ------- */
-function normalizarTema(){ if(db&&db.biz&&!['auto','claro','escuro'].includes(db.biz.tema)) db.biz.tema='auto'; }
+function normalizarTema(){ if(db&&db.biz&&!['auto','claro','escuro'].includes(db.biz.tema)) db.biz.tema='claro'; }
 function aplicarTema(){
   normalizarTema(); if(!db||!db.biz) return;
   const mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
-  const t=db.biz.tema==='escuro'?'escuro':db.biz.tema==='claro'?'claro':(mq&&mq.matches?'escuro':'claro');
+  const t=db.biz.tema==='escuro'?'escuro':db.biz.tema==='claro'?'claro':db.biz.tema==='auto'?(mq&&mq.matches?'escuro':'claro'):'claro';
   document.documentElement.setAttribute('data-tema',t);
   document.querySelectorAll('#segTema button').forEach(b=>b.classList.toggle('ativa',b.dataset.tema===db.biz.tema));
 }
