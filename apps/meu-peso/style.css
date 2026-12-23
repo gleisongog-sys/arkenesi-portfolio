@@ -170,7 +170,7 @@ option{background:var(--card);color:var(--texto)}
 @media print{
   :root{--fundo:#fff;--card:#fff;--texto:#161616;--muted:#5a5a5a;--borda:#d8d8d8;--cor-ui:var(--cor)}
   body{padding:0!important;background:#fff!important}
-  header.topo,main,.tabbar,#toast,dialog{display:none!important}
+  header.topo,main,.tabbar,#toast,dialog,.lic-demo-barra{display:none!important}
   #relatorioPrint{display:block!important;color:#161616;font-size:14px;line-height:1.45}
   .rel-topo{display:flex;gap:14px;align-items:center;border-bottom:2.5px solid var(--cor);padding-bottom:12px;margin-bottom:16px}
   .rel-logo{width:54px;height:54px;object-fit:contain}
@@ -372,8 +372,9 @@ main>*:first-child,.view>*:first-child,#fluxo>*:first-child,#loginBox>*:first-ch
 .barra{height:10px;border-radius:99px;background:var(--trilho,#e3e9e5);overflow:hidden;margin:10px 0 6px}
 .barra>span{display:block;height:100%;border-radius:99px;background:var(--cor,#2e9e6b);transition:width .5s ease}
 .barra-nivel>span{background:linear-gradient(90deg,#b8862e,#e3b959)}
-.nav-data{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
-.nav-data strong{font-size:15px}
+.nav-data{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}
+.nav-data .btn{flex:none;white-space:nowrap}
+.nav-data strong{font-size:14.5px;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .grade-mes{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .dia-mes{background:var(--card,#fff);border:1px solid var(--borda,#dfe5e1);border-radius:12px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:inherit;cursor:pointer}
 .dia-mes span{font-size:10px;color:var(--muted,#8a90a6)}
@@ -392,8 +393,8 @@ main>*:first-child,.view>*:first-child,#fluxo>*:first-child,#loginBox>*:first-ch
 .grafico circle{fill:var(--cor,#2e9e6b)}
 .grafico .g-meta{stroke:#b8862e;stroke-width:1.5;stroke-dasharray:5 4}
 .grafico .g-txt{font:600 10px Manrope,system-ui,sans-serif;fill:#b8862e}
-.grade-conquistas{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
-.conquista{text-align:left;height:100%;display:flex;flex-direction:column;align-items:flex-start;min-height:150px}
+.grade-conquistas{display:grid;grid-template-columns:1fr 1fr;gap:12px;grid-auto-rows:1fr}
+.conquista{text-align:left;display:flex;flex-direction:column;align-items:flex-start}
 .conquista .medalha{font-size:26px;color:#c8cdd6;line-height:1}
 .conquista.ok .medalha{color:#e3b959}
 .conquista .nome{display:block;margin:6px 0 2px}

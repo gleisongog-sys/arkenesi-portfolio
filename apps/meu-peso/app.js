@@ -334,7 +334,35 @@
     catch (_) { toast('Arquivo de backup inválido.'); }
     e.target.value = '';
   });
-  $('#btnImprimir').addEventListener('click', () => window.print());
+  function montarRelatorio() {
+    const pr = LojaDB.progresso(db), nv = LojaDB.nivel(db), seq = LojaDB.sequencia(db);
+    const hojeISO = LojaDB.hoje();
+    const h = db.habitos[hojeISO] || { agua: 0, feitas: {}, atividadeMin: 0, revisao: false };
+    const plano = db.cardapio[hojeISO] || {};
+    const ultPesos = db.pesos.slice(-8).reverse().map(p => '<div>' + LojaDB.fmtData(p.data) + ' · ' + LojaDB.fmtKg(p.kg) + (p.nota ? ' · ' + esc(p.nota) : '') + '</div>').join('');
+    const ultMedida = db.medidas.length ? db.medidas[db.medidas.length - 1] : null;
+    const refeicoes = LojaDB.REFEICOES.filter(([k]) => (plano[k] || []).length).map(([k, nome]) =>
+      '<div><strong>' + nome + ':</strong> ' + (plano[k] || []).map(esc).join(' · ') + (h.feitas && h.feitas[k] ? ' (feita)' : '') + '</div>').join('');
+    const conqs = LojaDB.conquistas(db);
+    const feitas = conqs.filter(c => c.ok).length;
+    $('#relatorioPrint').innerHTML =
+      '<div class="rel-topo"><div class="rel-logo rel-logo-txt">MP</div><div><div class="rel-biz">Meu Peso</div><div class="rel-sub">Resumo da jornada · ' + LojaDB.fmtData(hojeISO) + '</div></div></div>' +
+      '<div class="rel-pessoa"><div><h2>' + esc(db.perfil.nome) + '</h2><div class="rel-sub">Jornada iniciada em ' + LojaDB.fmtData(db.perfil.dataInicio) + ' · dia ' + (LojaDB.diffDias(db.perfil.dataInicio, hojeISO) + 1) + '</div></div></div>' +
+      '<div class="rel-metrica"><h3>Progresso</h3><div class="rel-resumo">' +
+      '<span>Peso atual: <strong>' + LojaDB.fmtKg(LojaDB.pesoAtual(db)) + '</strong></span>' +
+      '<span>Meta: <strong>' + LojaDB.fmtKg(db.perfil.meta) + '</strong></span>' +
+      '<span>Perdido: <strong>' + LojaDB.fmtKg(pr.perdido) + '</strong></span>' +
+      '<span>Faltam: <strong>' + LojaDB.fmtKg(pr.restante) + '</strong></span>' +
+      '<span>IMC: <strong>' + LojaDB.imc(db).toFixed(1).replace('.', ',') + '</strong></span>' +
+      '<span>Caminho percorrido: <strong>' + pr.pct + '%</strong></span></div></div>' +
+      '<div class="rel-metrica"><h3>Últimos registros de peso</h3>' + (ultPesos || '<div>Nenhum registro ainda.</div>') + '</div>' +
+      (ultMedida ? '<div class="rel-metrica"><h3>Medidas (' + LojaDB.fmtData(ultMedida.data) + ')</h3><div>Cintura ' + ultMedida.cintura + ' cm · Quadril ' + ultMedida.quadril + ' cm · Braço ' + ultMedida.braco + ' cm</div></div>' : '') +
+      '<div class="rel-metrica"><h3>Cardápio de hoje</h3>' + (refeicoes || '<div>Nenhuma refeição planejada para hoje.</div>') + '</div>' +
+      '<div class="rel-metrica"><h3>Hábitos de hoje</h3><div>Água: ' + (h.agua || 0) + ' de ' + db.perfil.metaAgua + ' copos · Atividade física: ' + (h.atividadeMin > 0 ? h.atividadeMin + ' min' : 'não registrada') + ' · Revisão do dia: ' + (h.revisao ? 'fechada' : 'aberta') + '</div></div>' +
+      '<div class="rel-metrica"><h3>Jornada</h3><div>Nível ' + esc(nv.nome) + ' · ' + nv.pontos + ' pontos · sequência de ' + seq + (seq === 1 ? ' dia' : ' dias') + ' · ' + feitas + ' de ' + conqs.length + ' conquistas desbloqueadas</div></div>' +
+      '<div class="rel-rodape">Meu Peso · Arkenesi</div>';
+  }
+  $('#btnImprimir').addEventListener('click', () => { montarRelatorio(); window.print(); });
 
   function render() {
     $('#nomePessoa').textContent = db.perfil.nome;
