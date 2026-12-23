@@ -74,7 +74,7 @@ var LojaDB = (function () {
   function seedAdminDb() {
     var h = hojeISO();
     var db = {
-      biz: { nome: 'Aulas da Prof. Helena', logo: 'PH', cor: '#6d28d9', tema: 'auto', logoImg: '' },
+      biz: { nome: 'Aulas da Prof. Helena', logo: 'PH', cor: '#6d28d9', tema: 'claro', logoImg: '' },
       services: [
         { id: uid(), nome: 'Aula de reforço', dur: 60, preco: 70 },
         { id: uid(), nome: 'Aula de inglês', dur: 60, preco: 90 },
