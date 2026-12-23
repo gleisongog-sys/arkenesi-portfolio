@@ -70,7 +70,7 @@ var LojaDB = (function () {
     serieDias(p2, mTreino, [[-30, 6], [0, 8]]);
     serieDias(p3, mTreino, [[-51, 4], [-21, 6]]);
     return {
-      biz: { nome: 'VetCare', logo: 'VC', logoImg: '', cor: '#0f766e', tema: 'auto' },
+      biz: { nome: 'VetCare', logo: 'VC', logoImg: '', cor: '#0f766e', tema: 'claro' },
       metrics: [mPeso, mAbd, mTreino],
       people: [p1, p2, p3],
       records: records,
@@ -86,7 +86,7 @@ var LojaDB = (function () {
   /* ---------- estado ---------- */
   function normalizar(db) {
     if (!db || typeof db !== 'object') return db;
-    if (!db.biz) db.biz = { nome: 'Meu negócio', logo: '', logoImg: '', cor: '#0f766e', tema: 'auto' };
+    if (!db.biz) db.biz = { nome: 'Meu negócio', logo: '', logoImg: '', cor: '#0f766e', tema: 'claro' };
     if (typeof db.biz.logoImg !== 'string') db.biz.logoImg = '';
     if (!Array.isArray(db.goals)) db.goals = [];
     if (!db.config || typeof db.config !== 'object') db.config = { diasAlerta: 14 };
