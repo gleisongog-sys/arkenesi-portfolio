@@ -46,7 +46,7 @@
       $('#conqNome').textContent = novas[0].nome;
       $('#conqDesc').textContent = novas[0].desc;
     } else {
-      $('#conqNome').textContent = novas.length + ' conquistas desbloqueadas';
+      $('#conqNome').textContent = novas.length + ' conquistas alcançadas';
       $('#conqDesc').innerHTML = novas.map(c => '<strong>' + esc(c.nome) + '</strong> · ' + esc(c.desc)).join('<br>');
     }
     $('#btnFecharConquista').onclick = () => dlg.close();
@@ -263,7 +263,7 @@
     $('#gradeConquistas').innerHTML = LojaDB.conquistas(db).map(c =>
       '<div class="card conquista' + (c.ok ? ' ok' : '') + '"><div class="medalha">' + (c.ok ? '★' : '☆') + '</div>' +
       '<span class="nome">' + esc(c.nome) + '</span><div class="sub">' + esc(c.desc) + '</div>' +
-      '<span class="badge">' + (c.ok ? 'desbloqueada' : 'a caminho') + '</span></div>').join('');
+      '<span class="badge' + (c.ok ? ' b-ok' : '') + '">' + (c.ok ? 'Alcançada' : 'a caminho') + '</span></div>').join('');
   }
 
   /* ---------- formulários de peso e medidas ---------- */
@@ -359,7 +359,7 @@
       (ultMedida ? '<div class="rel-metrica"><h3>Medidas (' + LojaDB.fmtData(ultMedida.data) + ')</h3><div>Cintura ' + ultMedida.cintura + ' cm · Quadril ' + ultMedida.quadril + ' cm · Braço ' + ultMedida.braco + ' cm</div></div>' : '') +
       '<div class="rel-metrica"><h3>Cardápio de hoje</h3>' + (refeicoes || '<div>Nenhuma refeição planejada para hoje.</div>') + '</div>' +
       '<div class="rel-metrica"><h3>Hábitos de hoje</h3><div>Água: ' + (h.agua || 0) + ' de ' + db.perfil.metaAgua + ' copos · Atividade física: ' + (h.atividadeMin > 0 ? h.atividadeMin + ' min' : 'não registrada') + ' · Revisão do dia: ' + (h.revisao ? 'fechada' : 'aberta') + '</div></div>' +
-      '<div class="rel-metrica"><h3>Jornada</h3><div>Nível ' + esc(nv.nome) + ' · ' + nv.pontos + ' pontos · sequência de ' + seq + (seq === 1 ? ' dia' : ' dias') + ' · ' + feitas + ' de ' + conqs.length + ' conquistas desbloqueadas</div></div>' +
+      '<div class="rel-metrica"><h3>Jornada</h3><div>Nível ' + esc(nv.nome) + ' · ' + nv.pontos + ' pontos · sequência de ' + seq + (seq === 1 ? ' dia' : ' dias') + ' · ' + feitas + ' de ' + conqs.length + ' conquistas alcançadas</div></div>' +
       '<div class="rel-rodape">Meu Peso · Arkenesi</div>';
   }
   $('#btnImprimir').addEventListener('click', () => { montarRelatorio(); window.print(); });
