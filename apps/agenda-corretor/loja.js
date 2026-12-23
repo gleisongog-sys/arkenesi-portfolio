@@ -74,7 +74,7 @@ var LojaDB = (function () {
   function seedAdminDb() {
     var h = hojeISO();
     var db = {
-      biz: { nome: 'Prime Imóveis', logo: 'PI', cor: '#111827', tema: 'auto', logoImg: '' },
+      biz: { nome: 'Prime Imóveis', logo: 'PI', cor: '#111827', tema: 'claro', logoImg: '' },
       services: [
         { id: uid(), nome: 'Avaliação e precificação', dur: 90, preco: 350 },
         { id: uid(), nome: 'Visita acompanhada', dur: 60, preco: 0 },
