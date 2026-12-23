@@ -35,18 +35,21 @@ var LojaDB = (function () {
   /* ---------------- seed da demonstração ---------------- */
   function seed() {
     var hoje = hojeISO();
-    var prod = function (nome, codigo, custo, preco, estoque, minimo, unidade) {
-      return { id: uid(), nome: nome, codigo: codigo, custo: custo, preco: preco, estoque: estoque, minimo: minimo, unidade: unidade, foto: '' };
+    var prod = function (nome, codigo, custo, preco, estoque, minimo, unidade, codigoBarras) {
+      return { id: uid(), nome: nome, codigo: codigo, custo: custo, preco: preco, estoque: estoque, minimo: minimo, unidade: unidade, foto: '', codigoBarras: codigoBarras || '' };
     };
+    /* Códigos EAN-13 da demonstração: gerados com prefixo 789 e
+       dígito verificador calculado corretamente. São códigos de
+       demonstração — não afirmamos que pertencem a produtos reais. */
     var products = [
-      prod('Arroz branco 5kg', '001', 18.9, 24.9, 20, 5, 'pct'),
-      prod('Feijão carioca 1kg', '002', 6.5, 9.9, 18, 5, 'pct'),
-      prod('Açúcar cristal 1kg', '003', 3.8, 5.49, 25, 8, 'pct'),
-      prod('Café torrado 500g', '004', 12, 17.9, 12, 4, 'pct'),
-      prod('Óleo de soja 900ml', '005', 5.2, 7.99, 3, 6, 'un'),
-      prod('Leite integral 1L', '006', 4.1, 5.79, 30, 10, 'un'),
-      prod('Sabão em pó 800g', '007', 8.9, 13.9, 2, 5, 'un'),
-      prod('Refrigerante cola 2L', '008', 6.8, 10.9, 15, 4, 'un')
+      prod('Arroz branco 5kg', '001', 18.9, 24.9, 20, 5, 'pct', '7891001000013'),
+      prod('Feijão carioca 1kg', '002', 6.5, 9.9, 18, 5, 'pct', '7891001000020'),
+      prod('Açúcar cristal 1kg', '003', 3.8, 5.49, 25, 8, 'pct', '7891001000037'),
+      prod('Café torrado 500g', '004', 12, 17.9, 12, 4, 'pct', '7891001000044'),
+      prod('Óleo de soja 900ml', '005', 5.2, 7.99, 3, 6, 'un', '7891001000051'),
+      prod('Leite integral 1L', '006', 4.1, 5.79, 30, 10, 'un', '7891001000068'),
+      prod('Sabão em pó 800g', '007', 8.9, 13.9, 2, 5, 'un', '7891001000075'),
+      prod('Refrigerante cola 2L', '008', 6.8, 10.9, 15, 4, 'un', '7891001000082')
     ];
     var porNome = function (n) { return products.find(function (p) { return p.nome === n; }); };
 
@@ -103,7 +106,7 @@ var LojaDB = (function () {
     }];
 
     return {
-      biz: { nome: 'Mercadinho Boa Praça', logo: 'MB', logoImg: '', cor: '#059669', tema: 'auto' },
+      biz: { nome: 'Mercadinho Boa Praça', logo: 'MB', logoImg: '', cor: '#059669', tema: 'claro' },
       products: products, sales: sales, cash: cash,
       suppliers: [forn], clients: [cli],
       purchases: purchases, payables: payables, receivables: receivables
@@ -118,7 +121,10 @@ var LojaDB = (function () {
       if (!Array.isArray(db[k])) db[k] = [];
     });
     if (db.biz.logoImg === undefined) db.biz.logoImg = '';
-    db.products.forEach(function (p) { if (p.foto === undefined) p.foto = ''; });
+    db.products.forEach(function (p) {
+      if (p.foto === undefined) p.foto = '';
+      if (p.codigoBarras === undefined) p.codigoBarras = '';
+    });
     return db;
   }
   function getAdminDb() {
@@ -145,6 +151,18 @@ var LojaDB = (function () {
   }
 
   var produtoDe = function (db, id) { return db.products.find(function (p) { return p.id === id; }) || null; };
+
+  /* ---------------- código de barras ----------------
+     O produto guarda o código no campo opcional `codigoBarras`
+     (o que a câmera ler: EAN-13, UPC, EAN-8...). A busca compara
+     só os dígitos, para o código digitado à mão casar com o
+     código escaneado mesmo se vier com espaços ou traços. */
+  function produtoPorCodigoBarras(codigo) {
+    var alvo = soDigitos(codigo);
+    if (!alvo) return null;
+    var db = getAdminDb();
+    return db.products.find(function (p) { return p.codigoBarras && soDigitos(p.codigoBarras) === alvo; }) || null;
+  }
   var fornecedorDe = function (db, id) { return db.suppliers.find(function (f) { return f.id === id; }) || null; };
   var clienteDe = function (db, id) { return db.clients.find(function (c) { return c.id === id; }) || null; };
 
@@ -380,6 +398,7 @@ var LojaDB = (function () {
     restaurarDemonstracao: restaurarDemonstracao,
     salvarFornecedor: salvarFornecedor, excluirFornecedor: excluirFornecedor,
     upsertCliente: upsertCliente,
+    produtoPorCodigoBarras: produtoPorCodigoBarras,
     registrarCompra: registrarCompra, registrarVendaPrazo: registrarVendaPrazo,
     pagarConta: pagarConta, receberConta: receberConta,
     vencidas: vencidas, pendentesVencidas: pendentesVencidas,
