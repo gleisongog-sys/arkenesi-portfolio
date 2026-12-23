@@ -146,7 +146,7 @@ function abrirProduto(id,codigoBarrasInicial){
   $('#dlgProdutoTitulo').textContent=p?'Editar produto':'Novo produto';
   $('#prId').value=p?p.id:''; $('#prNome').value=p?p.nome:''; $('#prCodigo').value=p?(p.codigo||''):'';
   $('#prCodigoBarras').value=p?(p.codigoBarras||''):(codigoBarrasInicial||'');
-  $('#prCusto').value=p?p.custo:0; $('#prPreco').value=p?p.preco:0;
+  $('#prCusto').value=p?Number(p.custo).toFixed(2):0; $('#prPreco').value=p?Number(p.preco).toFixed(2):0;
   $('#prEstoque').value=p?p.estoque:0; $('#prMinimo').value=p?p.minimo:0;
   $('#prUnidade').value=p?p.unidade:'un';
   fotoTemp=p?(p.foto||''):''; atualizarPreviewFoto();
@@ -240,6 +240,7 @@ function tratarCodigo(codigo){
 }
 /* Ponto de entrada da detecção (câmera ou código digitado na mão). */
 function processarLeitura(codigo){
+  if(!scannerNaTela) return; /* leitura tardia com o leitor fechado: ignora */
   codigo=String(codigo||'').trim();
   if(!codigo||deteccaoPausada) return;
   if(ignorarCodigo&&mesmoCodigo(codigo,ignorarCodigo)) return;
@@ -250,6 +251,7 @@ function processarLeitura(codigo){
   tratarCodigo(codigo);
 }
 function mostrarErroScanner(e){
+  if(!scannerNaTela) return; /* o leitor já fechou: não mexe em nada */
   $('#scannerMsg').textContent='A câmera não abriu.';
   $('#scannerErroTxt').textContent=(e&&e.mensagem)||'Não consegui abrir a câmera deste aparelho. Você pode digitar o código abaixo.';
   $('#scannerErro').hidden=false;
@@ -268,7 +270,7 @@ function abrirScanner(modo){
   document.body.style.overflow='hidden';
   if(!window.LeitorBarras){ mostrarErroScanner(null); return; }
   LeitorBarras.iniciar($('#scannerVideo'),processarLeitura)
-    .then(()=>{ $('#scannerMsg').textContent=scannerModo==='produto'
+    .then(()=>{ if(!scannerNaTela) return; $('#scannerMsg').textContent=scannerModo==='produto'
       ? 'Aponte a câmera para o código de barras da embalagem.'
       : 'Aponte a câmera para o código de barras. Cada leitura entra na venda — toque em Concluir ao terminar.'; })
     .catch(mostrarErroScanner);
@@ -282,10 +284,12 @@ function aoFecharScanner(){
 }
 function fecharScanner(){
   const sc=$('#scanner');
-  if(sc.open) sc.close(); /* o evento close roda aoFecharScanner */
-  else aoFecharScanner();
+  if(sc.open){ try{ sc.close(); }catch(_){ } } /* o evento close roda aoFecharScanner */
+  if(sc.open) sc.removeAttribute('open'); /* trava de segurança: some da tela de qualquer jeito */
+  aoFecharScanner(); /* idempotente: para a câmera, limpa o vídeo e libera a tela */
 }
 $('#scanner').addEventListener('close',aoFecharScanner);
+$('#scanner').addEventListener('cancel',aoFecharScanner); /* voltar/ESC: para a câmera mesmo antes do close */
 $('#btnEscanearVenda').addEventListener('click',()=>abrirScanner('vender'));
 $('#btnEscanearProduto').addEventListener('click',()=>abrirScanner('produto'));
 $('#btnFecharScanner').addEventListener('click',fecharScanner);
@@ -549,7 +553,7 @@ function renderTudo(){ aplicarBiz(); renderVender(); renderProdutos(); renderCai
 $('#formProduto').addEventListener('submit',e=>{
   e.preventDefault();
   const id=$('#prId').value;
-  const dados={nome:$('#prNome').value.trim(),codigo:$('#prCodigo').value.trim(),codigoBarras:$('#prCodigoBarras').value.trim(),custo:Number($('#prCusto').value)||0,preco:Number($('#prPreco').value)||0,estoque:Number($('#prEstoque').value)||0,minimo:Number($('#prMinimo').value)||0,unidade:$('#prUnidade').value,foto:fotoTemp||''};
+  const dados={nome:$('#prNome').value.trim(),codigo:$('#prCodigo').value.trim(),codigoBarras:$('#prCodigoBarras').value.trim(),custo:Math.round((Number($('#prCusto').value)||0)*100)/100,preco:Math.round((Number($('#prPreco').value)||0)*100)/100,estoque:Number($('#prEstoque').value)||0,minimo:Number($('#prMinimo').value)||0,unidade:$('#prUnidade').value,foto:fotoTemp||''};
   if(!dados.nome){ toast('Informe o nome do produto.'); return; }
   if(id) Object.assign(produto(id),dados); else db.products.push({id:uid(),...dados});
   save(); $('#dlgProduto').close(); renderProdutos(); renderVender(); renderRelatorios(); toast('Produto salvo.');
@@ -705,7 +709,7 @@ $('#formBiz').addEventListener('submit',e=>{
 });
 $('#btnBackup').addEventListener('click',()=>{
   const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='caixa-estoque-backup.json'; a.click(); URL.revokeObjectURL(a.href);
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='caixa-estoque-backup.json'; a.click(); URL.revokeObjectURL(a.href); toast('Backup exportado.');
 });
 $('#fileRestore').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
