@@ -14,6 +14,7 @@ function seed(){
   /* A demonstração canônica vive na LojaDB (mesma massa de dados nas
      duas faces). O seedLegado abaixo só é usado se a loja.js faltar. */
   if(window.LojaDB&&LojaDB.seedDemo) return LojaDB.seedDemo();
+  if(!ArkStorage.isDemo) throw new Error("Camada de dados indisponível");
   return seedLegado();
 }
 function seedLegado(){
@@ -55,7 +56,7 @@ function normalizarDb(){
   if(!(Number(db.config.diasAlerta)>0)) db.config.diasAlerta=14;
   db.people.forEach(p=>{ if(typeof p.fone!=='string')p.fone=''; if(typeof p.codigo!=='string')p.codigo=''; if(typeof p.foto!=='string')p.foto=''; if(typeof p.plano!=='string')p.plano=''; });
 }
-function load(){ try{ db=JSON.parse(ArkStorage.local.getItem(KEY))||null; }catch(e){ db=null; } if(!db||!db.biz||!Array.isArray(db.people)||!Array.isArray(db.records)||!Array.isArray(db.metrics)){ db=seed(); } normalizarDb(); save(); }
+function load(){ try{ db=JSON.parse(ArkStorage.local.getItem(KEY))||null; }catch(e){ db=null; } if(!db||!db.biz||!Array.isArray(db.people)||!Array.isArray(db.records)||!Array.isArray(db.metrics)){ ArkStorage.assertFresh(KEY); db=seed(); } normalizarDb(); save(); }
 function save(){ ArkStorage.local.setItem(KEY,JSON.stringify(db)); }
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
 
@@ -401,7 +402,7 @@ $('#fileRestore').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
   f.text().then(t=>{ try{ const novo=JSON.parse(t); if(!novo.biz||!Array.isArray(novo.people)||!Array.isArray(novo.records)||!Array.isArray(novo.metrics)) throw 0; db=novo; normalizarDb(); save(); renderTudo(); toast('Backup restaurado.'); }catch(_){ toast('Arquivo de backup inválido.'); } });
 });
-$('#btnReset').addEventListener('click',async ()=>{ if(await confirmarAcao('Apagar todos os dados e voltar à demonstração?', 'Apagar tudo')){ ArkStorage.local.removeItem(KEY); load(); renderTudo(); toast('Demonstração restaurada.'); } });
+$('#btnReset').addEventListener('click',async ()=>{ if(!ArkStorage.isDemo) return; if(await confirmarAcao('Apagar todos os dados e voltar à demonstração?', 'Apagar tudo')){ ArkStorage.local.removeItem(KEY); load(); renderTudo(); toast('Demonstração restaurada.'); } });
 
 /* ------- Início ------- */
 load();

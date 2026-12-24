@@ -63,6 +63,9 @@ var LojaDB = (function () {
 
   /* ---------- demonstração (Essência Materna) ---------- */
   function seedDemo() {
+    if (!ArkStorage.isDemo) {
+      return {biz:{nome:'Meu negócio',logo:'MN',logoImg: '', cor: '#c14b7e', tema: 'claro'},gestantes:[],consultas:[],marcos:[],config:{diasAlerta:21}};
+    }
     var h = hojeISO();
     var g1 = { id: uid(), nome: 'Camila Rocha', foto: '', fone: '5588999994001', codigo: '1234', dum: somaDias(h, -87), tipoSanguineo: 'O+', convenio: 'Particular', medico: 'Dra. Paula Nunes', orientacoes: 'Caminhar 20 minutos por dia.\nTomar o polivitamínico após o almoço.\nTrazer os exames na próxima consulta.', obs: 'Primeira gestação. Ansiosa com o ultrassom.' };
     var g2 = { id: uid(), nome: 'Beatriz Melo', foto: '', fone: '5588999994002', codigo: '2345', dum: somaDias(h, -182), tipoSanguineo: 'A+', convenio: 'Unimed', medico: 'Dra. Paula Nunes', orientacoes: 'Controlar o sal nas refeições.\nMedir a pressão em casa 2x por semana e anotar.', obs: 'Pressão no limite superior na última consulta.' };
@@ -114,7 +117,7 @@ var LojaDB = (function () {
   function getDb() {
     var db = null;
     try { db = JSON.parse(ArkStorage.local.getItem(KEY)) || null; } catch (e) { db = null; }
-    if (!db || !db.biz || !Array.isArray(db.gestantes)) { db = seedDemo(); saveDb(db); return db; }
+    if (!db || !db.biz || !Array.isArray(db.gestantes)) { ArkStorage.assertFresh(KEY); db = seedDemo(); saveDb(db); return db; }
     return normalizar(db);
   }
   function saveDb(db) { ArkStorage.local.setItem(KEY, JSON.stringify(db)); }

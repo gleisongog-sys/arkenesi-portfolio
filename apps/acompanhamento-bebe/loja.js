@@ -72,6 +72,9 @@ var LojaDB = (function () {
 
   /* ---------- demonstração (Clínica Crescer) ---------- */
   function seedDemo() {
+    if (!ArkStorage.isDemo) {
+      return {biz:{nome:'Meu negócio',logo:'MN',logoImg: '', cor: '#2a9d8f', tema: 'claro'},bebes:[],consultas:[],marcos:[],config:{diasAlerta:35}};
+    }
     var h = hojeISO();
     var b1 = { id: uid(), nome: 'Alice Prado', foto: '', fone: '5588999995001', codigo: '1234', nascimento: somaDias(h, -68), responsavel: 'Marina Prado (mãe)', tipoSanguineo: 'O+', convenio: 'Particular', pediatra: 'Dra. Luísa Prado', orientacoes: 'Vitamina D todos os dias, pela manhã.\nEstimular o tempo de bruços algumas vezes ao dia.', obs: 'Nasceu de parto normal, 3,4 kg.' };
     var b2 = { id: uid(), nome: 'Theo Martins', foto: '', fone: '5588999995002', codigo: '2345', nascimento: somaDias(h, -172), responsavel: 'Carlos Martins (pai)', tipoSanguineo: 'A+', convenio: 'Unimed', pediatra: 'Dra. Luísa Prado', orientacoes: 'Introdução alimentar começando pelas frutas amassadas.\nOferecer água nos intervalos.', obs: 'Começou a introdução alimentar.' };
@@ -141,7 +144,7 @@ var LojaDB = (function () {
   function getDb() {
     var db = null;
     try { db = JSON.parse(ArkStorage.local.getItem(KEY)) || null; } catch (e) { db = null; }
-    if (!db || !db.biz || !Array.isArray(db.bebes)) { db = seedDemo(); saveDb(db); return db; }
+    if (!db || !db.biz || !Array.isArray(db.bebes)) { ArkStorage.assertFresh(KEY); db = seedDemo(); saveDb(db); return db; }
     return normalizar(db);
   }
   function saveDb(db) { ArkStorage.local.setItem(KEY, JSON.stringify(db)); }

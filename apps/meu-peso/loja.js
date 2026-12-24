@@ -12,11 +12,14 @@ const LojaDB = (() => {
   const addDias = (s, n) => { const d = deISO(s); d.setDate(d.getDate() + n); return iso(d); };
   const diffDias = (a, b) => Math.round((deISO(b) - deISO(a)) / 86400000);
   const fmtData = s => { if (!s) return ''; const [a, m, d] = s.split('-'); return d + '/' + m + '/' + a; };
-  const fmtKg = v => (Math.round(v * 10) / 10).toFixed(1).replace('.', ',') + ' kg';
+  const fmtKg = v => v == null || !Number.isFinite(Number(v)) ? '—' : (Math.round(v * 10) / 10).toFixed(1).replace('.', ',') + ' kg';
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const segundaDe = s => { const d = deISO(s); const dow = (d.getDay() + 6) % 7; return iso(new Date(d.getFullYear(), d.getMonth(), d.getDate() - dow)); };
 
   function semente() {
+    if (!ArkStorage.isDemo) {
+      return {perfil:{nome:'',altura:null,pesoInicial:null,dataInicio:hoje(),metaIntermediaria:null,meta:null,metaAgua:8},pesos:[],medidas:[],cardapio:{},habitos:{},conquistasVistas:[]};
+    }
     const pesos = [
       ['2026-10-05', 86.0], ['2026-10-12', 85.1], ['2026-10-19', 84.6], ['2026-10-26', 83.8],
       ['2026-11-02', 83.9], ['2026-11-09', 82.7], ['2026-11-16', 82.2], ['2026-11-23', 81.8],
@@ -58,12 +61,14 @@ const LojaDB = (() => {
 
   function carregar() {
     try { const d = JSON.parse(ArkStorage.local.getItem(KEY)); if (d && d.perfil) return d; } catch (e) {}
+    ArkStorage.assertFresh(KEY);
     const s = semente(); ArkStorage.local.setItem(KEY, JSON.stringify(s)); return s;
   }
   function salvar(db) { ArkStorage.local.setItem(KEY, JSON.stringify(db)); }
 
   const pesoAtual = db => db.pesos.length ? db.pesos[db.pesos.length - 1].kg : db.perfil.pesoInicial;
   const progresso = db => {
+    if (!(db.perfil.pesoInicial > 0 && db.perfil.meta > 0 && pesoAtual(db) > 0)) return {perdido:null,restante:null,pct:0};
     const total = db.perfil.pesoInicial - db.perfil.meta;
     const perdido = db.perfil.pesoInicial - pesoAtual(db);
     return { perdido, restante: Math.max(0, pesoAtual(db) - db.perfil.meta), pct: total > 0 ? Math.max(0, Math.min(100, Math.round(perdido / total * 100))) : 0 };
@@ -135,8 +140,8 @@ const LojaDB = (() => {
       { id: 'dez-movimentos', nome: 'Dez Movimentos', desc: 'Registrar 10 atividades físicas', ok: ativ >= 10 },
       { id: 'cardapio-fiel', nome: 'Cardápio Fiel', desc: 'Cumprir o cardápio inteiro em 7 dias', ok: fiel >= 7 },
       { id: 'revisao-em-dia', nome: 'Revisão em Dia', desc: 'Fechar a revisão do dia 10 vezes', ok: revisoes >= 10 },
-      { id: 'etapa-cumprida', nome: 'Etapa Cumprida', desc: 'Atingir a sua meta intermediária de peso', ok: db.perfil.metaIntermediaria > 0 && pesoAtual(db) <= db.perfil.metaIntermediaria },
-      { id: 'linha-de-chegada', nome: 'Linha de Chegada', desc: 'Atingir a sua meta final de peso', ok: pesoAtual(db) <= db.perfil.meta },
+      { id: 'etapa-cumprida', nome: 'Etapa Cumprida', desc: 'Atingir a sua meta intermediária de peso', ok: db.perfil.metaIntermediaria > 0 && pesoAtual(db) > 0 && pesoAtual(db) <= db.perfil.metaIntermediaria },
+      { id: 'linha-de-chegada', nome: 'Linha de Chegada', desc: 'Atingir a sua meta final de peso', ok: db.perfil.meta > 0 && pesoAtual(db) > 0 && pesoAtual(db) <= db.perfil.meta },
       { id: 'recomeco', nome: 'Recomeço', desc: 'Voltar a registrar depois de uma pausa', ok: recomeco },
       { id: 'cem-registros', nome: 'Cem Registros', desc: 'Chegar a 100 dias com algum registro', ok: diasAtivos.size >= 100 }
     ];

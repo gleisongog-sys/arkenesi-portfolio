@@ -87,11 +87,11 @@
   /* ---------- início ---------- */
   function renderInicio() {
     const pr = LojaDB.progresso(db), nv = LojaDB.nivel(db), seq = LojaDB.sequencia(db);
-    $('#inicioResumo').innerHTML =
+    $('#inicioResumo').innerHTML = pr.perdido == null ? '<div class="nome">Sua jornada começa aqui</div><div class="sub">Complete seu perfil nos Ajustes para acompanhar o progresso.</div>' :
       '<div class="linha-flex"><span class="nome">' + esc(db.perfil.nome) + '</span><span class="badge b-ok">' + LojaDB.fmtKg(LojaDB.pesoAtual(db)) + '</span></div>' +
       '<div class="sub">Perdeu ' + LojaDB.fmtKg(pr.perdido) + ' · faltam ' + LojaDB.fmtKg(pr.restante) + ' para a meta de ' + LojaDB.fmtKg(db.perfil.meta) + '</div>' +
       '<div class="barra"><span style="width:' + pr.pct + '%"></span></div>' +
-      '<div class="sub">' + pr.pct + '% do caminho · IMC ' + LojaDB.imc(db).toFixed(1).replace('.', ',') + ' · dia ' + (LojaDB.diffDias(db.perfil.dataInicio, LojaDB.hoje()) + 1) + ' da jornada</div>';
+      '<div class="sub">' + pr.pct + '% do caminho · IMC ' + (LojaDB.imc(db)>0 ? LojaDB.imc(db).toFixed(1).replace('.', ',') : '—') + ' · dia ' + (LojaDB.diffDias(db.perfil.dataInicio, LojaDB.hoje()) + 1) + ' da jornada</div>';
     $('#inicioNivel').innerHTML =
       '<div class="linha-flex"><span class="nome">★ ' + esc(nv.nome) + '</span><span class="badge">' + nv.pontos + ' pontos</span></div>' +
       '<div class="barra barra-nivel"><span style="width:' + nv.pct + '%"></span></div>' +
@@ -110,14 +110,14 @@
   function renderEvolucao() {
     const pts = db.pesos;
     if (pts.length >= 2) {
-      const kgs = pts.map(p => p.kg).concat([db.perfil.meta]);
+      const kgs = pts.map(p => p.kg).concat(db.perfil.meta > 0 ? [db.perfil.meta] : []);
       const min = Math.min(...kgs) - 1, max = Math.max(...kgs) + 1;
       const X = i => 12 + i * (296 / (pts.length - 1)), Y = v => 118 - ((v - min) / (max - min)) * 96;
       const linha = pts.map((p, i) => X(i).toFixed(1) + ',' + Y(p.kg).toFixed(1)).join(' ');
       const dots = pts.map((p, i) => '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(p.kg).toFixed(1) + '" r="3.2"/>').join('');
       $('#graficoPeso').innerHTML = '<svg viewBox="0 0 320 130" class="grafico" role="img" aria-label="Gráfico da evolução do peso">' +
-        '<line x1="12" x2="308" y1="' + Y(db.perfil.meta).toFixed(1) + '" y2="' + Y(db.perfil.meta).toFixed(1) + '" class="g-meta"/>' +
-        '<text x="308" y="' + (Y(db.perfil.meta) - 4).toFixed(1) + '" class="g-txt" text-anchor="end">meta ' + LojaDB.fmtKg(db.perfil.meta) + '</text>' +
+        (db.perfil.meta > 0 ? '<line x1="12" x2="308" y1="' + Y(db.perfil.meta).toFixed(1) + '" y2="' + Y(db.perfil.meta).toFixed(1) + '" class="g-meta"/>' +
+        '<text x="308" y="' + (Y(db.perfil.meta) - 4).toFixed(1) + '" class="g-txt" text-anchor="end">meta ' + LojaDB.fmtKg(db.perfil.meta) + '</text>' : '') +
         '<polyline points="' + linha + '" class="g-linha"/>' + dots + '</svg>' +
         '<div class="sub">De ' + LojaDB.fmtKg(db.perfil.pesoInicial) + ' em ' + LojaDB.fmtData(db.perfil.dataInicio) + ' a ' + LojaDB.fmtKg(LojaDB.pesoAtual(db)) + ' hoje.</div>';
     } else {
@@ -353,8 +353,8 @@
       '<span>Meta: <strong>' + LojaDB.fmtKg(db.perfil.meta) + '</strong></span>' +
       '<span>Perdido: <strong>' + LojaDB.fmtKg(pr.perdido) + '</strong></span>' +
       '<span>Faltam: <strong>' + LojaDB.fmtKg(pr.restante) + '</strong></span>' +
-      '<span>IMC: <strong>' + LojaDB.imc(db).toFixed(1).replace('.', ',') + '</strong></span>' +
-      '<span>Caminho percorrido: <strong>' + pr.pct + '%</strong></span></div></div>' +
+      '<span>IMC: <strong>' + (LojaDB.imc(db)>0 ? LojaDB.imc(db).toFixed(1).replace('.', ',') : '—') + '</strong></span>' +
+      '<span>Caminho percorrido: <strong>' + (pr.perdido==null?'—':pr.pct+'%') + '</strong></span></div></div>' +
       '<div class="rel-metrica"><h3>Últimos registros de peso</h3>' + (ultPesos || '<div>Nenhum registro ainda.</div>') + '</div>' +
       (ultMedida ? '<div class="rel-metrica"><h3>Medidas (' + LojaDB.fmtData(ultMedida.data) + ')</h3><div>Cintura ' + ultMedida.cintura + ' cm · Quadril ' + ultMedida.quadril + ' cm · Braço ' + ultMedida.braco + ' cm</div></div>' : '') +
       '<div class="rel-metrica"><h3>Cardápio de hoje</h3>' + (refeicoes || '<div>Nenhuma refeição planejada para hoje.</div>') + '</div>' +
@@ -365,7 +365,7 @@
   $('#btnImprimir').addEventListener('click', () => { montarRelatorio(); window.print(); });
 
   function render() {
-    $('#nomePessoa').textContent = db.perfil.nome;
+    $('#nomePessoa').textContent = db.perfil.nome || 'Meu Peso';
     renderInicio(); renderEvolucao(); renderCardapio(); renderHabitos(); renderConquistas(); renderAjustes();
   }
   render();

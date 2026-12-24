@@ -2,7 +2,7 @@
    compartilhados ou caches pertencentes a outros escopos. */
 const SCOPE=new URL(self.registration.scope);
 const CACHE_PREFIX='arkenesi:sw:v2:'+encodeURIComponent(SCOPE.pathname)+':';
-const CACHE=CACHE_PREFIX+'isolation-1';
+const CACHE=CACHE_PREFIX+'clean-start-2';
 const ARQUIVOS=['./','./index.html','./style.css','./app.js','./licenca.js','./storage-scope.js','./loja.js','./aluno.html','./aluno.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQUIVOS)).then(()=>self.skipWaiting()));

@@ -38,6 +38,7 @@ var LojaDB = (function () {
     var mPeso = { id: uid(), nome: 'Peso', unidade: 'kg' };
     var mAbd = { id: uid(), nome: 'Escore corporal', unidade: 'pts' };
     var mTreino = { id: uid(), nome: 'Atividade física', unidade: 'sessões/mês' };
+    if (!ArkStorage.isDemo) return {biz:{nome:'Meu negócio',logo:'MN',logoImg: '', cor: '#0f766e', tema: 'claro'},metrics:[mPeso,mAbd,mTreino],people:[],records:[],goals:[],config:{diasAlerta:14}};
     var p1 = {
       id: uid(), nome: 'Thor', objetivo: 'Perder peso', inicio: somaDias(h, -56),
       obs: 'Tutor: Mariana · golden, 3 anos.', fone: '5588999993001', codigo: '1234', foto: '',
@@ -103,6 +104,7 @@ var LojaDB = (function () {
     var db = null;
     try { db = JSON.parse(ArkStorage.local.getItem(KEY)) || null; } catch (e) { db = null; }
     if (!db || !db.biz || !Array.isArray(db.people) || !Array.isArray(db.records) || !Array.isArray(db.metrics)) {
+      ArkStorage.assertFresh(KEY);
       db = seedDemo();
       saveDb(db);
       return db;

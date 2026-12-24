@@ -50,6 +50,9 @@ const LojaDB = (() => {
   }
 
   function seed() {
+    if (!ArkStorage.isDemo) {
+      return {biz:{nome:'Meu Pré-Natal',logo:'MP',cor: '#ad5389', tema: 'claro', logoImg: ''},perfil:{nome:'',dum:'',tipoSanguineo:'',convenio:'',medico:'',maternidade:'',alergias:'',obs:''},consultas:[],ultrassons:[],orientacoes:[],exames:[],marcos:MARCOS.map(m=>({id:uid(),...m,feito:false,dataFeito:''})),contracoes:[]};
+    }
     const db = {
       biz: { nome: 'Meu Pré-Natal', logo: 'MP', cor: '#ad5389', tema: 'claro', logoImg: '' },
       perfil: { nome: 'Marina Duarte', dum: '2026-07-04', tipoSanguineo: 'O+', convenio: 'Plano Vida', medico: 'Dra. Paula Mendes', maternidade: 'Maternidade Santa Clara', alergias: 'Nenhuma conhecida', obs: 'Primeira gestação.' },
@@ -90,7 +93,8 @@ const LojaDB = (() => {
     return out;
   }
   function getDb() {
-    try { const raw = ArkStorage.local.getItem(KEY); if (raw) return normalizar(JSON.parse(raw)); } catch (_) {}
+    try { const raw = ArkStorage.local.getItem(KEY); if (raw) { const parsed=JSON.parse(raw); if(parsed && typeof parsed==="object" && !Array.isArray(parsed)) return normalizar(parsed); } } catch (_) {}
+    ArkStorage.assertFresh(KEY);
     const db = seed(); saveDb(db); return db;
   }
   function saveDb(db) { try { ArkStorage.local.setItem(KEY, JSON.stringify(db)); } catch (_) {} }

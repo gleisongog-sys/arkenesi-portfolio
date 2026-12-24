@@ -715,8 +715,8 @@ $('#fileRestore').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
   f.text().then(t=>{ try{ const novo=JSON.parse(t); if(!novo.biz||!Array.isArray(novo.products)||!Array.isArray(novo.sales)||!Array.isArray(novo.cash)) throw 0; ArkStorage.local.setItem(LojaDB.ADMIN_KEY,JSON.stringify(novo)); db=LojaDB.getAdminDb(); save(); carrinho=[]; renderTudo(); toast('Backup restaurado.'); }catch(_){ toast('Arquivo de backup inválido.'); } });
 });
-$('#btnReset').addEventListener('click',()=>{ $('#dlgReset').showModal(); });
-$('#btnConfirmarReset').addEventListener('click',()=>{ $('#dlgReset').close(); db=LojaDB.restaurarDemonstracao(); carrinho=[]; $('#dataCaixa').value=hoje(); $('#dataRel').value=hoje(); renderTudo(); toast('Demonstração restaurada.'); });
+$('#btnReset').addEventListener('click',()=>{ if(!ArkStorage.isDemo) return; $('#dlgReset').showModal(); });
+$('#btnConfirmarReset').addEventListener('click',()=>{ if(!ArkStorage.isDemo) return; $('#dlgReset').close(); db=LojaDB.restaurarDemonstracao(); carrinho=[]; $('#dataCaixa').value=hoje(); $('#dataRel').value=hoje(); renderTudo(); toast('Demonstração restaurada.'); });
 
 /* ------- Início ------- */
 load();

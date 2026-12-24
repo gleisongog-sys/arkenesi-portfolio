@@ -29,6 +29,12 @@ var LojaDB = (function () {
 
   /* ---------- catálogo/negócio do painel (mesma chave do admin) ---------- */
   function seedAdminDb() {
+    if (!ArkStorage.isDemo) {
+      ArkStorage.assertFresh(ADMIN_KEY);
+      const inicial = {biz:{nome:'Meu negócio',logo:'MN',logoImg: '', cor: '#059669', whatsapp:'', taxa:0, tema: 'claro'},items:[],orders:[],cart:{}};
+      saveAdminDb(inicial);
+      return inicial;
+    }
     var db = {
       biz: { nome: 'Marmitas da Casa', logo: 'MC', logoImg: '', cor: '#059669', whatsapp: '5588999991000', taxa: 5, tema: 'claro' },
       items: [
@@ -64,7 +70,7 @@ var LojaDB = (function () {
     var loja = { seq: 0, pedidos: [], clientes: [] };
     /* Pedido de demonstração: já nasce um pendente (status "novo")
        para o painel mostrar o fluxo completo de atendimento. */
-    if (adm && adm.items && adm.items.length) {
+    if (ArkStorage.isDemo && adm && adm.items && adm.items.length) {
       var cal = adm.items.find(function (i) { return i.nome === 'Marmita de Frango Grelhado'; }) || adm.items[0];
       var refri = adm.items.find(function (i) { return i.nome.indexOf('Refrigerante') === 0; }) || adm.items[1] || adm.items[0];
       var cli = {
@@ -94,7 +100,7 @@ var LojaDB = (function () {
   function getLoja() {
     var loja = null;
     try { loja = JSON.parse(ArkStorage.local.getItem(LOJA_KEY)) || null; } catch (e) { loja = null; }
-    if (!loja || !Array.isArray(loja.pedidos) || !Array.isArray(loja.clientes)) {
+    if (!loja || !Array.isArray(loja.pedidos) || !Array.isArray(loja.clientes)) { ArkStorage.assertFresh(LOJA_KEY);
       loja = novaLoja(getAdminDb());
       saveLoja(loja);
     }
@@ -207,6 +213,7 @@ var LojaDB = (function () {
   }
 
   function resetLoja() {
+    if (!ArkStorage.isDemo) throw new Error("Restauração da demonstração indisponível na instalação comercial");
     ArkStorage.local.removeItem(LOJA_KEY);
     return getLoja();
   }

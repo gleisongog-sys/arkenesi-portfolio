@@ -64,6 +64,9 @@ const LojaDB = (() => {
   function registrosDoDia(db, isoDia) { return db.registros.filter(r => diaDe(r.ts) === isoDia).sort((a, b) => b.ts - a.ts); }
 
   function seed() {
+    if (!ArkStorage.isDemo) {
+      return {biz:{nome:'Meu Bebê',logo:'MB',cor: '#4f86c6', tema: 'claro', logoImg: ''},perfil:{mae:'',bebe:'',nascimento:'',horaNasc:'',pesoNasc:null,altNasc:null,perimetroNasc:null,tipoSanguineo:'',pediatra:'',convenio:'',obs:''},medidas:[],consultas:[],registros:[],momentos:[],marcos:MARCOS.map(m=>({id:uid(),...m,feito:false,dataFeito:''}))};
+    }
     const db = {
       biz: { nome: 'Meu Bebê', logo: 'MB', cor: '#4f86c6', tema: 'claro', logoImg: '' },
       perfil: { mae: 'Juliana Prado', bebe: 'Alice Prado', nascimento: '2026-10-15', horaNasc: '08:42', pesoNasc: 3.25, altNasc: 49, perimetroNasc: 34.5, tipoSanguineo: 'O+', pediatra: 'Dra. Camila Reis', convenio: 'Plano Vida', obs: 'Nasceu de parto normal.' },
@@ -108,7 +111,8 @@ const LojaDB = (() => {
     return out;
   }
   function getDb() {
-    try { const raw = ArkStorage.local.getItem(KEY); if (raw) return normalizar(JSON.parse(raw)); } catch (_) {}
+    try { const raw = ArkStorage.local.getItem(KEY); if (raw) { const parsed=JSON.parse(raw); if(parsed && typeof parsed==="object" && !Array.isArray(parsed)) return normalizar(parsed); } } catch (_) {}
+    ArkStorage.assertFresh(KEY);
     const db = seed(); saveDb(db); return db;
   }
   function saveDb(db) { try { ArkStorage.local.setItem(KEY, JSON.stringify(db)); } catch (_) {} }

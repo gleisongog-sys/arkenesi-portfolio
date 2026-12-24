@@ -69,7 +69,7 @@
     v.insertBefore(p, v.firstChild);
   }
 
-  if (LIC_MODO === 'demo') {
+  if (LIC_MODO === 'demo' && ArkStorage.isDemo) {
     try {
       if (!ArkStorage.session.getItem('arkDemoSessao')) {
         for (var i = 0; i < LIC_CHAVES.length; i++) ArkStorage.local.removeItem(LIC_CHAVES[i]);

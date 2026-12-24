@@ -34,7 +34,7 @@ var LojaDB = (function () {
     var loja = { disponibilidade: disponibilidadePadrao(), solicitacoes: [] };
     /* Solicitação de demonstração: já nasce uma pendente para o painel
        mostrar o fluxo de decisão. Usa os ids reais do catálogo semeado. */
-    if (adminDb) {
+    if (ArkStorage.isDemo && adminDb) {
       var svc = adminDb.services.find(function (s) { return s.nome === 'Barba completa'; }) || adminDb.services[0];
       var pro = adminDb.pros.find(function (p) { return p.nome === 'Marina'; }) || adminDb.pros[0];
       if (svc && pro) {
@@ -51,7 +51,7 @@ var LojaDB = (function () {
   function getLoja() {
     var loja = null;
     try { loja = JSON.parse(ArkStorage.local.getItem(LOJA_KEY)) || null; } catch (e) { loja = null; }
-    if (!loja || !loja.disponibilidade || !Array.isArray(loja.solicitacoes)) {
+    if (!loja || !loja.disponibilidade || !Array.isArray(loja.solicitacoes)) { ArkStorage.assertFresh(LOJA_KEY);
       loja = novaLoja(getAdminDb());
       saveLoja(loja);
     }
@@ -72,6 +72,12 @@ var LojaDB = (function () {
 
   /* ---------- catálogo/agenda do painel (mesma chave do admin) ---------- */
   function seedAdminDb() {
+    if (!ArkStorage.isDemo) {
+      ArkStorage.assertFresh(ADMIN_KEY);
+      const inicial = {biz:{nome:'Meu negócio',logo:'MN',cor: '#92400e', tema: 'claro', logoImg: ''},services:[],pros:[],clients:[],appointments:[],caixa:[],fechamentos:[]};
+      saveAdminDb(inicial);
+      return inicial;
+    }
     var h = hojeISO();
     var db = {
       biz: { nome: 'Barbearia Corte & Estilo', logo: 'BC', cor: '#92400e', tema: 'claro', logoImg: '' },
@@ -252,6 +258,7 @@ var LojaDB = (function () {
   }
 
   function resetLoja() {
+    if (!ArkStorage.isDemo) throw new Error("Restauração da demonstração indisponível na instalação comercial");
     ArkStorage.local.removeItem(LOJA_KEY);
     return getLoja();
   }

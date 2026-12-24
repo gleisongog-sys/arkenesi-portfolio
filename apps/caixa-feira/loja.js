@@ -34,6 +34,9 @@ var LojaDB = (function () {
 
   /* ---------------- seed da demonstração ---------------- */
   function seed() {
+    if (!ArkStorage.isDemo) {
+      return {biz:{nome:'Meu negócio',logo:'MN',logoImg: '', cor: '#65a30d', tema: 'claro'},products:[],sales:[],cash:[],suppliers:[],clients:[],purchases:[],payables:[],receivables:[]};
+    }
     var hoje = hojeISO();
     var prod = function (nome, codigo, custo, preco, estoque, minimo, unidade, codigoBarras) {
       return { id: uid(), nome: nome, codigo: codigo, custo: custo, preco: preco, estoque: estoque, minimo: minimo, unidade: unidade, foto: '', codigoBarras: codigoBarras || '' };
@@ -131,7 +134,7 @@ var LojaDB = (function () {
     var db = null;
     try { db = JSON.parse(ArkStorage.local.getItem(ADMIN_KEY)) || null; } catch (e) { db = null; }
     db = normalizar(db);
-    if (!db) { db = seed(); saveAdminDb(db); }
+    if (!db) { ArkStorage.assertFresh(ADMIN_KEY); db = seed(); saveAdminDb(db); }
     return db;
   }
   function saveAdminDb(db) { ArkStorage.local.setItem(ADMIN_KEY, JSON.stringify(db)); }
@@ -145,6 +148,7 @@ var LojaDB = (function () {
      de um estado antigo/parcial — a restauração é uma escrita
      explícita da demonstração inteira. */
   function restaurarDemonstracao() {
+    if (!ArkStorage.isDemo) throw new Error("Restauração da demonstração indisponível na instalação comercial");
     var db = seed();
     saveAdminDb(db);
     return db;

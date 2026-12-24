@@ -26,7 +26,7 @@ function seed(){
   };
 }
 let db;
-function load(){ try{ db=JSON.parse(ArkStorage.local.getItem(KEY))||null; }catch(e){ db=null; } if(!db||!db.biz||!Array.isArray(db.items)){ db=seed(); save(); } if(!db.cart) db.cart={}; if(!Array.isArray(db.orders)) db.orders=[]; }
+function load(){ try{ db=JSON.parse(ArkStorage.local.getItem(KEY))||null; }catch(e){ db=null; } if(!db||!db.biz||!Array.isArray(db.items)){ if(!ArkStorage.isDemo){ db=LojaDB.getAdminDb(); } else { db=seed(); save(); } } if(!db.cart) db.cart={}; if(!Array.isArray(db.orders)) db.orders=[]; }
 function save(){ ArkStorage.local.setItem(KEY,JSON.stringify(db)); }
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
 
@@ -416,7 +416,7 @@ $('#fileRestore').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
   f.text().then(t=>{ try{ const bruto=JSON.parse(t); const novo=bruto.catalogo||bruto; if(!novo.biz||!Array.isArray(novo.items)||!Array.isArray(novo.orders)) throw 0; db=novo; if(!db.cart) db.cart={}; save(); if(bruto.loja&&Array.isArray(bruto.loja.pedidos)&&lojaOK()) LojaDB.saveLoja(bruto.loja); $('#pedTaxa').value=db.biz.taxa||0; renderTudo(); toast('Backup restaurado.'); }catch(_){ toast('Arquivo de backup inválido.'); } });
 });
-$('#btnReset').addEventListener('click',async ()=>{ if(await confirmarAcao('Apagar todos os dados e voltar à demonstração?', 'Apagar tudo')){ ArkStorage.local.removeItem(KEY); if(lojaOK()) LojaDB.resetLoja(); load(); $('#pedTaxa').value=db.biz.taxa; renderTudo(); toast('Demonstração restaurada.'); } });
+$('#btnReset').addEventListener('click',async ()=>{ if(!ArkStorage.isDemo) return; if(await confirmarAcao('Apagar todos os dados e voltar à demonstração?', 'Apagar tudo')){ ArkStorage.local.removeItem(KEY); if(lojaOK()) LojaDB.resetLoja(); load(); $('#pedTaxa').value=db.biz.taxa; renderTudo(); toast('Demonstração restaurada.'); } });
 
 /* Pedido novo na face pública (outra aba) aparece no painel sozinho. */
 window.addEventListener('storage',e=>{

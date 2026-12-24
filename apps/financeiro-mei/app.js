@@ -22,6 +22,9 @@ const CATS_RECEITA=['Salário','Freelance','Vendas','Investimentos','Outros'];
 const CATS_DESPESA=['Moradia','Mercado','Transporte','Lazer','Saúde','Contas','Educação','Outros'];
 
 function seed(){
+    if (!ArkStorage.isDemo) {
+      return {biz:{nome:'Meu MEI',logo:'MM',logoImg:null,cor:'#0f766e',tema:'claro'},lancamentos:[],contas:[],metas:[],orcamentos:[]};
+    }
   const ym=mesAtual(), h=hoje();
   const lancamentos=[];
   // Meses anteriores (para o comparativo de 6 meses ter histórico real)
@@ -82,7 +85,7 @@ function normalizarDb(){
     if(l.recorrenciaId===undefined) l.recorrenciaId=null;
   });
 }
-function load(){ try{ db=JSON.parse(ArkStorage.local.getItem(KEY))||null; }catch(e){ db=null; } if(!db||!db.biz||!Array.isArray(db.lancamentos)){ db=seed(); } normalizarDb(); save(); }
+function load(){ try{ db=JSON.parse(ArkStorage.local.getItem(KEY))||null; }catch(e){ db=null; } if(!db||!db.biz||!Array.isArray(db.lancamentos)){ ArkStorage.assertFresh(KEY); db=seed(); } normalizarDb(); save(); }
 function save(){ ArkStorage.local.setItem(KEY,JSON.stringify(db)); }
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
 
@@ -556,7 +559,7 @@ $('#fileRestore').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
   f.text().then(t=>{ try{ const novo=JSON.parse(t); if(!novo.biz||!Array.isArray(novo.lancamentos)||!Array.isArray(novo.contas)||!Array.isArray(novo.metas)) throw 0; db=novo; normalizarDb(); save(); mesResumo=mesAtual(); $('#filtroMes').value=mesAtual(); renderTudo(); toast('Backup restaurado.'); }catch(_){ toast('Arquivo de backup inválido.'); } });
 });
-$('#btnReset').addEventListener('click',async ()=>{ if(await confirmarAcao('Apagar todos os dados e voltar à demonstração?', 'Apagar tudo')){ ArkStorage.local.removeItem(KEY); load(); mesResumo=mesAtual(); $('#filtroMes').value=mesAtual(); renderTudo(); toast('Demonstração restaurada.'); } });
+$('#btnReset').addEventListener('click',async ()=>{ if(!ArkStorage.isDemo) return; if(await confirmarAcao('Apagar todos os dados e voltar à demonstração?', 'Apagar tudo')){ ArkStorage.local.removeItem(KEY); load(); mesResumo=mesAtual(); $('#filtroMes').value=mesAtual(); renderTudo(); toast('Demonstração restaurada.'); } });
 
 /* ------- API para testes ------- */
 window.FinAPI={getDB:()=>db,salvar:save,renderTudo,abrirAjuda,fecharAjuda,totaisDoMes,despesasPorCategoria,contasVencidas,proximosVencimentos,progressoMeta,marcarContaPaga,adicionarAporte,adicionarLancamento,adicionarConta,fluxoProjetado,ocorrenciasPendentes,lancarOcorrencia,definirOrcamento,usoOrcamento,statusOrcamento,comparativoMeses,gerarCSV,stepData,somaMeses,KEY};
