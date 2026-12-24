@@ -9,7 +9,7 @@ const esc = LojaDB.esc, fmtNum = LojaDB.fmtNum, fmtAssinado = LojaDB.fmtAssinado
 const SESSAO = 'arkenesi_veterinaria_paciente_id';
 
 let db = LojaDB.getDb();
-let pacienteId = sessionStorage.getItem(SESSAO) || '';
+let pacienteId = ArkStorage.session.getItem(SESSAO) || '';
 let metricaSel = '';
 
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
@@ -113,14 +113,14 @@ $('#formAcesso').addEventListener('submit', e => {
   }
   erro.hidden = true;
   pacienteId = p.id;
-  sessionStorage.setItem(SESSAO, pacienteId);
+  ArkStorage.session.setItem(SESSAO, pacienteId);
   db = LojaDB.getDb();
   renderPaciente();
   toast('Esta é a evolução de ' + p.nome.split(' ')[0] + '.');
 });
 $('#btnSair').addEventListener('click', () => {
   pacienteId = '';
-  sessionStorage.removeItem(SESSAO);
+  ArkStorage.session.removeItem(SESSAO);
   $('#alCodigo').value = '';
   renderPaciente();
 });
@@ -128,7 +128,7 @@ $('#alMetricaSel').addEventListener('change', e => { metricaSel = e.target.value
 
 /* Se o profissional lançar um registro no painel (outra aba), atualiza. */
 window.addEventListener('storage', e => {
-  if (e.key === LojaDB.KEY) { db = LojaDB.getDb(); aplicarBiz(); renderPaciente(); }
+  if (e.key === ArkStorage.key(LojaDB.KEY)) { db = LojaDB.getDb(); aplicarBiz(); renderPaciente(); }
 });
 if (window.matchMedia) {
   const mq = window.matchMedia('(prefers-color-scheme: dark)');

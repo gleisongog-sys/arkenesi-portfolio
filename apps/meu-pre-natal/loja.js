@@ -90,10 +90,10 @@ const LojaDB = (() => {
     return out;
   }
   function getDb() {
-    try { const raw = localStorage.getItem(KEY); if (raw) return normalizar(JSON.parse(raw)); } catch (_) {}
+    try { const raw = ArkStorage.local.getItem(KEY); if (raw) return normalizar(JSON.parse(raw)); } catch (_) {}
     const db = seed(); saveDb(db); return db;
   }
-  function saveDb(db) { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (_) {} }
+  function saveDb(db) { try { ArkStorage.local.setItem(KEY, JSON.stringify(db)); } catch (_) {} }
 
   function reduzirImagem(file, max, cb) {
     const url = URL.createObjectURL(file); const img = new Image();

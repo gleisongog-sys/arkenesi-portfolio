@@ -9,7 +9,7 @@ const esc = LojaDB.esc, fmtNum = LojaDB.fmtNum, fmtData = LojaDB.fmtData;
 const SESSAO = 'arkenesi_gestacional_gestante_id';
 
 let db = LojaDB.getDb();
-let gestanteId = sessionStorage.getItem(SESSAO) || '';
+let gestanteId = ArkStorage.session.getItem(SESSAO) || '';
 
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
 
@@ -82,21 +82,21 @@ $('#formAcesso').addEventListener('submit', e => {
   }
   erro.hidden = true;
   gestanteId = g.id;
-  sessionStorage.setItem(SESSAO, gestanteId);
+  ArkStorage.session.setItem(SESSAO, gestanteId);
   db = LojaDB.getDb();
   renderGestante();
   toast('Olá, ' + g.nome.split(' ')[0] + '! Esta é a sua gestação.');
 });
 $('#btnSair').addEventListener('click', () => {
   gestanteId = '';
-  sessionStorage.removeItem(SESSAO);
+  ArkStorage.session.removeItem(SESSAO);
   $('#geCodigo').value = '';
   renderGestante();
 });
 
 /* Se o profissional lançar uma consulta no painel (outra aba), atualiza. */
 window.addEventListener('storage', e => {
-  if (e.key === LojaDB.KEY) { db = LojaDB.getDb(); aplicarBiz(); renderGestante(); }
+  if (e.key === ArkStorage.key(LojaDB.KEY)) { db = LojaDB.getDb(); aplicarBiz(); renderGestante(); }
 });
 if (window.matchMedia) {
   const mq = window.matchMedia('(prefers-color-scheme: dark)');

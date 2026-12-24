@@ -113,11 +113,11 @@ var LojaDB = (function () {
   }
   function getDb() {
     var db = null;
-    try { db = JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { db = null; }
+    try { db = JSON.parse(ArkStorage.local.getItem(KEY)) || null; } catch (e) { db = null; }
     if (!db || !db.biz || !Array.isArray(db.gestantes)) { db = seedDemo(); saveDb(db); return db; }
     return normalizar(db);
   }
-  function saveDb(db) { localStorage.setItem(KEY, JSON.stringify(db)); }
+  function saveDb(db) { ArkStorage.local.setItem(KEY, JSON.stringify(db)); }
 
   /* ---------- consultas ---------- */
   function gestante(db, id) { return (db.gestantes || []).find(function (g) { return g.id === id; }) || null; }

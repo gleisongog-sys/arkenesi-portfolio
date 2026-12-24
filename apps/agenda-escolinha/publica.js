@@ -130,7 +130,7 @@ $('#btnOutra').addEventListener('click', () => {
 
 /* Se o painel confirmar/recusar em outra aba, a grade se atualiza sozinha. */
 window.addEventListener('storage', e => {
-  if (e.key === LojaDB.LOJA_KEY || e.key === LojaDB.ADMIN_KEY) {
+  if (e.key === ArkStorage.key(LojaDB.LOJA_KEY) || e.key === ArkStorage.key(LojaDB.ADMIN_KEY)) {
     adm = LojaDB.getAdminDb();
     if (sel.hora && !LojaDB.horariosLivres(sel.data, sel.serviceId, sel.proId).includes(sel.hora)) sel.hora = null;
     renderTudo();

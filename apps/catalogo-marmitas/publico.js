@@ -16,8 +16,8 @@ let tipo = 'entrega';
 
 /* ---------- carrinho (deste aparelho) ---------- */
 let cart = { itens: {}, obs: {} };
-try { const c = JSON.parse(localStorage.getItem(CART_KEY)); if (c && c.itens) cart = { itens: c.itens || {}, obs: c.obs || {} }; } catch (e) { /* carrinho novo */ }
-function saveCart() { localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+try { const c = JSON.parse(ArkStorage.local.getItem(CART_KEY)); if (c && c.itens) cart = { itens: c.itens || {}, obs: c.obs || {} }; } catch (e) { /* carrinho novo */ }
+function saveCart() { ArkStorage.local.setItem(CART_KEY, JSON.stringify(cart)); }
 const item = id => adm.items.find(i => i.id === id);
 function cartEntries() { return Object.keys(cart.itens).map(id => ({ item: item(id), qtd: cart.itens[id], obs: cart.obs[id] || '' })).filter(e => e.item && e.qtd > 0); }
 function cartCount() { return cartEntries().reduce((s, e) => s + e.qtd, 0); }
@@ -119,12 +119,12 @@ function aplicarTipo() {
 /* ---------- cadastro salvo neste aparelho ---------- */
 function carregarCliente() {
   try {
-    const c = JSON.parse(localStorage.getItem(CLIENTE_KEY));
+    const c = JSON.parse(ArkStorage.local.getItem(CLIENTE_KEY));
     if (c) { $('#pedNome').value = c.nome || ''; $('#pedEndereco').value = c.endereco || ''; $('#pedFone').value = c.whatsapp || ''; }
   } catch (e) { /* primeiro pedido */ }
 }
 function salvarCliente() {
-  localStorage.setItem(CLIENTE_KEY, JSON.stringify({ nome: $('#pedNome').value.trim(), endereco: $('#pedEndereco').value.trim(), whatsapp: $('#pedFone').value.replace(/\D/g, '') }));
+  ArkStorage.local.setItem(CLIENTE_KEY, JSON.stringify({ nome: $('#pedNome').value.trim(), endereco: $('#pedEndereco').value.trim(), whatsapp: $('#pedFone').value.replace(/\D/g, '') }));
 }
 
 /* ---------- início ---------- */
@@ -169,7 +169,7 @@ $('#btnOutroPedido').addEventListener('click', () => {
 
 /* Se a loja atualizar o catálogo em outra aba, esta página acompanha. */
 window.addEventListener('storage', e => {
-  if (e.key === LojaDB.ADMIN_KEY) { adm = LojaDB.getAdminDb(); aplicarBiz(); renderCardapio(); renderPedido(); }
+  if (e.key === ArkStorage.key(LojaDB.ADMIN_KEY)) { adm = LojaDB.getAdminDb(); aplicarBiz(); renderCardapio(); renderPedido(); }
 });
 if (window.matchMedia) {
   const mq = window.matchMedia('(prefers-color-scheme: dark)');

@@ -9,7 +9,7 @@ const esc = LojaDB.esc, fmtNum = LojaDB.fmtNum, fmtAssinado = LojaDB.fmtAssinado
 const SESSAO = 'arkenesi_academia_aluno_id';
 
 let db = LojaDB.getDb();
-let alunoId = sessionStorage.getItem(SESSAO) || '';
+let alunoId = ArkStorage.session.getItem(SESSAO) || '';
 let metricaSel = '';
 
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
@@ -113,14 +113,14 @@ $('#formAcesso').addEventListener('submit', e => {
   }
   erro.hidden = true;
   alunoId = p.id;
-  sessionStorage.setItem(SESSAO, alunoId);
+  ArkStorage.session.setItem(SESSAO, alunoId);
   db = LojaDB.getDb();
   renderAluno();
   toast('Olá, ' + p.nome.split(' ')[0] + '! Esta é a sua evolução.');
 });
 $('#btnSair').addEventListener('click', () => {
   alunoId = '';
-  sessionStorage.removeItem(SESSAO);
+  ArkStorage.session.removeItem(SESSAO);
   $('#alCodigo').value = '';
   renderAluno();
 });
@@ -128,7 +128,7 @@ $('#alMetricaSel').addEventListener('change', e => { metricaSel = e.target.value
 
 /* Se o profissional lançar um registro no painel (outra aba), atualiza. */
 window.addEventListener('storage', e => {
-  if (e.key === LojaDB.KEY) { db = LojaDB.getDb(); aplicarBiz(); renderAluno(); }
+  if (e.key === ArkStorage.key(LojaDB.KEY)) { db = LojaDB.getDb(); aplicarBiz(); renderAluno(); }
 });
 if (window.matchMedia) {
   const mq = window.matchMedia('(prefers-color-scheme: dark)');

@@ -262,7 +262,7 @@ $('#swatches').querySelectorAll('button').forEach(b => b.addEventListener('click
 $('#formBiz').addEventListener('submit', e => { e.preventDefault(); db.biz.nome = $('#bizNomeInput').value.trim() || db.biz.nome; db.biz.cor = $('#bizCorInput').value; save(); aplicarBiz(); toast('Personalização salva.'); });
 $('#btnBackup').addEventListener('click', () => { const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'meu-pre-natal-backup.json'; a.click(); URL.revokeObjectURL(a.href); toast('Backup exportado.'); });
 $('#fileRestore').addEventListener('change', e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { const novo = JSON.parse(t); if (!novo.perfil || !Array.isArray(novo.consultas)) throw 0; db = LojaDB.normalizar(novo); save(); renderTudo(); toast('Backup restaurado.'); } catch (_) { toast('Arquivo de backup inválido.'); } }); });
-$('#btnReset').addEventListener('click', async () => { if (await confirmarAcao('Apagar todos os dados e voltar à demonstração?', 'Apagar tudo')) { localStorage.removeItem(LojaDB.KEY); db = LojaDB.getDb(); renderTudo(); toast('Demonstração restaurada.'); } });
+$('#btnReset').addEventListener('click', async () => { if (await confirmarAcao('Apagar todos os dados e voltar à demonstração?', 'Apagar tudo')) { ArkStorage.local.removeItem(LojaDB.KEY); db = LojaDB.getDb(); renderTudo(); toast('Demonstração restaurada.'); } });
 
 /* ------- Tema ------- */
 function normalizarTema() { if (db && db.biz && !['auto', 'claro', 'escuro'].includes(db.biz.tema)) db.biz.tema = 'claro'; }

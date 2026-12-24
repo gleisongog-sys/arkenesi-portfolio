@@ -129,12 +129,12 @@ var LojaDB = (function () {
   }
   function getAdminDb() {
     var db = null;
-    try { db = JSON.parse(localStorage.getItem(ADMIN_KEY)) || null; } catch (e) { db = null; }
+    try { db = JSON.parse(ArkStorage.local.getItem(ADMIN_KEY)) || null; } catch (e) { db = null; }
     db = normalizar(db);
     if (!db) { db = seed(); saveAdminDb(db); }
     return db;
   }
-  function saveAdminDb(db) { localStorage.setItem(ADMIN_KEY, JSON.stringify(db)); }
+  function saveAdminDb(db) { ArkStorage.local.setItem(ADMIN_KEY, JSON.stringify(db)); }
 
   /* ---------------- restaurar demonstração ----------------
      O reset do painel usa ESTE caminho — e só ele: grava a

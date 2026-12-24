@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script src="storage-scope.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111827">
@@ -16,7 +17,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<script>try{var _d=JSON.parse(localStorage.getItem('arkenesi_corretor_v1'));var _t=_d&&_d.biz&&_d.biz.tema;document.documentElement.setAttribute('data-tema',_t==='escuro'?'escuro':_t==='claro'?'claro':(_t==='auto'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'):'claro'));}catch(_){}</script>
+<script>try{var _d=JSON.parse(ArkStorage.local.getItem('arkenesi_corretor_v1'));var _t=_d&&_d.biz&&_d.biz.tema;document.documentElement.setAttribute('data-tema',_t==='escuro'?'escuro':_t==='claro'?'claro':(_t==='auto'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'):'claro'));}catch(_){}</script>
 </head>
 <body>
 <header class="topo">

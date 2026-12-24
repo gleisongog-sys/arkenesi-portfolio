@@ -57,10 +57,10 @@ const LojaDB = (() => {
   }
 
   function carregar() {
-    try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.perfil) return d; } catch (e) {}
-    const s = semente(); localStorage.setItem(KEY, JSON.stringify(s)); return s;
+    try { const d = JSON.parse(ArkStorage.local.getItem(KEY)); if (d && d.perfil) return d; } catch (e) {}
+    const s = semente(); ArkStorage.local.setItem(KEY, JSON.stringify(s)); return s;
   }
-  function salvar(db) { localStorage.setItem(KEY, JSON.stringify(db)); }
+  function salvar(db) { ArkStorage.local.setItem(KEY, JSON.stringify(db)); }
 
   const pesoAtual = db => db.pesos.length ? db.pesos[db.pesos.length - 1].kg : db.perfil.pesoInicial;
   const progresso = db => {

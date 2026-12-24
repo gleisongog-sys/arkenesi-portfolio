@@ -71,9 +71,9 @@
 
   if (LIC_MODO === 'demo') {
     try {
-      if (!sessionStorage.getItem('arkDemoSessao')) {
-        for (var i = 0; i < LIC_CHAVES.length; i++) localStorage.removeItem(LIC_CHAVES[i]);
-        sessionStorage.setItem('arkDemoSessao', '1');
+      if (!ArkStorage.session.getItem('arkDemoSessao')) {
+        for (var i = 0; i < LIC_CHAVES.length; i++) ArkStorage.local.removeItem(LIC_CHAVES[i]);
+        ArkStorage.session.setItem('arkDemoSessao', '1');
       }
     } catch (e) { /* sem armazenamento: a demonstração segue com os dados de exemplo */ }
     document.addEventListener('DOMContentLoaded', function () {
@@ -115,7 +115,7 @@
   }
 
   var salvo = null;
-  try { salvo = localStorage.getItem(LIC_KEY); } catch (e) { }
+  try { salvo = ArkStorage.local.getItem(LIC_KEY); } catch (e) { }
   verificarCodigo(salvo || '').then(function (payload) {
     if (payload) { liberar(payload); return; }
     var btn = document.getElementById('licAtivar');
@@ -129,7 +129,7 @@
         btn.textContent = 'Ativar';
         btn.disabled = false;
         if (!p) { erro.style.display = 'block'; return; }
-        try { localStorage.setItem(LIC_KEY, String(campo.value).replace(/\s+/g, '')); } catch (e) { }
+        try { ArkStorage.local.setItem(LIC_KEY, String(campo.value).replace(/\s+/g, '')); } catch (e) { }
         liberar(p);
       });
     });

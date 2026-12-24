@@ -101,7 +101,7 @@ var LojaDB = (function () {
   }
   function getDb() {
     var db = null;
-    try { db = JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { db = null; }
+    try { db = JSON.parse(ArkStorage.local.getItem(KEY)) || null; } catch (e) { db = null; }
     if (!db || !db.biz || !Array.isArray(db.people) || !Array.isArray(db.records) || !Array.isArray(db.metrics)) {
       db = seedDemo();
       saveDb(db);
@@ -109,7 +109,7 @@ var LojaDB = (function () {
     }
     return normalizar(db);
   }
-  function saveDb(db) { localStorage.setItem(KEY, JSON.stringify(db)); }
+  function saveDb(db) { ArkStorage.local.setItem(KEY, JSON.stringify(db)); }
 
   /* ---------- consultas ---------- */
   function pessoa(db, id) { return (db.people || []).find(function (p) { return p.id === id; }) || null; }

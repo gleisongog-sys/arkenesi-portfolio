@@ -50,14 +50,14 @@ var LojaDB = (function () {
   }
   function getLoja() {
     var loja = null;
-    try { loja = JSON.parse(localStorage.getItem(LOJA_KEY)) || null; } catch (e) { loja = null; }
+    try { loja = JSON.parse(ArkStorage.local.getItem(LOJA_KEY)) || null; } catch (e) { loja = null; }
     if (!loja || !loja.disponibilidade || !Array.isArray(loja.solicitacoes)) {
       loja = novaLoja(getAdminDb());
       saveLoja(loja);
     }
     return loja;
   }
-  function saveLoja(loja) { localStorage.setItem(LOJA_KEY, JSON.stringify(loja)); }
+  function saveLoja(loja) { ArkStorage.local.setItem(LOJA_KEY, JSON.stringify(loja)); }
   function setDisponibilidade(disp) {
     var loja = getLoja();
     loja.disponibilidade = {
@@ -124,11 +124,11 @@ var LojaDB = (function () {
   }
   function getAdminDb() {
     var db = null;
-    try { db = JSON.parse(localStorage.getItem(ADMIN_KEY)) || null; } catch (e) { db = null; }
+    try { db = JSON.parse(ArkStorage.local.getItem(ADMIN_KEY)) || null; } catch (e) { db = null; }
     if (!db || !db.biz) db = seedAdminDb();
     return db;
   }
-  function saveAdminDb(db) { localStorage.setItem(ADMIN_KEY, JSON.stringify(db)); }
+  function saveAdminDb(db) { ArkStorage.local.setItem(ADMIN_KEY, JSON.stringify(db)); }
 
   /* ---------- disponibilidade pública ---------- */
   function bloqueiosDoDia(adm, loja, dataISO, proId) {
@@ -252,7 +252,7 @@ var LojaDB = (function () {
   }
 
   function resetLoja() {
-    localStorage.removeItem(LOJA_KEY);
+    ArkStorage.local.removeItem(LOJA_KEY);
     return getLoja();
   }
 

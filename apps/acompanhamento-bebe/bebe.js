@@ -9,7 +9,7 @@ const esc = LojaDB.esc, fmtNum = LojaDB.fmtNum, fmtData = LojaDB.fmtData;
 const SESSAO = 'arkenesi_bebe_familia_id';
 
 let db = LojaDB.getDb();
-let bebeId = sessionStorage.getItem(SESSAO) || '';
+let bebeId = ArkStorage.session.getItem(SESSAO) || '';
 
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
 
@@ -82,21 +82,21 @@ $('#formAcesso').addEventListener('submit', e => {
   }
   erro.hidden = true;
   bebeId = g.id;
-  sessionStorage.setItem(SESSAO, bebeId);
+  ArkStorage.session.setItem(SESSAO, bebeId);
   db = LojaDB.getDb();
   renderBebe();
   toast('Olá! Este é o primeiro ano do(a) ' + g.nome.split(' ')[0] + '.');
 });
 $('#btnSair').addEventListener('click', () => {
   bebeId = '';
-  sessionStorage.removeItem(SESSAO);
+  ArkStorage.session.removeItem(SESSAO);
   $('#geCodigo').value = '';
   renderBebe();
 });
 
 /* Se o profissional lançar uma consulta no painel (outra aba), atualiza. */
 window.addEventListener('storage', e => {
-  if (e.key === LojaDB.KEY) { db = LojaDB.getDb(); aplicarBiz(); renderBebe(); }
+  if (e.key === ArkStorage.key(LojaDB.KEY)) { db = LojaDB.getDb(); aplicarBiz(); renderBebe(); }
 });
 if (window.matchMedia) {
   const mq = window.matchMedia('(prefers-color-scheme: dark)');

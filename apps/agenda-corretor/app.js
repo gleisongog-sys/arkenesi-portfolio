@@ -51,8 +51,8 @@ function montarSeedAgendamentos(db){
   return db;
 }
 let db;
-function load(){ try{ db=JSON.parse(localStorage.getItem(KEY))||null; }catch(e){ db=null; } if(!db||!db.biz){ db=montarSeedAgendamentos(seed()); save(); } normalizarCaixa(); }
-function save(){ localStorage.setItem(KEY,JSON.stringify(db)); }
+function load(){ try{ db=JSON.parse(ArkStorage.local.getItem(KEY))||null; }catch(e){ db=null; } if(!db||!db.biz){ db=montarSeedAgendamentos(seed()); save(); } normalizarCaixa(); }
+function save(){ ArkStorage.local.setItem(KEY,JSON.stringify(db)); }
 /* Caixa: garante as coleções em bases antigas (pré-módulo) e, só nesse
    caso legado, lança no caixa os atendimentos já concluídos sem registro
    de pagamento, para o histórico não nascer furado. */
@@ -217,8 +217,8 @@ $('#btnSalvarDisp').addEventListener('click',()=>{
 
 /* Atualiza sozinho quando a página pública grava uma solicitação em outra aba */
 window.addEventListener('storage',e=>{
-  if(e.key===LojaDB.LOJA_KEY){ renderPedidos(); toast('🔔 Nova solicitação na agenda pública.'); }
-  if(e.key===LojaDB.ADMIN_KEY){ load(); renderTudo(); }
+  if(e.key===ArkStorage.key(LojaDB.LOJA_KEY)){ renderPedidos(); toast('🔔 Nova solicitação na agenda pública.'); }
+  if(e.key===ArkStorage.key(LojaDB.ADMIN_KEY)){ load(); renderTudo(); }
 });
 
 /* ------- Agendamento ------- */
@@ -505,7 +505,7 @@ $('#fileRestore').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
   f.text().then(t=>{ try{ const bruto=JSON.parse(t); const novo=bruto.agenda||bruto; if(!novo.biz||!Array.isArray(novo.clients)) throw 0; db=novo; normalizarCaixa(); save(); if(bruto.loja&&bruto.loja.disponibilidade) LojaDB.saveLoja(bruto.loja); renderTudo(); toast('Backup restaurado.'); }catch(_){ toast('Arquivo de backup inválido.'); } });
 });
-$('#btnReset').addEventListener('click',async ()=>{ if(await confirmarAcao('Apagar todos os dados e voltar à demonstração?', 'Apagar tudo')){ logoTemp=undefined; localStorage.removeItem(KEY); LojaDB.resetLoja(); load(); $('#dataAgenda').value=hoje(); renderTudo(); toast('Demonstração restaurada.'); } });
+$('#btnReset').addEventListener('click',async ()=>{ if(await confirmarAcao('Apagar todos os dados e voltar à demonstração?', 'Apagar tudo')){ logoTemp=undefined; ArkStorage.local.removeItem(KEY); LojaDB.resetLoja(); load(); $('#dataAgenda').value=hoje(); renderTudo(); toast('Demonstração restaurada.'); } });
 
 /* ------- Início ------- */
 load();

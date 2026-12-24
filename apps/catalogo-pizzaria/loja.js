@@ -49,13 +49,13 @@ var LojaDB = (function () {
   }
   function getAdminDb() {
     var db = null;
-    try { db = JSON.parse(localStorage.getItem(ADMIN_KEY)) || null; } catch (e) { db = null; }
+    try { db = JSON.parse(ArkStorage.local.getItem(ADMIN_KEY)) || null; } catch (e) { db = null; }
     if (!db || !db.biz || !Array.isArray(db.items)) db = seedAdminDb();
     if (!db.cart) db.cart = {};
     if (!Array.isArray(db.orders)) db.orders = [];
     return db;
   }
-  function saveAdminDb(db) { localStorage.setItem(ADMIN_KEY, JSON.stringify(db)); }
+  function saveAdminDb(db) { ArkStorage.local.setItem(ADMIN_KEY, JSON.stringify(db)); }
 
   /* ---------- estado da loja (pedidos públicos + clientes) ---------- */
   function novaLoja(adm) {
@@ -91,14 +91,14 @@ var LojaDB = (function () {
   }
   function getLoja() {
     var loja = null;
-    try { loja = JSON.parse(localStorage.getItem(LOJA_KEY)) || null; } catch (e) { loja = null; }
+    try { loja = JSON.parse(ArkStorage.local.getItem(LOJA_KEY)) || null; } catch (e) { loja = null; }
     if (!loja || !Array.isArray(loja.pedidos) || !Array.isArray(loja.clientes)) {
       loja = novaLoja(getAdminDb());
       saveLoja(loja);
     }
     return loja;
   }
-  function saveLoja(loja) { localStorage.setItem(LOJA_KEY, JSON.stringify(loja)); }
+  function saveLoja(loja) { ArkStorage.local.setItem(LOJA_KEY, JSON.stringify(loja)); }
 
   /* ---------- cliente (cadastro simples, reaproveitado nos pedidos) ---------- */
   function upsertCliente(dados) {
@@ -205,7 +205,7 @@ var LojaDB = (function () {
   }
 
   function resetLoja() {
-    localStorage.removeItem(LOJA_KEY);
+    ArkStorage.local.removeItem(LOJA_KEY);
     return getLoja();
   }
 
