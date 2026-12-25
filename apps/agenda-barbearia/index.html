@@ -42,6 +42,7 @@
   </div>
   <nav class="menu-lateral-nav" aria-label="Menu principal">
     <button type="button" class="menu-item" id="menuGuia">Guia</button>
+    <button type="button" class="menu-item" id="menuPublica">Agenda pública</button>
     <button type="button" class="menu-item" id="menuAjustes">Ajustes</button>
   </nav>
 </aside>
@@ -119,7 +120,7 @@
       <ol class="passos">
         <li><strong>Personalize o seu negócio</strong> — em Ajustes, no menu ☰, coloque o nome da sua barbearia (ou do seu negócio), escolha a cor do app e adicione a sua logomarca, escolhendo a imagem nos arquivos do aparelho. É essa cara que seus clientes veem na página pública.</li>
         <li><strong>Cadastre seus serviços e profissionais</strong> — na aba Serviços, toque em "+ Novo serviço" e informe nome, duração e preço de cada um; depois cadastre quem atende em "+ Novo profissional".</li>
-        <li><strong>Configure os dias e horários da agenda pública</strong> — em Ajustes, na parte "Agenda pública", marque os dias em que você atende, o horário de abertura e fechamento e o intervalo entre um horário e outro.</li>
+        <li><strong>Configure os dias e horários da agenda pública</strong> — em Agenda pública, no menu ☰, marque os dias em que você atende, o horário de abertura e fechamento e o intervalo entre um horário e outro.</li>
         <li><strong>Compartilhe o link da sua agenda pública</strong> — é por ela que os clientes pedem horário sozinhos. Mande o link no WhatsApp, coloque na bio do Instagram e peça para os clientes salvarem nos favoritos.</li>
         <li><strong>Acompanhe os Pedidos e receba pelo Caixa</strong> — quando um pedido chegar, confirme ou recuse na aba Pedidos. Depois do atendimento, toque em "Concluir e receber" na agenda: o valor entra no Caixa automaticamente.</li>
       </ol>
@@ -132,7 +133,8 @@
       <p><strong>Caixa</strong> — o dinheiro do negócio: o que entrou dos atendimentos, despesas e outros lançamentos, com totais por forma de pagamento (Pix, dinheiro, cartão). No fim do dia, use o "Fechamento do dia" para conferir e guardar o resumo.</p>
       <p><strong>Clientes</strong> — a ficha de cada cliente: nome, WhatsApp, aniversário e observações (preferências, alergias, o que ela gosta). Toque em "+ Cliente" para cadastrar.</p>
       <p><strong>Serviços</strong> — o que você oferece (com duração e preço) e quem atende. São esses serviços que o cliente escolhe na página pública.</p>
-      <p><strong>Ajustes</strong> — nome, cor e logomarca do negócio, os dias e horários da agenda pública, a aparência (claro ou escuro) e o backup dos seus dados.</p>
+      <p><strong>Agenda pública</strong> — no menu ☰, defina os dias e horários de atendimento e abra a página de agendamento.</p>
+      <p><strong>Ajustes</strong> — nome, cor e logomarca do negócio, a aparência (claro ou escuro) e o backup dos seus dados.</p>
     </div>
 
     <h2 class="titulo-view">Como o cliente agenda sozinho</h2>
@@ -154,27 +156,9 @@
     </div>
   </section>
 
-  <!-- AJUSTES -->
-  <section class="view" id="view-ajustes">
-    <h2 class="titulo-view">Personalizar o app</h2>
-    <form id="formBiz" class="card form">
-      <label>Nome do negócio <input id="bizNomeInput" required></label>
-      <label>Iniciais da logo (1-2 letras) <input id="bizLogoInput" maxlength="2"></label>
-      <label>Cor principal <input type="color" id="bizCorInput"></label>
-      <div class="swatches" id="swatches"></div>
-      <div class="logo-campo">
-        <span class="rotulo-campo">Logomarca do estabelecimento</span>
-        <div class="logo-editor">
-          <div class="logo logo-preview" id="logoPreview">BC</div>
-          <div class="logo-acoes">
-            <label class="btn ghost filelabel"><span id="logoFileTxt">Adicionar logomarca</span><input type="file" id="bizLogoFile" accept="image/*" hidden></label>
-            <button type="button" class="btn ghost perigo" id="btnRemoverLogo" hidden>Remover</button>
-          </div>
-        </div>
-        <p class="muted">Escolha a imagem nos arquivos do aparelho. Ela aparece no topo do app e na sua agenda pública, junto do nome do negócio.</p>
-      </div>
-      <button class="btn bloco" type="submit">Salvar personalização</button>
-    </form>
+  <!-- AGENDA PÚBLICA -->
+  <section class="view" id="view-publica">
+    <button class="btn ghost" type="button" id="btnVoltarPublica">‹ Voltar</button>
     <h2 class="titulo-view">Agenda pública</h2>
     <div class="card stack">
       <p class="muted">É pela página pública que seus clientes pedem horários sozinhos. Defina aqui os dias e horários em que você atende — é essa grade que a página mostra como disponível.</p>
@@ -206,6 +190,29 @@
       <button class="btn bloco" id="btnSalvarDisp" type="button">Salvar disponibilidade</button>
       <a class="btn bloco ghost" href="agenda-publica.html" target="_blank" rel="noopener">Abrir minha agenda pública</a>
     </div>
+  </section>
+
+  <!-- AJUSTES -->
+  <section class="view" id="view-ajustes">
+    <h2 class="titulo-view">Personalizar o app</h2>
+    <form id="formBiz" class="card form">
+      <label>Nome do negócio <input id="bizNomeInput" required></label>
+      <label>Iniciais da logo (1-2 letras) <input id="bizLogoInput" maxlength="2"></label>
+      <label>Cor principal <input type="color" id="bizCorInput"></label>
+      <div class="swatches" id="swatches"></div>
+      <div class="logo-campo">
+        <span class="rotulo-campo">Logomarca do estabelecimento</span>
+        <div class="logo-editor">
+          <div class="logo logo-preview" id="logoPreview">BC</div>
+          <div class="logo-acoes">
+            <label class="btn ghost filelabel"><span id="logoFileTxt">Adicionar logomarca</span><input type="file" id="bizLogoFile" accept="image/*" hidden></label>
+            <button type="button" class="btn ghost perigo" id="btnRemoverLogo" hidden>Remover</button>
+          </div>
+        </div>
+        <p class="muted">Escolha a imagem nos arquivos do aparelho. Ela aparece no topo do app e na sua agenda pública, junto do nome do negócio.</p>
+      </div>
+      <button class="btn bloco" type="submit">Salvar personalização</button>
+    </form>
     <h2 class="titulo-view">Aparência</h2>
     <div class="card">
       <div class="seg seg-tema" id="segTema">

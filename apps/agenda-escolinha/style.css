@@ -59,7 +59,7 @@ dialog h3{font-size:18px}
 .linha-flex{display:flex;justify-content:space-between;align-items:center;gap:10px}
 
 /* ===== Ajustes: pilha limpa, sem sobreposicao (padrao 16px/12px) ===== */
-#view-ajustes .card{padding:16px}
+#view-ajustes .card,#view-publica .card{padding:16px}
 #view-ajustes .form{gap:12px}
 #view-ajustes .form .btn.bloco{margin-top:0}
 .stack{display:flex;flex-direction:column;gap:12px}
@@ -349,7 +349,7 @@ body.menu-aberto{overflow:hidden}
 .btn{font-size:15px;padding:12px 15px}
 .badge{font-size:10.5px;font-weight:600;padding:2px 8px}
 .card{padding:12px 13px}
-#view-ajustes .card{padding:14px}
+#view-ajustes .card,#view-publica .card{padding:14px}
 dialog{border-radius:20px;padding:18px;box-shadow:0 20px 48px -18px rgba(0,0,0,.4)}
 dialog h3{font-size:16px;font-weight:700}
 input,select,textarea{padding-top:12px;padding-bottom:12px}

@@ -358,19 +358,21 @@ function irPara(view){
 document.querySelectorAll('.tabbar button').forEach(b=>b.addEventListener('click',()=>irPara(b.dataset.view)));
 $('#btnIrPedido').addEventListener('click',()=>irPara('pedido'));
 $('#btnVerPedidoTopo').addEventListener('click',()=>irPara('pedido'));
-/* ------- Menu superior (☰): gaveta lateral com Guia e Ajustes ------- */
+/* ------- Menu superior (☰): gaveta lateral com Guia, página pública e Ajustes ------- */
 const menuTopoEl=$('#menuTopo'),menuOverlayEl=$('#menuOverlay'),btnMenuEl=$('#btnMenuTopo'),btnFecharMenuEl=$('#btnFecharMenu');
 let menuTimer;
 function abrirMenu(){ clearTimeout(menuTimer); menuOverlayEl.hidden=false; menuTopoEl.hidden=false; btnMenuEl.setAttribute('aria-expanded','true'); document.body.classList.add('menu-aberto'); requestAnimationFrame(()=>requestAnimationFrame(()=>{ menuOverlayEl.classList.add('aberto'); menuTopoEl.classList.add('aberto'); })); }
 function fecharMenu(){ if(menuTopoEl.hidden) return; menuOverlayEl.classList.remove('aberto'); menuTopoEl.classList.remove('aberto'); btnMenuEl.setAttribute('aria-expanded','false'); document.body.classList.remove('menu-aberto'); clearTimeout(menuTimer); menuTimer=setTimeout(()=>{ menuOverlayEl.hidden=true; menuTopoEl.hidden=true; },260); }
-let viewAnterior='cardapio';
+let viewAnterior='cardapio', viewAnteriorPublica='cardapio';
 function abrirGuia(){ const atual=document.querySelector('.view.ativa'); if(atual&&atual.id!=='view-guia') viewAnterior=atual.id.replace('view-',''); irPara('guia'); }
 btnMenuEl.addEventListener('click',e=>{ e.stopPropagation(); if(menuTopoEl.classList.contains('aberto')) fecharMenu(); else abrirMenu(); });
 menuOverlayEl.addEventListener('click',fecharMenu);
 btnFecharMenuEl.addEventListener('click',fecharMenu);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') fecharMenu(); });
 $('#menuGuia').addEventListener('click',()=>{ fecharMenu(); abrirGuia(); });
+$('#menuPublica').addEventListener('click',()=>{ fecharMenu(); const atual=document.querySelector('.view.ativa'); if(atual&&atual.id!=='view-publica'&&!(atual.id==='view-guia'&&viewAnterior==='publica')) viewAnteriorPublica=atual.id.replace('view-',''); irPara('publica'); });
 $('#menuAjustes').addEventListener('click',()=>{ fecharMenu(); irPara('ajustes'); });
+$('#btnVoltarPublica').addEventListener('click',()=>irPara(viewAnteriorPublica));
 $('#btnVoltarGuia').addEventListener('click',()=>irPara(viewAnterior));
 $('#buscaItem').addEventListener('input',renderCardapio);
 $('#pedTaxa').addEventListener('input',renderPedido);

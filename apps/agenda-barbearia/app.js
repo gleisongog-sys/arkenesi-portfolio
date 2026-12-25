@@ -413,20 +413,22 @@ document.querySelectorAll('.tabbar button').forEach(b=>b.addEventListener('click
   window.scrollTo({top:0});
 }));
 $('#btnNovoTopo').addEventListener('click',()=>abrirAgendamento(null));
-/* ------- Menu superior (☰): gaveta lateral com Guia e Ajustes ------- */
+/* ------- Menu superior (☰): gaveta lateral com Guia, página pública e Ajustes ------- */
 const menuTopoEl=$('#menuTopo'),menuOverlayEl=$('#menuOverlay'),btnMenuEl=$('#btnMenuTopo'),btnFecharMenuEl=$('#btnFecharMenu');
 let menuTimer;
 function abrirMenu(){ clearTimeout(menuTimer); menuOverlayEl.hidden=false; menuTopoEl.hidden=false; btnMenuEl.setAttribute('aria-expanded','true'); document.body.classList.add('menu-aberto'); requestAnimationFrame(()=>requestAnimationFrame(()=>{ menuOverlayEl.classList.add('aberto'); menuTopoEl.classList.add('aberto'); })); }
 function fecharMenu(){ if(menuTopoEl.hidden) return; menuOverlayEl.classList.remove('aberto'); menuTopoEl.classList.remove('aberto'); btnMenuEl.setAttribute('aria-expanded','false'); document.body.classList.remove('menu-aberto'); clearTimeout(menuTimer); menuTimer=setTimeout(()=>{ menuOverlayEl.hidden=true; menuTopoEl.hidden=true; },260); }
 function ativarView(nome){ document.querySelectorAll('.tabbar button').forEach(x=>x.classList.toggle('ativa',x.dataset.view===nome)); document.querySelectorAll('.view').forEach(v=>v.classList.toggle('ativa',v.id==='view-'+nome)); window.scrollTo({top:0}); }
-let viewAnterior='agenda';
+let viewAnterior='agenda', viewAnteriorPublica='agenda';
 function abrirGuia(){ const atual=document.querySelector('.view.ativa'); if(atual&&atual.id!=='view-guia') viewAnterior=atual.id.replace('view-',''); ativarView('guia'); }
 btnMenuEl.addEventListener('click',e=>{ e.stopPropagation(); if(menuTopoEl.classList.contains('aberto')) fecharMenu(); else abrirMenu(); });
 menuOverlayEl.addEventListener('click',fecharMenu);
 btnFecharMenuEl.addEventListener('click',fecharMenu);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') fecharMenu(); });
 $('#menuGuia').addEventListener('click',()=>{ fecharMenu(); abrirGuia(); });
+$('#menuPublica').addEventListener('click',()=>{ fecharMenu(); const atual=document.querySelector('.view.ativa'); if(atual&&atual.id!=='view-publica'&&!(atual.id==='view-guia'&&viewAnterior==='publica')) viewAnteriorPublica=atual.id.replace('view-',''); ativarView('publica'); });
 $('#menuAjustes').addEventListener('click',()=>{ fecharMenu(); ativarView('ajustes'); });
+$('#btnVoltarPublica').addEventListener('click',()=>ativarView(viewAnteriorPublica));
 $('#btnVoltarGuia').addEventListener('click',()=>ativarView(viewAnterior));
 $('#btnNovoCliente').addEventListener('click',()=>abrirCliente(null));
 $('#btnNovoServico').addEventListener('click',()=>abrirSimples('servico',null));
